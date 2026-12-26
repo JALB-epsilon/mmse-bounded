@@ -8,15 +8,15 @@
  \draw[-{Stealth[length=4.5pt]},black!65,line width=.5pt] (a.east)--(b.west) node[midway,yshift=7pt,figlabel,black!75]{\strut restrict};
  \draw[-{Stealth[length=4.5pt]},black!65,line width=.5pt] (b.east)--(c.west) node[midway,yshift=7pt,figlabel,black!75]{\strut $T\to\infty$};
  % the segment in the z-plane
- \draw[axis] (-1.7,0)--(1.75,0); \draw[axis] (-1.1,-1.85)--(-1.1,2.05) node[right,figlabel,black,inner sep=2pt,yshift=-3pt]{$z$};
- \draw[black!45,line width=.5pt,densely dashed] (.1,-1.85)--(.1,1.95);
- \draw[ink,line width=1.9pt] (.1,-1.35)--(.1,1.35);
- \foreach \y in {-1.35,-.45,.45,1.35} {\figcross[ink,line width=1.2pt]{.1,\y}}
- \filldraw[rust,fill=white,line width=1.1pt] (.2,1.45) circle (2.1pt) (.2,-1.45) circle (2.1pt);
- \node[figlabel,anchor=west,inner sep=6pt] at (.2,1.43) {$z_1$, $z_1+w_1$};
- \node[figlabel,anchor=west,inner sep=6pt] at (.2,-1.43) {$\overline{z_1}$, $\overline{z_1+w_1}$};
- \node[figlabel,anchor=west,inner sep=6pt] at (.1,.45) {$z_0$};
- \node[figlabel,anchor=west,inner sep=6pt] at (.1,-.45) {$\overline{z_0}$};
+ \draw[axis] (-1.7,0)--(1.75,0); \draw[axis] (-1.4,-1.85)--(-1.4,2.05) node[right,figlabel,black,inner sep=2pt,yshift=-3pt]{$z$};
+ \draw[black!45,line width=.5pt,densely dashed] (-.5,-1.85)--(-.5,1.95);
+ \draw[ink,line width=1.9pt] (-.5,-1.35)--(-.5,1.35);
+ \foreach \y in {-1.35,-.45,.45,1.35} {\figcross[ink,line width=1.2pt]{-.5,\y}}
+ \filldraw[rust,fill=white,line width=1.1pt] (-.4,1.45) circle (2.1pt) (-.4,-1.45) circle (2.1pt);
+ \node[figlabel,anchor=west,inner sep=6pt] at (-.4,1.43) {$z_1$, $z_1+w_1$};
+ \node[figlabel,anchor=west,inner sep=6pt] at (-.4,-1.43) {$\overline{z_1}$, $\overline{z_1+w_1}$};
+ \node[figlabel,anchor=west,inner sep=6pt] at (-.5,.45) {$z_0$};
+ \node[figlabel,anchor=west,inner sep=6pt] at (-.5,-.45) {$\overline{z_0}$};
  % the modes
  \begin{scope}[shift={(5.2,0)}]
   \draw[axis] (-1.75,0)--(1.8,0) node[above,figlabel,black,inner sep=3pt,xshift=-2pt]{$x$};

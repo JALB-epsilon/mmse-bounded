@@ -4,7 +4,14 @@ We return to a law $\rho$ with the ends $\pm K$ and to a continuous path $z(T)$ 
 \[
  \gamma(T)=\max\big(|\re z(T)-a(T)|,\,|\im z(T)|\big)
 \]
-be its distance to the balance point. Suppose that $\gamma$ is not bounded. Then for every large $R$ of the form $2^i$ there is a \emph{passage}, that is, a time interval in which $\gamma$ grows from $R$ to $2R$ for the first time. During a passage we can bound the motion by an integral of the variance $v$. The bound from Section~\ref{sec:box} also contains the variance at earlier times, so close to the beginning of a passage it would count the same times for many passages. We therefore use it only after an initial time comparable to $R$, and for the initial part we prove a bound that contains only later times. This bound also shows that no passage with a small integral is short. Since $v$ is integrable, the integrals in these bounds, suitably normalized, have a finite sum over all passages. So in some passage the integral remains small after multiplication by the logarithms in our bounds, and then $\gamma$ cannot reach $2R$.
+be its distance to the balance point. Suppose that $\gamma$ is not bounded. Then for every large $R$ of the form $2^i$ there is a \emph{passage}, that is, a time interval in which $\gamma$ grows from $R$ to $2R$ for the first time. During a passage we can bound the motion by an integral of the variance $v$. The bound from Section~\ref{sec:box} also contains the variance at earlier times, so close to the beginning of a passage it would count the same times for many passages. We therefore use it only after an initial time comparable to $R$, and for the initial part we prove a bound that contains only later times. This bound also shows that no passage with a small integral is short. Since $v$ is integrable, the integrals in these bounds, suitably normalized, have a finite sum over all passages. So in some passage the integral remains small after multiplication by the logarithms in our bounds, and then $\gamma$ cannot reach $2R$ (Figure~\ref{fig:passages}).
+
+\begin{figure}[t]
+\centering
+\input{figures/08_passages}
+\caption{The proof of Theorem~\ref{index} (schematic). Left: if $\gamma$ is not bounded, then it grows from $R=2^i$ to $2R$ for every large $i$, between the times $T_i$ and $T_{i+1}$. The number $e_i$, defined at the end of the section, is the sum of $1/R$ and of integrals of $v$ after the time $T_i$. Since $\sum_ie_i<\infty$, there are passages for which $e_i$ is small even after multiplication by $\log R\,\log\log R$. The shaded passage is of this kind. Right: such a passage in more detail. Proposition~\ref{start} gives $\gamma\le\frac95R$ up to the time $T_i+JR$, and after that $\gamma$ changes by less than $R/10$. So $\gamma$ cannot reach $2R$, a contradiction.}
+\label{fig:passages}
+\end{figure}
 
 \subsection{Moving coordinates}
 To study $F$ near a time $T_1$, we shift to moving coordinates and split $F$ into the two half laws. Fix $T_1$ and choose real numbers $d$ and $k>0$. Put $m_\pm=d\pm k$, let $\E_\pm$ be the expectation for the weighted half laws at the time $T_1$, and let

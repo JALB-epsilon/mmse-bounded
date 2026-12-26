@@ -70,7 +70,7 @@ Two questions remain open for general bounded laws. First, the infinite set in T
 know whether the values on an unbounded discrete set determine the law. Second, the integer $n$ in Theorem~\ref{separation} must depend on the two laws, because incongruent laws on $[0,1]$ can have as many equal moments as we like. We do not know an explicit bound for $n$ in terms of the laws.
 
 \subsection{The idea of the proof}\label{sec:idea}
-For a nonconstant bounded $X$ the function $M_X$ is smooth on $[0,\infty)$ and analytic on $(0,\infty)$, but it is not analytic at zero \cite{zhang}. So the information in \eqref{flat} cannot be extended to
+For a nonconstant bounded $X$ the function $M_X$ is smooth on $[0,\infty)$ \cite[Proposition~7]{guo} and analytic on $(0,\infty)$ \cite[Lemma~9.4]{lb}, but it is not analytic at zero \cite{zhang}. So the information in \eqref{flat} cannot be extended to
 positive $s$ by a convergent series. We extract it by contour integrals, as in \cite{lb}. Koide \cite{koide} and Badalov \cite{badalov} use a Borel transform instead, following Zhang \cite{zhang}. For a law $\rho$ of compact support let
 \begin{equation}\label{Fdef}
  F_\rho(T,z)=\int_\R\e^{Tx^2/2+zx}\dd\rho(x)\qquad(T,z\in\C).
@@ -78,6 +78,8 @@ positive $s$ by a convergent series. We extract it by contour integrals, as in \
 This is an entire function of two variables with $\partial_TF_\rho=\frac12\partial_z^2F_\rho$, and $F_\rho(0,\cdot)$ is the moment generating function
 of $\rho$. The MMSE at $s>0$ is a Gaussian average of a rational expression in $F_\rho(-s,\cdot)$ and its derivatives, with poles at the zeros of
 $F_\rho(-s,\cdot)$. We follow these zeros as $T$ changes from small to large values.
+
+For imaginary $z$ the function $F_\rho(T,z)$ is a trigonometric integral. De Bruijn \cite{debruijn} studied how the factor $\e^{Tx^2/2}$ changes the zeros of such integrals. Csordas, Smith and Varga \cite{csv} and Rodgers and Tao \cite{rt} described the motion of the zeros by forces between pairs of zeros and used it to bound the de Bruijn--Newman constant from below. The integrands in these two papers are even. Our law $\rho$ need not be symmetric, and we follow each zero of $F_\rho$ for all times $T>0$.
 
 The proof has four parts, and Figure~\ref{fig:map} shows how they are arranged. Sections~\ref{sec:contour}--\ref{sec:matching} reduce Theorem~\ref{main} to two theorems about zeros: every zero settles at a fixed place relative to a moving real point (Theorem~\ref{index}), and two laws with the same ends are equal if infinitely many of their zeros have the same relative place and, at all large times, the same values of two further functions
 (Theorem~\ref{coincide}). Sections~\ref{sec:motion}--\ref{sec:passages} prove the first of these theorems, and Sections~\ref{sec:common}--\ref{sec:open} prove the second one.
@@ -107,7 +109,7 @@ total motion of a single zero relative to $a(T)$ (Sections~\ref{sec:motion}--\re
 \input{figures/01_zeros}
 \caption{The zeros of $F_\rho(T,\cdot)$ for a law with five atoms and $K=1$, computed numerically. Above, the measure $\e^{Tx^2/2+a(T)x}\rho$, normalized. Its positive and
 negative halves have the same mass, and they concentrate at the two ends, drawn as thick lines. Below, the five zeros with $-4<\im z<12$ and their paths since $T=0$. They approach the points
-$a(T)+\ii(n+\frac12)\pi/K$ on the dashed lines. By Theorem~\ref{index} every zero has such an index~$n$, however irregular its beginning is.}
+$a(T)+\ii(n+\frac12)\pi/K$ on the dashed lines. By Theorem~\ref{index} every zero has such an index~$n$.}
 \label{fig:zeros}
 \end{figure}
 

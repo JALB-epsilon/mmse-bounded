@@ -25,7 +25,7 @@ Two laws with the ends $\pm K$ and with infinitely many common indices are equal
 
 \begin{proof}[Proof of Theorem~\ref{main}]
 Congruent laws have the same MMSE function, so \ref{m1} implies \ref{m2}, and \ref{m2} implies \ref{m3}. Suppose that \ref{m3} holds. The MMSE of a bounded
-random variable is analytic on $(0,\infty)$. So the two functions agree if the set in \ref{m3} has an accumulation point $s_0>0$, and if zero is the only accumulation point, then \ref{m4} is clear. In both cases \ref{m4} follows; see also \cite[Theorem~1.4]{lb}. Finally, \ref{m4} is \eqref{agree} for the laws of $X$ and $Y$, and
+random variable is analytic on $(0,\infty)$ \cite[Lemma~9.4]{lb}. So the two functions agree if the set in \ref{m3} has an accumulation point $s_0>0$, and if zero is the only accumulation point, then \ref{m4} is clear. In both cases \ref{m4} follows; see also \cite[Theorem~1.4]{lb}. Finally, \ref{m4} is \eqref{agree} for the laws of $X$ and $Y$, and
 Proposition~\ref{matching} and Theorem~\ref{coincide} give \ref{m1}.
 \end{proof}
 
@@ -47,9 +47,16 @@ the other one. In particular
 \end{equation}
 and if $m_\rho(w)\ne m_\rho(-w)$, then $N_\rho(w,\lambda)=1$ for some $\lambda$. In this case we call the point $w$ \emph{unbalanced} for $\rho$.
 
+\begin{figure}[t]
+\centering
+\input{figures/07_matching}
+\caption{From equations to common indices. Left (schematic, without the conjugate zeros): at small times the zeros of $F_\mu$ (crosses) and of $F_\nu$ (circles) lie near points $\pm w$, and each side of \eqref{pointeq} has at most two terms. Middle: the modulus of the main term, divided by $B$, of a side with one term, for the index $1$, and with two terms, for the indices $0,1$ and $0,2$. It is computed from \eqref{weightformeq} with $k=K=1$ and $\delta=0$. By comparing the three limits we show that the two sides have the same number of terms if neither law is symmetric. Right (schematic): at large times each index belongs to one zero of each law. Infinitely many equations with one term on each side give, possibly after a reflection, infinitely many common indices, and with $n$ also $-n-1$ is common.}
+\label{fig:matching}
+\end{figure}
+
 \subsection{Sizes at late times}
 Let $\mu$ and $\nu$ satisfy \eqref{agree}. If both are point masses, they are congruent. Otherwise we may exchange the laws, and we suppose that $\mu$ is not a point mass. We translate it so that it has the ends $\pm K$, and if $\nu$ is not a point mass, we translate it so that it has the
-ends $\pm L$. We now compare the sizes of the two sides of \eqref{pointeq} at large times. Fix $w\ne0$ and $\lambda$. By Proposition~\ref{late} the equation continues to large times, and by Theorem~\ref{index} each zero in it has an index. For large $T$ the zeros are simple by Lemma~\ref{frame}, so by Proposition~\ref{late} two different zeros of the same function stay different, and they have different indices. So
+ends $\pm L$. We now compare the sizes of the two sides of \eqref{pointeq} at large times (Figure~\ref{fig:matching}). Fix $w\ne0$ and $\lambda$. By Proposition~\ref{late} the equation continues to large times, and by Theorem~\ref{index} each zero in it has an index. For large $T$ the zeros are simple by Lemma~\ref{frame}, so by Proposition~\ref{late} two different zeros of the same function stay different, and they have different indices. So
 for large $T$ the equation becomes
 \begin{equation}\label{lateeq}
  \sum\pm W_\mu(T,z)=\sum\pm W_\nu(T,y).

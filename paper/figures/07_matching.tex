@@ -1,0 +1,59 @@
+% From the equations between residues to common indices. First and third panel: schematic positions, crosses for mu, circles for nu.
+% Second panel: computed. With e_n=exp(-q_n^2/(2T)): e_1 for one term with the index 1, and |(-1)^n e_n-(-1)^l e_l| for two terms with the indices 0,1 and 0,2.
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \c in {0,1,2} \fill[black!5,rounded corners=2pt] (\c*5.2-2.05,-2.87) rectangle (\c*5.2+2.05,2.25);
+ \node[figlabel,minimum height=4mm] (a) at (0,2.55) {\strut small times};
+ \node[figlabel,minimum height=4mm] (b) at (5.2,2.55) {\strut one side of an equation};
+ \node[figlabel,minimum height=4mm] (c) at (10.4,2.55) {\strut large times};
+ \draw[-{Stealth[length=4.5pt]},black!65,line width=.5pt] (a.east)--(b.west) node[midway,yshift=7pt,figlabel,black!75]{\strut continue};
+ \draw[-{Stealth[length=4.5pt]},black!65,line width=.5pt] (b.east)--(c.west) node[midway,yshift=7pt,figlabel,black!75]{\strut compare};
+ % the starting points
+ \draw[axis] (-1.75,0)--(1.8,0); \draw[axis] (0,-1.85)--(0,2.05) node[right,figlabel,black,inner sep=2pt,yshift=-3pt]{$z$};
+  \draw[black!45,line width=.5pt,densely dotted] (1.00,0.70) circle (.27);
+  \figcross[ink,line width=1.2pt]{0.91,0.67} \filldraw[rust,fill=white,line width=1.1pt] (1.09,0.73) circle (2.1pt);
+  \node[figlabel,anchor=west,inner sep=9pt] at (1.00,0.70) {$w$};
+  \draw[black!45,line width=.5pt,densely dotted] (-1.00,-0.70) circle (.27);
+  \fill[black!45] (-1.00,-0.70) circle (1.1pt);
+  \node[figlabel,anchor=east,inner sep=9pt] at (-1.00,-0.70) {$-w$};
+  \draw[black!45,line width=.5pt,densely dotted] (-0.75,1.40) circle (.27);
+  \figcross[ink,line width=1.2pt]{-0.84,1.37} \filldraw[rust,fill=white,line width=1.1pt] (-0.66,1.43) circle (2.1pt);
+  \node[figlabel,anchor=east,inner sep=9pt] at (-0.75,1.40) {$w'$};
+  \draw[black!45,line width=.5pt,densely dotted] (0.75,-1.40) circle (.27);
+  \figcross[ink,line width=1.2pt]{0.66,-1.43} \filldraw[rust,fill=white,line width=1.1pt] (0.84,-1.37) circle (2.1pt);
+  \node[figlabel,anchor=west,inner sep=9pt] at (0.75,-1.40) {$-w'$};
+ % the size of one side divided by B
+ \begin{scope}[shift={(3.75,-1.6)}]
+  \draw[black!35,line width=.5pt,densely dashed] (0,1.35)--(2.95,1.35) (0,2.7)--(2.95,2.7);
+  \draw[axis] (0,0)--(3.2,0) node[above,figlabel,black,inner sep=3pt,xshift=-1pt]{$T$};
+  \draw[axis] (0,0)--(0,3.55);
+  \node[figlabel,anchor=east,inner sep=3pt] at (0,1.35) {$1$}; \node[figlabel,anchor=east,inner sep=3pt] at (0,2.7) {$2$};
+  \draw[rust,line width=1.4pt,densely dashed] plot coordinates {(0,0) (0.005,0.010) (0.007,0.055) (0.012,0.208) (0.019,0.409) (0.027,0.591) (0.037,0.739) (0.048,0.863) (0.060,0.974) (0.074,1.077) (0.088,1.177) (0.103,1.272) (0.119,1.362) (0.137,1.448) (0.155,1.528) (0.173,1.602) (0.193,1.671) (0.214,1.735) (0.235,1.794) (0.257,1.848) (0.280,1.897) (0.303,1.943) (0.328,1.985) (0.353,2.024) (0.378,2.060) (0.405,2.093) (0.432,2.123) (0.459,2.152) (0.487,2.178) (0.516,2.202) (0.546,2.225) (0.576,2.246) (0.607,2.266) (0.638,2.284) (0.670,2.302) (0.703,2.318) (0.736,2.333) (0.770,2.347) (0.804,2.361) (0.839,2.373) (0.874,2.385) (0.910,2.396) (0.947,2.407) (0.984,2.417) (1.021,2.426) (1.059,2.435) (1.098,2.444) (1.137,2.452) (1.177,2.460) (1.217,2.467) (1.258,2.474) (1.299,2.481) (1.340,2.487) (1.383,2.493) (1.425,2.499) (1.468,2.505) (1.512,2.510) (1.556,2.515) (1.601,2.520) (1.646,2.525) (1.691,2.529) (1.737,2.533) (1.784,2.537) (1.831,2.541) (1.878,2.545) (1.926,2.549) (1.974,2.552) (2.023,2.556) (2.072,2.559) (2.121,2.562) (2.171,2.565) (2.222,2.568) (2.273,2.571) (2.324,2.574) (2.376,2.576) (2.428,2.579) (2.481,2.581) (2.534,2.584) (2.587,2.586) (2.641,2.588) (2.695,2.591) (2.750,2.593)};
+  \draw[rust,line width=1.4pt,densely dashed] plot coordinates {(0,0) (0.005,0.010) (0.007,0.055) (0.012,0.208) (0.019,0.409) (0.027,0.590) (0.037,0.734) (0.048,0.844) (0.060,0.928) (0.074,0.992) (0.088,1.041) (0.103,1.079) (0.119,1.105) (0.137,1.122) (0.155,1.131) (0.173,1.133) (0.193,1.129) (0.214,1.119) (0.235,1.104) (0.257,1.087) (0.280,1.066) (0.303,1.044) (0.328,1.020) (0.353,0.995) (0.378,0.969) (0.405,0.943) (0.432,0.917) (0.459,0.891) (0.487,0.866) (0.516,0.841) (0.546,0.816) (0.576,0.792) (0.607,0.769) (0.638,0.746) (0.670,0.724) (0.703,0.703) (0.736,0.683) (0.770,0.663) (0.804,0.644) (0.839,0.626) (0.874,0.608) (0.910,0.592) (0.947,0.575) (0.984,0.559) (1.021,0.544) (1.059,0.530) (1.098,0.516) (1.137,0.502) (1.177,0.489) (1.217,0.477) (1.258,0.465) (1.299,0.453) (1.340,0.442) (1.383,0.431) (1.425,0.421) (1.468,0.411) (1.512,0.401) (1.556,0.392) (1.601,0.383) (1.646,0.374) (1.691,0.366) (1.737,0.358) (1.784,0.350) (1.831,0.342) (1.878,0.335) (1.926,0.328) (1.974,0.321) (2.023,0.314) (2.072,0.308) (2.121,0.302) (2.171,0.296) (2.222,0.290) (2.273,0.284) (2.324,0.278) (2.376,0.273) (2.428,0.268) (2.481,0.263) (2.534,0.258) (2.587,0.253) (2.641,0.249) (2.695,0.244) (2.750,0.240)};
+  \draw[ink,line width=1.4pt] plot coordinates {(0,0) (0.015,0.000) (0.018,0.000) (0.024,0.000) (0.032,0.003) (0.043,0.012) (0.055,0.033) (0.068,0.069) (0.083,0.117) (0.100,0.175) (0.117,0.238) (0.136,0.303) (0.156,0.367) (0.177,0.429) (0.200,0.487) (0.223,0.542) (0.247,0.593) (0.273,0.640) (0.299,0.683) (0.326,0.723) (0.354,0.760) (0.383,0.794) (0.413,0.825) (0.444,0.853) (0.476,0.880) (0.508,0.904) (0.541,0.927) (0.575,0.948) (0.610,0.967) (0.646,0.985) (0.683,1.002) (0.720,1.017) (0.758,1.032) (0.796,1.046) (0.836,1.058) (0.876,1.070) (0.917,1.081) (0.959,1.092) (1.001,1.102) (1.044,1.111) (1.088,1.120) (1.132,1.128) (1.177,1.136) (1.223,1.143) (1.269,1.150) (1.316,1.157) (1.364,1.163) (1.412,1.169) (1.461,1.174) (1.510,1.180) (1.561,1.185) (1.611,1.190) (1.663,1.194) (1.715,1.199) (1.767,1.203) (1.821,1.207) (1.874,1.211) (1.929,1.215) (1.984,1.218) (2.039,1.222) (2.095,1.225) (2.152,1.228) (2.209,1.231) (2.267,1.234) (2.326,1.237) (2.385,1.240) (2.444,1.242) (2.504,1.245) (2.565,1.247) (2.626,1.249) (2.688,1.252) (2.750,1.254)};
+  \node[figlabel] at (1.75,2.93) {two terms}; \node[figlabel] at (2.1,1.6) {one term}; \node[figlabel] at (2.05,.62) {two terms};
+ \end{scope}
+ % the indices
+ \begin{scope}[shift={(10.4,0)}]
+  \draw[axis] (-1.75,0)--(1.8,0); \draw[axis] (-1.65,-1.85)--(-1.65,2.05) node[right,figlabel,black,inner sep=2pt,yshift=-3pt]{$z$};
+  \draw[black!45,line width=.5pt,densely dashed] (-.95,-1.85)--(-.95,1.95);
+  \fill[ink!18,rounded corners=3pt] (-1.15,.645) rectangle (-.63,1.005) (-1.15,-1.005) rectangle (-.63,-.645);
+  \figcross[ink,line width=1.2pt]{-.95,-1.375} \filldraw[rust,fill=white,line width=1.1pt] (-.79,-1.405) circle (2.1pt);
+  \node[figlabel,anchor=west,inner sep=2pt,black!60] at (-.52,-1.375) {$n=-3$};
+  \figcross[ink,line width=1.2pt]{-.95,-0.825} \filldraw[rust,fill=white,line width=1.1pt] (-.79,-0.855) circle (2.1pt);
+  \node[figlabel,anchor=west,inner sep=2pt] at (-.52,-0.825) {$n=-2$ common};
+  \figcross[ink,line width=1.2pt]{-.95,-0.275} \filldraw[rust,fill=white,line width=1.1pt] (-.79,-0.305) circle (2.1pt);
+  \node[figlabel,anchor=west,inner sep=2pt,black!60] at (-.52,-0.275) {$n=-1$};
+  \figcross[ink,line width=1.2pt]{-.95,0.275} \filldraw[rust,fill=white,line width=1.1pt] (-.79,0.305) circle (2.1pt);
+  \node[figlabel,anchor=west,inner sep=2pt,black!60] at (-.52,0.275) {$n=0$};
+  \figcross[ink,line width=1.2pt]{-.95,0.825} \filldraw[rust,fill=white,line width=1.1pt] (-.79,0.855) circle (2.1pt);
+  \node[figlabel,anchor=west,inner sep=2pt] at (-.52,0.825) {$n=1$ common};
+  \figcross[ink,line width=1.2pt]{-.95,1.375} \filldraw[rust,fill=white,line width=1.1pt] (-.79,1.405) circle (2.1pt);
+  \node[figlabel,anchor=west,inner sep=2pt,black!60] at (-.52,1.375) {$n=2$};
+ \end{scope}
+ \node[figlabel] at (0,-2.2) {one term per law at $w$,};
+ \node[figlabel] at (0,-2.58) {two terms at $\pm w'$};
+ \node[figlabel] at (5.2,-2.2) {its modulus divided by $B$};
+ \node[figlabel] at (5.2,-2.58) {tends to $1$, $2$ or $0$};
+ \node[figlabel] at (10.4,-2.2) {equal weights and critical};
+ \node[figlabel] at (10.4,-2.58) {values at common indices};
+\end{tikzpicture}
