@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: Please cite this repository when using its Lean formalization. The article contains the mathematical arguments.
+type: software
+version: "1.0.0"
+title: "The MMSE conjecture holds for bounded inputs"
+authors:
+  - family-names: Lara Benitez
+    given-names: Jose Antonio
+repository-code: https://github.com/JALB-epsilon/mmse-bounded
+license: Apache-2.0
+keywords:
+  - minimum mean-square error
+  - Gaussian channel
+  - identifiability
+  - Lean 4
+  - formal verification
