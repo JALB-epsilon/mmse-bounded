@@ -1,0 +1,50 @@
+% Packages, theorem environments and notation.
+\usepackage[letterpaper,textwidth=6.2in,textheight=8.8in,centering]{geometry}
+\usepackage{amsmath,amssymb,mathtools}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{longtable}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta}
+\definecolor{ink}{RGB}{22,65,97}
+\definecolor{rust}{RGB}{166,74,32}
+\usepackage[unicode,colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink,
+ pdfauthor={Jose Antonio Lara Benitez},
+ pdftitle={The MMSE conjecture holds for bounded inputs}]{hyperref}
+
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\dd}{\,\mathrm{d}}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\e}{\mathrm e}
+\newcommand{\He}{\mathrm{He}}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\re}{Re}
+\DeclareMathOperator{\im}{Im}
+\DeclareMathOperator{\ord}{ord}
+\DeclareMathOperator{\sgn}{sgn}
+\DeclareMathOperator{\diam}{diam}
+\DeclareMathOperator{\osc}{osc}
+\newcommand{\id}[1]{{\small\texttt{#1}}}
+
+% The word Lean in the margin leads to the table of formal statements.
+\newcommand{\lean}[1]{\leavevmode\marginpar[\raggedleft\hyperlink{lean:#1}{\footnotesize\textsf{Lean}}]{\raggedright\hyperlink{lean:#1}{\footnotesize\textsf{Lean}}}\ignorespaces}
+\setlength{\marginparwidth}{40pt}
+\setlength{\marginparsep}{12pt}
+\makeatletter\AtBeginDocument{\@mparswitchfalse}\makeatother
+
+\setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt}
+\setlength{\emergencystretch}{1.5em}
+\allowdisplaybreaks[1]

@@ -1,0 +1,121 @@
+\section{Equations between zeros}\label{sec:contour}
+
+Let $\mu$ and $\nu$ be laws with compact support. In this section we assume that
+\begin{equation}\label{agree}
+ M_\mu(s_k)-M_\nu(s_k)=o(s_k^n)\quad(k\to\infty)\qquad\text{for every }n\ge0,
+\end{equation}
+where $s_k>0$ is a sequence with $s_k\to0$, and we derive equations between the zeros of $F_\mu$ and $F_\nu$ at small negative times.
+
+\subsection{Weights}
+Our contour integrals will pick up residues at the zeros of $F_\rho(T,\cdot)$. For $T\ne0$ we define the \emph{weight} of a zero $\zeta$ of $F_\rho(T,\cdot)$ as
+\begin{equation}\label{weightdef}
+ W_\rho(T,\zeta)=\e^{\zeta^2/(2T)}\,\partial_zF_\rho(T,\zeta).
+\end{equation}
+The reflected law satisfies $F_{\rho^*}(T,z)=F_\rho(T,-z)$, and therefore
+\begin{equation}\label{weightmirror}
+ W_{\rho^*}(T,-\zeta)=-W_\rho(T,\zeta).
+\end{equation}
+If $\rho_b$ is the translate of $\rho$ by $b\in\R$, then $F_{\rho_b}(T,z)=\e^{Tb^2/2+zb}F_\rho(T,z+Tb)$. So $\zeta-Tb$ is
+a zero of $F_{\rho_b}(T,\cdot)$, and it has the same weight,
+\begin{equation}\label{weightshift}
+ W_{\rho_b}(T,\zeta-Tb)=W_\rho(T,\zeta).
+\end{equation}
+
+We next describe how a zero of the moment generating function $F_\rho(0,\cdot)$ splits at small times $T=-\varepsilon^2$, with a complex $\varepsilon$. Let $w\ne0$ be such a zero of order $m\ge1$. Let $\He_m$
+be the monic Hermite polynomial with $\He_{m+1}=x\He_m-\He_m'$. If
+$F_\rho(0,w+x)=\sum_{l\ge m}c_lx^l$, then
+\begin{equation}\label{hermite}
+ F_\rho(-\varepsilon^2,w+\varepsilon x)=\sum_{l\ge m}c_l\,\varepsilon^l\,\He_l(x).
+\end{equation}
+The roots of $\He_m$ are real and simple. By the implicit function theorem there is for each root $\lambda$ a holomorphic function $x_\lambda$ near $0$ with $x_\lambda(0)=\lambda$ such that
+\begin{equation}\label{branch}
+ \zeta_\lambda(\varepsilon)=w+\varepsilon x_\lambda(\varepsilon),\qquad F_\rho(-\varepsilon^2,\zeta_\lambda(\varepsilon))=0,
+\end{equation}
+and by Rouch\'e's theorem these are all zeros near $w$. They are simple for small $\varepsilon\ne0$. If $F_\rho(0,w)\ne0$, we put $m=0$, and there are no zeros near $w$.
+
+\subsection{Contour integrals}
+
+\begin{prop}\label{trace}\lean{trace}
+Assume \eqref{agree} and let $w\ne0$. Denote by $\Sigma_\rho(\varepsilon)$ the sum of the weights $W_\rho(-\varepsilon^2,\cdot)$ over the zeros \eqref{branch} near $w$. Then for all
+small complex $\varepsilon\ne0$
+\begin{equation}\label{traceeq}
+ \Sigma_\mu(\varepsilon)+\Sigma_{\mu^*}(\varepsilon)=\Sigma_\nu(\varepsilon)+\Sigma_{\nu^*}(\varepsilon).
+\end{equation}
+\end{prop}
+
+\begin{proof}
+For a law $\rho$ put $Q_\rho=\partial_z^2F_\rho-(\partial_zF_\rho)^2/F_\rho$. If $X$ has the law $\rho$ and $s>0$, then the density of
+$\sqrt s\,X+Z$ at $y$ is $(2\pi)^{-1/2}\e^{-y^2/2}F_\rho(-s,\sqrt sy)$, and the first two conditional moments of $X$ are
+$\partial_zF_\rho/F_\rho$ and $\partial_z^2F_\rho/F_\rho$ at $(-s,\sqrt sy)$. With $z=\sqrt sy$ we get
+\begin{equation}\label{average}
+ M_\rho(s)=\frac1{\sqrt{2\pi s}}\int_\R\e^{-z^2/(2s)}\,Q_\rho(-s,z)\dd z .
+\end{equation}
+Since a reflection does not change the MMSE, we symmetrize and put
+\[
+ D(s,z)=\big(Q_\mu+Q_{\mu^*}-Q_\nu-Q_{\nu^*}\big)(-s,z).
+\]
+Then $D$ is even in $z$. Let $\mathcal U$ be the complement of the zeros of the four functions $F_\rho(0,\cdot)$, $\rho\in\{\mu,\mu^*,\nu,\nu^*\}$. It is open and
+connected, it contains $\R$, and $D$ is holomorphic near $\{0\}\times\mathcal U$. For real $z$ and $s\ge0$ we have $0\le Q_\rho(-s,z)\le C\e^{C|z|}$. So the part of \eqref{average}
+with $|z|>r$ is exponentially small in $1/s$, and \eqref{agree} gives for every $r>0$ and $n\ge0$
+\begin{equation}\label{flatint}
+ \int_{-r}^r\e^{-z^2/(2s)}D(s,z)\dd z=o(s^n)\qquad(s=s_k,\ k\to\infty).
+\end{equation}
+
+We claim that for every circle $\Gamma\subset\mathcal U$
+\begin{equation}\label{periodzero}
+ \oint_\Gamma\e^{-z^2/(2s)}D(s,z)\dd z=0\qquad\text{for all small complex }s\ne0 .
+\end{equation}
+This is \cite[Section~7]{lb}; we recall the argument. Write $D=\sum_{j\ge0}s^jD_j(z)$. We look for holomorphic functions $\Psi_j$ on
+$\mathcal U$ with $\Psi_0=0$ and
+\begin{equation}\label{psirec}
+ z\Psi_{j+1}=\Psi_j'-D_j+d_j,\qquad d_j=D_j(0)-\Psi_j'(0).
+\end{equation}
+Since $D_j$ is even, all $\Psi_j$ are odd near zero. Let $R_j=\sum_{l\ge0}s^lD_{j+l}-\Psi_j'$, so that $R_0=D$ and $R_j(0,0)=d_j$. Then
+\begin{equation}\label{remrec}
+ \e^{-z^2/(2s)}R_j=\e^{-z^2/(2s)}(d_j+sR_{j+1})+s\,\partial_z\big(\e^{-z^2/(2s)}\Psi_{j+1}\big).
+\end{equation}
+We show by induction that $d_j=0$ and that $R_j$ satisfies \eqref{flatint}. If $R_j$ satisfies \eqref{flatint}, then dividing by $\sqrt{2\pi s}$ and letting $s=s_k\to0$ gives $d_j=R_j(0,0)=0$. Integrating \eqref{remrec} over $[-r,r]$ then gives \eqref{flatint} for $R_{j+1}$, because the boundary terms contain $\e^{-r^2/(2s)}$. To control the remainders on $\Gamma$, we note that $|\Psi_j|+|\Psi_j'|\le C\vartheta^j$ on every compact subset of $\mathcal U$, for some $\vartheta$. This follows from the equations $\Psi_j'=D_j+z\Psi_{j+1}$: comparing Taylor coefficients, we see that a bound of this form at one point extends to a disc about it, and the bound holds at $0$, where $\Psi_j(0)=0$. Finally, we integrate \eqref{remrec} over $\Gamma$ and iterate it $n$ times. The left side of \eqref{periodzero} is
+$s^n\oint_\Gamma\e^{-z^2/(2s)}R_n\dd z$, which is at most $C_s(|s|\vartheta)^n$. For $|s|\vartheta<\frac12$ this tends to zero as $n\to\infty$, which proves the claim.
+
+Now let $\Gamma$ be a small circle about $w$. At a simple zero $\zeta$ of $F_\rho(-s,\cdot)$ the residue of $\e^{-z^2/(2s)}Q_\rho(-s,z)$ is
+$-\e^{-\zeta^2/(2s)}\partial_zF_\rho(-s,\zeta)=-W_\rho(-s,\zeta)$. So \eqref{periodzero} with $s=\varepsilon^2$ is \eqref{traceeq}.
+\end{proof}
+
+The equation \eqref{traceeq} splits into one equation for each number $\lambda$. Indeed, by \eqref{branch} the weight of the zero $\zeta_\lambda(\varepsilon)$ is
+\begin{equation}\label{splitform}
+ W_\rho(-\varepsilon^2,\zeta_\lambda(\varepsilon))=\e^{-w^2/(2\varepsilon^2)}\,\e^{-w\lambda/\varepsilon}\,g_\lambda(\varepsilon)
+\end{equation}
+with a function $g_\lambda$ that is holomorphic near zero. We let $\varepsilon=w/r$ with $r\to+\infty$. Then $\e^{-w\lambda/\varepsilon}=\e^{-\lambda r}$, and for different $\lambda$ these
+exponentials have different rates. The holomorphic coefficient of the largest one must vanish identically, and then the next one, and so on. So for each $w\neq0$ and each $\lambda\in\R$, the terms with this $\lambda$ already satisfy \eqref{traceeq} on their own.
+
+We write these equations in terms of $\mu$ and $\nu$ only. For a law $\rho$ let $m_\rho(w)$ be the order of the zero of $F_\rho(0,\cdot)$ at $w$. The number $\lambda$
+occurs for $\rho$ if $\He_{m_\rho(w)}(\lambda)=0$, and it occurs for $\rho^*$ if $\He_{m_\rho(-w)}(\lambda)=0$. Let
+\begin{equation}\label{countdef}
+ N_\rho(w,\lambda)\in\{0,1,2\}
+\end{equation}
+be the number of these occurrences. By \eqref{weightmirror} the second one contributes $-W_\rho$ at a zero of $F_\rho$ that starts at $-w$. So for all $w\ne0$ and $\lambda$
+\begin{equation}\label{pointeq}
+ \sum\pm W_\mu(-\varepsilon^2,\cdot)=\sum\pm W_\nu(-\varepsilon^2,\cdot),
+\end{equation}
+where the left side has $N_\mu(w,\lambda)$ terms and the right side has $N_\nu(w,\lambda)$ terms. If a side has two terms, they have opposite signs and belong to two different zeros of the same function, one near $w$ and one near $-w$.
+
+\subsection{Critical values}
+Besides the weights, we need a second quantity that agrees on zeros matched one by one. Let
+\begin{equation}\label{critdef}
+ J(x)=\int_0^x\e^{y^2/2}\dd y,\qquad H_\rho(T,z)=\int_\R J\Big(\sqrt T\,x+\frac z{\sqrt T}\Big)\dd\rho(x),
+\end{equation}
+where $\sqrt T>0$ for $T>0$. At a time $T=-\varepsilon^2$ with complex $\varepsilon\ne0$ we take $\sqrt T=-\ii\varepsilon$, which is the positive root if $\varepsilon=\ii\sqrt T$ with $T>0$. Then
+\begin{equation}\label{critderiv}
+ \partial_zH_\rho(T,z)=\frac1{\sqrt T}\,\e^{z^2/(2T)}F_\rho(T,z),
+\end{equation}
+so the zeros of $F_\rho(T,\cdot)$ are the critical points of $H_\rho(T,\cdot)$. Differentiation in $T$ gives, along a differentiable curve $\zeta(T)$ of
+zeros,
+\begin{equation}\label{critalong}
+ \frac{\dd}{\dd T}H_\rho(T,\zeta(T))=\frac{W_\rho(T,\zeta(T))}{2\sqrt T}.
+\end{equation}
+
+Suppose that for some $w\ne0$ and $\lambda$ the equation \eqref{pointeq} has exactly one term on each side, and that both come from the point $w$ itself, so that the equation is
+$W_\mu(-\varepsilon^2,\zeta(\varepsilon))=W_\nu(-\varepsilon^2,\xi(\varepsilon))$. By \eqref{critalong} the difference of the critical values does not depend on $\varepsilon$. To see that it is zero, we let $\varepsilon\to0$ along the ray on which $w/\sqrt T$ is purely imaginary. By \eqref{branch} the arguments of $J$ are $w/\sqrt T+O(1)$ in both integrals, and $J'$ tends to zero uniformly on the segments between such points. So
+\begin{equation}\label{criteq}
+ H_\mu(-\varepsilon^2,\zeta(\varepsilon))=H_\nu(-\varepsilon^2,\xi(\varepsilon)).
+\end{equation}

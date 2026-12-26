@@ -1,7 +1,9 @@
 import Two.Final
 
 /-! Two statements in the form in which the article gives them: the laws are congruent or have
-infinitely many common indices, and laws with infinitely many common indices are equal. -/
+infinitely many common indices, and laws with infinitely many common indices are equal. The
+definitions of the balance point, of the index of a zero and of a common index are the ones of the
+article. -/
 
 noncomputable section
 open MeasureTheory Metric Set Filter
@@ -27,17 +29,114 @@ theorem shared_of_infinite {P R : Measure ℝ} {a b : ℝ → ℝ} (h : (indices
   obtain ⟨J, hJ, hN⟩ := h.exists_subset_card_eq N
   exact ⟨J, hN, fun j hj ↦ hJ hj⟩
 
-/-- Laws with the same two ends and infinitely many common indices are equal. -/
-theorem coincide {P R : Measure ℝ} [IsProbabilityMeasure P] [IsProbabilityMeasure R] {K : ℝ}
-    {a a' b b' : ℝ → ℝ} (hP : Framed P K a a') (hR : Framed R K b b')
-    (h : (indices P R a b).Infinite) : P = R :=
-  Two.coincide P R K a a' b b' hP hR (shared_of_infinite h)
+/-- A balance point: both halves have the same mass. -/
+def IsBalance (ρ : Measure ℝ) (a : ℝ → ℝ) : Prop :=
+  ∀ T, 0 < T → mom (negHalf ρ) a 0 T = mom (posHalf ρ) a 0 T
+
+/-- The zero `z` has the index `n`. -/
+def HasIndex (ρ : Measure ℝ) (a : ℝ → ℝ) (z : ℝ → ℂ) (n : ℤ) : Prop := ∃ C : ℝ, ∀ᶠ T in atTop,
+  ‖z T - (a T + (height n / Balance.halfGap (posHalf ρ) (negHalf ρ) a T : ℝ) * Complex.I)‖ ≤
+    C * spread (posHalf ρ) (negHalf ρ) a T
+
+/-- A common index: two continuous zeros with this index, equal weights and equal critical values. -/
+def CommonIndex (P R : Measure ℝ) (a b : ℝ → ℝ) (n : ℤ) : Prop := ∃ (z y : ℝ → ℂ) (T₀ : ℝ),
+  ContinuousOn z (Ici T₀) ∧ ContinuousOn y (Ici T₀) ∧
+  (∀ T, T₀ ≤ T → heat P T (z T) = 0) ∧ (∀ T, T₀ ≤ T → heat R T (y T) = 0) ∧
+  HasIndex P a z n ∧ HasIndex R b y n ∧
+  ∀ T, T₀ ≤ T → weight P T (z T) = weight R T (y T) ∧ peak P T (z T) = peak R T (y T)
+
+section balance
+variable {P R : Measure ℝ} [IsProbabilityMeasure P] [IsProbabilityMeasure R] {K : ℝ}
+  {a a₀ a' b b₀ b' : ℝ → ℝ}
+
+/-- There is a balance point. -/
+theorem exists_isBalance (hP : Ends P K) : ∃ a, IsBalance P a := by
+  obtain ⟨a, a', h⟩ := exists_framed hP
+  exact ⟨a, h.balance.equal⟩
+
+omit [IsProbabilityMeasure P] in
+/-- There is only one balance point. -/
+theorem IsBalance.unique [IsFiniteMeasure P] (hP : Ends P K) (h : IsBalance P a) (h₀ : IsBalance P a₀)
+    {T : ℝ} (hT : 0 < T) : a T = a₀ T := by
+  refine (hP.halves.strictMono_excess T).injective ?_
+  have h1 : excess (posHalf P) (negHalf P) (T, a T) = 0 := sub_eq_zero.mpr (h T hT).symm
+  have h2 : excess (posHalf P) (negHalf P) (T, a₀ T) = 0 := sub_eq_zero.mpr (h₀ T hT).symm
+  exact h1.trans h2.symm
+
+lemma mom_same {μ : Measure ℝ} {T : ℝ} (h : a T = a₀ T) (j : ℕ) : mom μ a j T = mom μ a₀ j T := by
+  simp only [mom, psi, h]
+
+omit [IsProbabilityMeasure P] in
+lemma near_same {T : ℝ} (h : a T = a₀ T) {z : ℂ} {n : ℤ} {C : ℝ} :
+    ‖z - (a T + (height n / Balance.halfGap (posHalf P) (negHalf P) a T : ℝ) * Complex.I)‖ ≤
+      C * spread (posHalf P) (negHalf P) a T ↔
+    ‖z - (a₀ T + (height n / Balance.halfGap (posHalf P) (negHalf P) a₀ T : ℝ) * Complex.I)‖ ≤
+      C * spread (posHalf P) (negHalf P) a₀ T := by
+  simp only [Balance.halfGap, spread, var, mean, mom_same h, h]
+
+/-- The index determines the size of the weight. -/
+theorem follows_of (hf : Framed P K a₀ a') (ha : IsBalance P a) {z : ℝ → ℂ} {n : ℤ} {T₀ : ℝ}
+    (h0 : ∀ T, T₀ ≤ T → heat P T (z T) = 0) (hi : HasIndex P a z n) :
+    ∃ C T₁, T₀ ≤ T₁ ∧ Follows P a₀ z n C T₁ := by
+  obtain ⟨C₀, hC₀⟩ := hi
+  obtain ⟨T₁, h1⟩ := eventually_atTop.mp (hC₀.and (eventually_gt_atTop 0))
+  have hz (T : ℝ) (hT : max T₀ T₁ ≤ T) := (near_same (IsBalance.unique hf.ends ha hf.balance.equal
+    (h1 T ((le_max_right _ _).trans hT)).2)).mp (h1 T ((le_max_right _ _).trans hT)).1
+  have h0' (T : ℝ) (hT : max T₀ T₁ ≤ T) := h0 T ((le_max_left _ _).trans hT)
+  obtain ⟨C, T₂, hC, hw⟩ := hf.ends.weight_near hf.balance h0' hz
+  have := hf.ends.halves.neZero_right
+  have := hf.ends.halves.neZero_left
+  have hs (T : ℝ) := hf.balance.spread_nonneg T
+  refine ⟨max C₀ C, max (max T₀ T₁) T₂, (le_max_left _ _).trans (le_max_left _ _),
+    fun T hT ↦ h0' T ((le_max_left _ _).trans hT), fun T hT ↦ ?_, fun T hT ↦ ?_⟩
+  · exact (hz T ((le_max_left _ _).trans hT)).trans
+      (mul_le_mul_of_nonneg_right (le_max_left _ _) (hs T))
+  · obtain ⟨e, he, hw'⟩ := hw T ((le_max_right _ _).trans hT)
+    exact ⟨e, he.trans (mul_le_mul_of_nonneg_right (le_max_right _ _) (hs T)), hw'⟩
+
+/-- The two notions of a common index agree. -/
+theorem commonIndex_iff (hP : Framed P K a₀ a') (hR : Framed R K b₀ b') (ha : IsBalance P a)
+    (hb : IsBalance R b) (n : ℤ) : CommonIndex P R a b n ↔ n ∈ indices P R a₀ b₀ := by
+  constructor
+  · rintro ⟨z, y, T₀, cz, cy, hz, hy, iz, iy, h⟩
+    obtain ⟨C₁, T₁, t1, f1⟩ := follows_of hP ha hz iz
+    obtain ⟨C₂, T₂, t2, f2⟩ := follows_of hR hb hy iy
+    have := hP.ends.halves.neZero_right
+    have := hP.ends.halves.neZero_left
+    have := hR.ends.halves.neZero_right
+    have := hR.ends.halves.neZero_left
+    have t3 : T₀ ≤ max T₁ T₂ := t1.trans (le_max_left _ _)
+    exact ⟨z, y, max C₁ C₂, max T₁ T₂,
+      follows_mono f1 hP.balance.spread_nonneg (le_max_left _ _) (le_max_left _ _),
+      follows_mono f2 hR.balance.spread_nonneg (le_max_right _ _) (le_max_right _ _),
+      cz.mono (Ici_subset_Ici.mpr t3), cy.mono (Ici_subset_Ici.mpr t3),
+      fun T hT ↦ (h T (t3.trans hT)).1, fun T hT ↦ (h T (t3.trans hT)).2⟩
+  · rintro ⟨z, y, C, T₁, h⟩
+    refine ⟨z, y, T₁, h.cont_left, h.cont_right, h.left.zero, h.right.zero, ⟨C, ?_⟩, ⟨C, ?_⟩,
+      fun T hT ↦ ⟨h.weight T hT, h.peak T hT⟩⟩
+    · filter_upwards [eventually_ge_atTop T₁, eventually_gt_atTop 0] with T hT h0
+      exact (near_same (IsBalance.unique hP.ends ha hP.balance.equal h0)).mpr (h.left.near T hT)
+    · filter_upwards [eventually_ge_atTop T₁, eventually_gt_atTop 0] with T hT h0
+      exact (near_same (IsBalance.unique hR.ends hb hR.balance.equal h0)).mpr (h.right.near T hT)
+
+/-- **Laws with the same two ends and infinitely many common indices are equal.** -/
+theorem coincide (hP : Ends P K) (hR : Ends R K) (ha : IsBalance P a) (hb : IsBalance R b)
+    (h : {n | CommonIndex P R a b n}.Infinite) : P = R := by
+  obtain ⟨a₀, a', fP⟩ := exists_framed hP
+  obtain ⟨b₀, b', fR⟩ := exists_framed hR
+  refine Two.coincide P R K a₀ a' b₀ b' fP fR (shared_of_infinite ?_)
+  rwa [show indices P R a₀ b₀ = {n | CommonIndex P R a b n} from
+    ext fun n ↦ (commonIndex_iff fP fR ha hb n).symm]
+
+end balance
 
 variable {μ ν : Measure ℝ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {K L : ℝ}
 
-/-- The second case: opposite ends and infinitely many common indices, for suitable orientations. -/
-def Joined (μ ν : Measure ℝ) : Prop := ∃ (K : ℝ) (σ τ : Bool) (a a' b b' : ℝ → ℝ),
-  Framed (side μ σ) K a a' ∧ Framed (side ν τ) K b b' ∧ (indices (side μ σ) (side ν τ) a b).Infinite
+/-- The second case: the same two ends and infinitely many common indices, for suitable
+orientations. -/
+def Joined (μ ν : Measure ℝ) : Prop := ∃ (K : ℝ) (σ τ : Bool),
+  Ends (side μ σ) K ∧ Ends (side ν τ) K ∧ ∀ a b, IsBalance (side μ σ) a → IsBalance (side ν τ) b →
+    {n | CommonIndex (side μ σ) (side ν τ) a b n}.Infinite
 
 theorem ends_matching {l : Filter ℝ} [l.NeBot] (hl : l ≤ 𝓝[>] 0) (hμ : Ends μ K)
     (hν : Ends ν L) (ha : Agreement μ ν l) : (μ = ν ∨ μ = mirror ν) ∨ Joined μ ν := by
@@ -85,7 +184,10 @@ theorem ends_matching {l : Filter ℝ} [l.NeBot] (hl : l ≤ 𝓝[>] 0) (hμ : E
     subst hK
     obtain ⟨p,p',hp⟩ := exists_framed (hside hμ σ)
     obtain ⟨q,q',hq⟩ := exists_framed (hside hν τ)
-    exact Or.inr ⟨K, σ, τ, p, p', q, q', hp, hq, infinite_of_shared (hS.common hV hp hq)⟩
+    refine Or.inr ⟨K, σ, τ, hp.ends, hq.ends, fun a₁ b₁ ha₁ hb₁ ↦ ?_⟩
+    rw [show {n | CommonIndex (side μ σ) (side ν τ) a₁ b₁ n} = indices (side μ σ) (side ν τ) p q from
+      ext fun n ↦ commonIndex_iff hp hq ha₁ hb₁ n]
+    exact infinite_of_shared (hS.common hV hp hq)
 
 /-- **The matching of the indices.** Two compact laws whose errors agree to infinite order are
 congruent, or they have opposite ends and infinitely many common indices after shifts and
@@ -109,3 +211,6 @@ theorem matching {l : Filter ℝ} [l.NeBot] (hl : l ≤ 𝓝[>] 0) (hμ : IsComp
       · exact Or.inr ⟨s,t,h⟩
 
 end MMSE.Article
+
+#print axioms MMSE.Article.matching
+#print axioms MMSE.Article.coincide

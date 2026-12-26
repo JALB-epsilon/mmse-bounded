@@ -1,0 +1,119 @@
+\section{Motion during a time comparable to the distance}\label{sec:box}
+
+A zero at distance $R$ from the balance point must be controlled over time intervals much longer than $R$. We divide such a time into intervals of length comparable to $R$. The bound for the motion on one interval must be small enough that the sum over all intervals remains small. The next lemma gives such a bound. The number $M$ in it will be $R$ times the integral of the variance over the interval.
+
+\begin{lemma}\label{box}\lean{box}
+Let $0<k_0\le k_1$ and $0<\eta\le\min(\frac1{100},\frac{k_0}{32})$. There are $h\ge4$, $C>0$ and $c>0$ with the following property. Let $k_0\le k\le k_1$, $D\ge1$, $M>0$ and $M\log(2+D)\le cD$. Let $g_+$ and $g_-$ be entire with the drifts $k$ and $-k$, and suppose that for
+$|t-T|\le hD$
+\begin{equation}\label{boxhyp}
+ |g_\pm(t,z)|\le\e^M\ \text{ for }|z|<hD,\qquad |g_\pm(t,w_\pm)|\ge\e^{-M}\ \text{ for some }|w_\pm|\le D .
+\end{equation}
+Let $Z$ be a continuous path of zeros of $\e^{kz}g_++\e^{-kz}g_-$ on $[T-3D,T]$ with $|Z|\le\eta D$. Then
+\begin{equation}\label{boxbound}
+ |Z(s)-Z(T)|\le CM\log(2+D)\qquad(T-D\le s\le T).
+\end{equation}
+\end{lemma}
+
+The rest of this section is the proof. The two factors have about $M$ zeros at a distance of the order $D$. The zeros of $g_+$ drift to the left with speed $k$, and those of $g_-$ drift to the right. So each zero of $g_+$ or $g_-$ stays close to $Z$ only briefly, and there are few of them. To turn this into a bound on $Z$, we first build a nondecreasing function that measures how many zeros pass near a path. We then bisect the time interval to separate times when zeros of the two factors are nearby from times when they stay away, and finally sum the motion of $Z$ over the resulting intervals.
+
+\subsection{Two increasing functions}\label{sec:increase}
+We first construct a nondecreasing function along a slowly varying real path that measures how many zeros of $g_+$ and $g_-$ pass near it. If $h$ is large, then by Lemma~\ref{localrep} the functions $g_\pm(t,\cdot)$ are represented with $(CM,CM/D)$ on a disc about zero whose radius is a large multiple of $D$. Let $\phi$ be the real part with a cutoff at this large scale. With a fixed large number $\alpha$, we
+apply the construction \eqref{envelope} to the two lists
+\begin{equation}\label{lists}
+ x_i^\pm(t)=\phi\big(p_i^\pm\pm k(t-T)\big),
+\end{equation}
+where $p_i^\pm$ are the zeros of $g_\pm(t,\cdot)$. As in Section~\ref{sec:motion} we complete each list by points $x_i^\pm=0$ to a fixed length $CM$. In these coordinates the drift is removed, and the velocities of the points come only from pair forces and a remainder $O(M/D)$. Let $\ell$, $L_\pm$ and $U_\pm$ be the functions in \eqref{envelope} for the two lists. For a Lipschitz function $x(t)$ with
+$|x'|\le k_0/2$ and $|x|\leq CD$ we put
+\[
+ W_x(t)=U_+\big(t,x+k(t-T)\big)-U_-\big(t,x-k(t-T)\big).
+\]
+Let $s\le X=x\pm k(t-T)$ be a point at which the maximum $H_\pm(t,X)$ is attained. By \eqref{envvelocity} the derivative of $\pm U_\pm(t,X)$ is
+\[
+ \pm\Big(L_\pm(s)X'-\sum_i\ell(s-x_i^\pm)(x_i^\pm)'\Big)\ge L_\pm(s)\Big(k-|x'|-\frac C\alpha-\frac{CM}D\Big)\ge\frac{k_0}4L_\pm(s),
+\]
+because the bound \eqref{cancel} contains a factor $L_\pm(s)$. Since $L_\pm(s)=1$ or $s=X$,
+\begin{equation}\label{growth}
+ W_x'\ge\frac{k_0}4\Big(\min\big(1,L_+(x+k(t-T))\big)+\min\big(1,L_-(x-k(t-T))\big)\Big).
+\end{equation}
+So $W_x$ is nondecreasing, and each of its two parts is nondecreasing too. By \eqref{envsize},
+\begin{equation}\label{total}
+ 0\le W_x(t_1)-W_x(t_0)\le CM\log(2+D)
+\end{equation}
+for all times under consideration. The number on the right is the bound that we want, and the growth of $W_x$ measures how many zeros come close to $x$.
+
+To detect times when many zeros cluster near a point, we also need a lower bound for the spatial growth of $U_\pm$. For a point $x_0$, $r\ge\alpha$ and a list $(x_i)$ let
+\begin{equation}\label{push}
+ \Pi(x_0,r)=\sum_{|x_i-x_0|\le r}\alpha\log\Big(1+\frac r\alpha\Big)+\sum_{|x_i-x_0|>r}\frac{\alpha r}{\alpha+|x_i-x_0|}.
+\end{equation}
+
+\begin{lemma}\label{spreadlemma}\lean{spreadlemma}
+There is $c>0$ such that $U(x_0+4r)-U(x_0-4r)\ge c\min(r,\Pi(x_0,r))$.
+\end{lemma}
+
+\begin{proof}
+If $H$ is constant on $[x_0-4r,x_0-2r]$ or on $[x_0+2r,x_0+4r]$, then $U$ increases by $2r$ there. Otherwise there are points $s_-$ and $s_+$ in these two intervals with $H(s_\pm)=P(s_\pm)$, and
+\[
+ U(s_+)-U(s_-)=\sum_i\big(\psi(s_+-x_i)-\psi(s_--x_i)\big).
+\]
+A point with $|x_i-x_0|\le r$ is at a distance of at least $r$ from both $s_\pm$ and between them, so its term is at least $4\alpha\log(1+r/\alpha)$. For the other points we use $\psi'=\ell$.
+\end{proof}
+
+\subsection{Bisection}
+To separate the times when zeros of the two factors are nearby from the times when they stay away, we bisect $[T-D,T]$ repeatedly. For an interval $I=[t_I-d,t_I]$ let $\Pi_\pm(I,t)$ be the number \eqref{push} for the list $(x_i^\pm(t))$, with $x_0=\re Z(t_I)\pm k(t-T)$ and $r=8h_0d$, where $h_0\ge\max(1,6k_1,\alpha)$ is a constant. We call $I$ \emph{quiet} if
+\[
+ \Pi_\pm(I,t)\le\epsilon d\qquad(t_I-3d\le t\le t_I)
+\]
+for both signs, where $\epsilon>0$ is a small fixed number. We bisect an interval if it is quiet and $d\ge2$, and we stop otherwise. This leaves final intervals of two kinds: quiet ones with $1\le d<2$, and ones that are not quiet. The next lemma bounds the motion of $Z$ on a quiet interval and allows us to pass the assumption on $\re Z$ to its two halves.
+
+\begin{lemma}\label{sparse}\lean{sparse}
+Let $0<k_0\le k_1$, $0<\eta\le\min(\frac1{100},\frac{k_0}5)$ and $h_0\ge\max(1,6k_1)$. There is $\epsilon_1>0$ with the following property. Let $k_0\le k\le k_1$, $d\ge1$, and let $g_\pm$ be entire with the drifts $\pm k$. Let $Z$ be a continuous path of zeros of $\e^{kz}g_++\e^{-kz}g_-$ on
+$[t_I-3d,t_I]$. Suppose that at all these times $g_+$ and $g_-$ are represented on $B(Z(t_I),4h_0d)$ with $(n,\epsilon_1)$, where $n$ is an integer with $n\log(2+d)\le\epsilon_1d$, and that $|\re Z(t)-\re Z(t_I)|\le2\eta d$. Then
+\begin{align}
+ |\re Z(t)-\re Z(t_I)|&\le\tfrac12\eta d&&(t_I-2d\le t\le t_I),\label{realstep}\\
+ |\im Z(t)-\im Z(t_I)|&\le\eta d&&(t_I-3d\le t\le t_I).\label{imstep}
+\end{align}
+\end{lemma}
+
+The lemma applies to a quiet interval if $\epsilon$ and $M/D$ are small. Indeed, by \eqref{push} at most $C\epsilon d/\log(2+d)$ points of each list satisfy $|x_i^\pm-x_0|\le8h_0d$. We put the corresponding zeros into the product in \eqref{represented}. For every other zero and every point $z$ of $B(Z(t_I),4h_0d)$ the distance is at least
+$\frac12|x_i^\pm-x_0|$. So by the second sum in \eqref{push} these zeros contribute $O(\epsilon)$ to the logarithmic derivative, and the factor without zeros contributes $O(M/D)$.
+
+If $I$ satisfies \eqref{realstep}, then its two halves satisfy the assumption on $\re Z$, since for $d'=d/2$ the interval of length $3d'$ before the end of a half is contained in $[t_I-2d,t_I]$, and $2\cdot\frac12\eta d=2\eta d'$. The interval $[T-D,T]$ satisfies the assumption because $|Z|\le\eta D$. So the assumption holds for all intervals that
+occur, the final ones included.
+
+\begin{proof}
+We write $\epsilon$ for $\epsilon_1$. If $n=0$, there are no zeros nearby. Then $P_\pm=\partial_zg_\pm/g_\pm$ and their derivatives are $O(\epsilon)$ near the path, and \eqref{quotient} gives $|Z'|\le C\epsilon$. This proves both claims.
+
+Now let $n\ge1$. The assumption on $n$ forces $d$ to be large when $\epsilon$ is small. The estimate \eqref{imstep} follows from Lemma~\ref{motion}\ref{mo3} with $\alpha=\epsilon^{-1/2}$ in a bounded number of steps. To prove \eqref{realstep}, we compare the sizes of the two factors. Let $\pi_\pm(t)$ be the maximum of $|g_\pm(t,\cdot)|$ on the disc of radius $d$ about
+$Z(t_I)$. It changes slowly in time. Indeed, the maximum of $|g_\pm(t,\cdot)|$ on the disc of radius $4d$ is at most $\exp(C(n+\epsilon d))\,\pi_\pm(t)$. By the three circles theorem the maximum on the disc of radius $(1+\theta)d$ is at most
+$\exp(C\theta(n+\epsilon d))\,\pi_\pm(t)$ for $0<\theta\le1$. We choose $\theta=\min(1,1/(n+\epsilon d))$. Let $z_0$ be a point at which the maximum $\pi_\pm(t)$ is attained. Cauchy's estimate on the disc of radius $\theta d$ about $z_0$ gives
+\[
+ \Big|\frac{\partial_zg_\pm}{g_\pm}\Big|\le C\Big(\frac nd+\epsilon+\frac1d\Big),\qquad\Big|\frac{\partial_z^2g_\pm}{g_\pm}\Big|\le C\Big(\frac nd+\epsilon+\frac1d\Big)^2\qquad\text{at }z_0 .
+\]
+So $\log\pi_\pm$ changes by at most $C\epsilon' d$ over a time of length $3d$, where $\epsilon'\to0$ as $\epsilon\to0$. Here we use that $d$ is large, so that $1/d$ is small.
+
+Hence there are constants $\Lambda_\pm$, independent of $t$, such that $\log\pi_\pm(t)=\Lambda_\pm+O(\epsilon'd)$. Let $x_*=(\Lambda_--\Lambda_+)/(2k)$. At points with $\re z\ge x_*+\theta_1d$ the term $\e^{kz}g_+$ is larger than $\e^{-kz}g_-$ by a factor $\exp(ck\theta_1d)$, except near the zeros of $g_+$. So in this region the function
+\[
+ \e^{-kz}\big(\e^{kz}g_++\e^{-kz}g_-\big)=g_++\e^{-2kz}g_- ,
+\]
+which has the drift $k$, is up to the zero-free factor of $g_+$ close to a polynomial of degree $n$. By Lemma~\ref{localrep} it is represented on discs of a radius comparable to $\theta_1d$ with $(Cn,C\epsilon+Cn/d)$. Suppose that $\re Z(t)\ge x_*+2\theta_1d$ for some $t\in[t_I-2d,t_I]$. We follow the zero backwards in time, so that the drift pushes it further to the right and keeps it in this region. Applying Lemma~\ref{motion}\ref{mo1} in moving discs, we see that it follows the drift up to a small error, so $\re Z(t-d)\ge\re Z(t)+\frac9{10}kd$. This contradicts the assumption on $\re Z$, which bounds the difference of the two real parts by $4\eta d\le\frac45k_0d$. Hence $\re Z(t)$ stays below $x_*+2\theta_1d$ on $[t_I-2d,t_I]$, and in the same way $\re Z(t)\ge x_*-2\theta_1d$. Comparing the values at $t$ and $t_I$ with $\theta_1=\eta/8$ gives \eqref{realstep}.
+\end{proof}
+
+\subsection{The sum over the final intervals}
+
+\begin{proof}[Proof of Lemma~\ref{box}]
+Let $x(t)$ be the piecewise linear function that agrees with $\re Z$ at the end points of the final intervals. By Lemma~\ref{sparse} its slope is at most $2\eta\le k_0/16$. We extend $x$ by constants outside $[T-D,T]$ and use the function $W=W_x$ from Section~\ref{sec:increase}. By \eqref{total} its total growth is at most $CM\log(2+D)$. We now bound the oscillation of $Z$ separately on the quiet final intervals and on the remaining ones.
+
+\emph{Quiet final intervals.} Let $I$ be quiet with $1\le d<2$. If $\epsilon$ is small, then the first sum in \eqref{push} is empty, so all zeros of the two factors stay at least a constant distance from $Z$. Hence
+\[
+ \Big|\frac{\partial_zg_\pm}{g_\pm}\Big|+\Big|\partial_z\frac{\partial_zg_\pm}{g_\pm}\Big|\le C\Big(L_\pm\big(x\pm k(t-T)\big)+\frac MD\Big)
+\]
+at $Z(t)$ for $t\in I$, where $L_\pm$ is also small. By \eqref{quotient} and \eqref{growth} we have $|Z'|\le CW'+CM/D$. Integrating over all quiet final intervals, whose total length is at most $D$, we see that the sum of the oscillations of $Z$ over these intervals is at most $C(M\log(2+D)+M)$.
+
+\emph{Other final intervals.} Let $I$ not be quiet. Then there are a sign and a time $t\in[t_I-3d,t_I]$ with $\Pi_\pm(I,t)>\epsilon d$. We take the sign $+$. By Lemma~\ref{spreadlemma} the function $U_+(t,\cdot)$ increases by at least $cd$ on an interval about $\re Z(t_I)+k(t-T)$ whose length is a multiple of $d$. We join its end points to the graph of $x$: there is a constant $\beta$ such that $x(t-\beta d)$ can be joined to the left end point, and the right end point to $x(t+\beta d)$, by lines of slope at most $k_0/2$. By \eqref{growth} the function $U_+$ is nondecreasing along each such line. Following $U_+$ from $x(t-\beta d)$ to the left end point, across the interval at time $t$, and then from the right end point to $x(t+\beta d)$, and using that the other term of $W$ is nondecreasing along the graph of $x$, we obtain
+\[
+ W(t+\beta d)-W(t-\beta d)\ge cd .
+\]
+We choose a disjoint subfamily among the intervals $[t-\beta d,t+\beta d]$, beginning with the longest ones, whose threefold enlargements cover all of them. Taking $\beta$ large enough that each final interval $I$ is contained in its interval $[t-\beta d,t+\beta d]$, and using that the final intervals are disjoint, we see that the sum of their lengths $d$ is at most a constant times the sum over the disjoint subfamily, and hence at most a constant times the total growth of $W$. If $I$ is not $[T-D,T]$, then its parent interval is quiet, so Lemma~\ref{sparse} and the assumption on $\re Z$ for the parent interval show that the oscillation of $Z$ on $I$ is at most $Cd$. If $[T-D,T]$ itself is not quiet, then it is the only final interval, and this bound follows from $|Z|\le\eta D$. Summing over these intervals gives a total oscillation of at most $CM\log(2+D)$.
+
+Together we have \eqref{boxbound}.
+\end{proof}

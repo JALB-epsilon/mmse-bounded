@@ -1,0 +1,153 @@
+\section{A zero stays near the balance point}\label{sec:passages}
+
+We return to a law $\rho$ with the ends $\pm K$ and to a continuous path $z(T)$ of zeros of $F=F_\rho$. Let
+\[
+ \gamma(T)=\max\big(|\re z(T)-a(T)|,\,|\im z(T)|\big)
+\]
+be its distance to the balance point. Suppose that $\gamma$ is not bounded. Then for every large $R$ of the form $2^i$ there is a \emph{passage}, that is, a time interval in which $\gamma$ grows from $R$ to $2R$ for the first time. During a passage we can bound the motion by an integral of the variance $v$. Since $v$ is integrable, the sum of these bounds over all passages is finite, so some passage has a bound too small for $\gamma$ to reach $2R$.
+
+\subsection{Moving coordinates}
+To study $F$ near a time $T_1$, we shift to moving coordinates and split $F$ into the two half laws. Fix $T_1$ and choose real numbers $d$ and $k>0$. Put $m_\pm=d\pm k$, let $\E_\pm$ be the expectation for the weighted half laws at the time $T_1$, and let
+\begin{equation}\label{factors}
+ g_\pm(t,u)=\E_\pm\exp\Big(uD_\pm+t\Big(\pm kD_\pm+\frac{D_\pm^2}2\Big)\Big),\qquad D_\pm=X-m_\pm .
+\end{equation}
+Then
+\begin{equation}\label{splitF}
+ F(T_1+t,a(T_1)-dt+u)=S(T_1)\,\e^{du+t(k^2-d^2)/2}\big(\e^{ku}g_+(t,u)+\e^{-ku}g_-(t,u)\big),
+\end{equation}
+since $\frac12X^2-dX=\frac12(k^2-d^2)\pm kD_\pm+\frac12D_\pm^2$. The functions $g_\pm$ are entire and have the drifts $\pm k$. We will choose $d$ and $k$ so that $m_\pm$ are the means of the two half laws at $T_1$ or at a later time. Then
+$\frac K2\le k\le2K$, and $\pm kD_\pm+\frac12D_\pm^2=\pm D_\pm(k\pm\frac12D_\pm)$ has the sign of $\pm D_\pm$ and is comparable to $\pm D_\pm$.
+
+\subsection{Long passages}
+We first bound the motion of $\gamma$ near a time $T_1$ that is late compared with $R$. For $D\ge1$ let
+\begin{equation}\label{Ndef}
+ M=D\int_{T_1-h_1D}^{T_1+h_1D}v(T)\dd T
+\end{equation}
+with a sufficiently large constant $h_1$, and let $d,k$ belong to the time $T_1$ itself. Then for $|t|\le hD$ and $|u|\le hD$ with the number $h$ of Lemma~\ref{box}
+\begin{equation}\label{twosided}
+ |g_\pm(t,u)|\le\e^{CM},\qquad g_\pm(t,0)\ge\e^{-CM},\qquad|a(T_1+t)-a(T_1)+dt|\le CM .
+\end{equation}
+The last estimate follows from \eqref{aprime} and \eqref{rates}. For $u=0$ we compare $g_\pm(t,0)$ with the half mass at the balance point of the time $T_1+t$. By \eqref{rates} the derivative of its logarithm differs from $\frac12(k^2-d^2)$ by $O(v)+O(\int v)$, and so $\log g_\pm(t,0)=O(M)$ for $|t|\le h_1D$. This also gives the first estimate. Indeed, let $V=\pm kD_\pm+\frac12D_\pm^2$. By the bound for $g_\pm(t,0)$ at the endpoints, $\E_\pm\e^{h_1DV}+\E_\pm\e^{-h_1DV}$ is at most $2\e^{CM}$, and for $|u|,|t|\le hD$ we have $|uD_\pm+tV|\le h_1D|V|$ if $h_1$ is large. Therefore
+\[
+ |g_\pm-1-\E_\pm(uD_\pm+tV)|\le\E_\pm\big(\e^{h_1DV}+\e^{-h_1DV}-2\big)\le2\big(\e^{CM}-1\big),
+\]
+where we have used $|\e^x-1-x|\le\e^{|x|}+\e^{-|x|}-2$, and the linear term is $\frac12tv_\pm(T_1)=O(M)$ by \eqref{unit}. Hence Lemma~\ref{box} applies and gives a large constant $h_2$ such that for large $R$, $D=h_2R$ and late $T_1$,
+\begin{equation}\label{longstep}
+ \sup_{T_1-D\le T\le T_1}|\gamma(T)-\gamma(T_1)|\le CM\log R\qquad\text{if }\gamma\le2R\text{ on }[T_1-3D,T_1]\text{ and }M\log R\le cR .
+\end{equation}
+
+\subsection{Only later times}
+At the beginning of a passage we cannot use \eqref{twosided}. The integral in \eqref{Ndef} contains times before the passage, and it would be counted again in many other passages. We need a bound that contains only later times, with a weight that vanishes at the beginning.
+
+\begin{lemma}\label{entropy}\lean{entropy}
+Let $\pi_t$ be the weighted probability measure of one of the half laws at the balance point of the time $T_1+t$. If $|a'|\le A_0$ on $[T_1,T_1+l]$, then the relative entropy of $\pi_l$ with respect to $\pi_0$ satisfies
+\[
+ \int\log\frac{\dd\pi_l}{\dd\pi_0}\dd\pi_l\le(K+A_0)^2\int_0^lt\,v_\pm(T_1+t)\dd t .
+\]
+\end{lemma}
+
+\begin{proof}
+Let $\Phi_t(x)=\frac12tx^2+(a(T_1+t)-a(T_1))x$. Then $\dd\pi_t/\dd\pi_0=\e^{\Phi_t}/\int\e^{\Phi_t}\dd\pi_0$, and the relative entropy of $\pi_t$ with respect to $\pi_0$ is
+$\int\Phi_t\dd\pi_t-\log\int\e^{\Phi_t}\dd\pi_0$. Its derivative in $t$ is the covariance of $\Phi_t$ and $\partial_t\Phi_t$ under $\pi_t$. On the support, the functions $\Phi_t$ and $\partial_t\Phi_t$ have the Lipschitz constants $(K+A_0)t$ and $K+A_0$. So the covariance is at most
+$(K+A_0)^2t\,v_\pm(T_1+t)$.
+\end{proof}
+
+We now bound $g_\pm$ in terms of later times. Fix $J\ge1$. Let $A$ be a large constant, let $l=\Theta R$ with a constant $\Theta$ that is large compared with $A$ and $J$, let $d,k$ belong to the time $T_1+l$, and put
+\begin{equation}\label{Mlater}
+ M=C_1\Big(1+\int_0^{\Theta R}t\,v(T_1+t)\dd t\Big).
+\end{equation}
+Then there are $c,\varkappa>0$ such that for $0\le t\le JR$ and with a suitable $C_1$
+\begin{align}
+ |g_\pm(t,u)|&\le\e^M&&(-ct\le\pm\re u\le AR),\label{later1}\\
+ g_\pm(t,x)&\ge\e^{-M}&&(x\in\R),\label{later2}\\
+ |\e^{\pm2ku}g_\pm(t,u)|&\le\e^{M+\varkappa\re(\pm u)}&&(\pm\re u\le0).\label{later3}
+\end{align}
+We prove this for the sign $+$. If $D_+\le0$, then the real part of the exponent in \eqref{factors} is not positive for $\re u\ge-ct$. If $D_+>0$, it is at most $\Phi_l(X)-\Phi_l(m_+)$ for $\re u\le AR$, because $\Theta$ is large and $a'$ is small. Hence
+$|g_+|\le1+\e^{-\Phi_l(m_+)}\int\e^{\Phi_l}\dd\pi_0$. The relative entropy of $\pi_l$ with respect to $\pi_0$ is not negative, so by the formula in the proof of Lemma~\ref{entropy} $\log\int\e^{\Phi_l}\dd\pi_0\le\int\Phi_l\dd\pi_l$, and
+$\int\Phi_l\dd\pi_l-\Phi_l(m_+)=\frac12lv_+(T_1+l)$, which is at most $CM$ by \eqref{unit}. This is \eqref{later1}. For \eqref{later2} we use Jensen's inequality for the measure $\pi_l$, whose mean value is $m_+$: the logarithm of $g_+(t,x)$ is at least the mean value of the exponent
+under $\pi_l$, which is $\geq0$, minus the relative entropy, and Lemma~\ref{entropy} bounds the relative entropy by $CM$. For \eqref{later3} we write $2ku+uD_+=u(X+k-d)$. On the support of the positive half $X+k-d\ge\varkappa$, and the rest of the exponent is the one in \eqref{later1} for $u=0$.
+
+There is also a relation between different times. If $\xi$ is a standard Gaussian variable, then for $s\ge0$
+\begin{equation}\label{backward}
+ g_\pm(0,u)=\E\,g_\pm\big(s,\,u\mp ks+\ii\sqrt s\,\xi\big).
+\end{equation}
+This follows from $\E\,\e^{\ii\sqrt s\xi D}=\e^{-sD^2/2}$. So a lower bound at the time $0$ gives a lower bound at the time $s$ at some point nearby.
+
+\subsection{Good heights}
+At the beginning of the passage, at small times $t$, we need lower bounds for $|g_\pm|$ at a distance of about $t$ from the imaginary axis. By \eqref{later2} we only have them on the real axis. The next lemma gives them for most heights and for all scales at once.
+
+\begin{lemma}\label{heights}\lean{heights}
+Let $g$ be holomorphic in the strip $0<\re z<A_1$ with $|g|\le\e^M$ there, and let $|g(A_1/2)|\ge\e^{-M}$, where $M\ge1$. Let $B_0\ge1$, $B_0R\le A_1/20$ and $L\ge168B_0^2$. Then the set of all $y\in[-A_1/20,A_1/20]$ for which there is $r\in(0,R]$ with
+\[
+ |g|<\e^{-L}\quad\text{on the disc of radius }\tfrac r4\text{ about }B_0r+\ii y
+\]
+has a measure of at most $5040A_1B_0M/L$.
+\end{lemma}
+
+\begin{proof}
+By a covering argument there are finitely many such points $y_i$ with scales $r_i$ such that the corresponding discs are separated and the sum of the $r_i$ is at least a fixed fraction of the measure. Let $p_i=B_0r_i+\ii y_i$ be the centers. The function
+\[
+ \mathcal B(z)=\prod_i\frac{z+\overline{p_i}}{z-p_i}
+\]
+has modulus one on the imaginary axis and modulus at least one in the right half plane. We choose an integer $\theta$ of the order $L/B_0^2$ and apply the maximum principle to $g\,\mathcal B^{\theta}$ on the strip without the discs. On the boundary of a disc the factor with the pole $p_i$ is at most $8B_0+1$, and the other factors are controlled because the discs are separated, so the small size of $g$ compensates for $\mathcal B^\theta$. On the line $\re z=A_1$ the product $\mathcal B^\theta$ is at most $\exp(C\theta\sum r_iB_0/A_1)$. At the point $A_1/2$ it is at least $\exp(c\theta\sum r_iB_0/A_1)$, with a larger constant in the exponent. Since $|g(A_1/2)|\ge\e^{-M}$ and $|g|\le\e^M$, this gives $\theta B_0\sum r_i\le CMA_1$.
+\end{proof}
+
+\subsection{Short passages}
+The next proposition shows that a passage lasts at least $JR$ if the integral in \eqref{Mlater} is small.
+
+\begin{prop}\label{start}\lean{start}
+For every $J>0$ there are $\Theta\geq 0$, $\epsilon>0$ and $R_0$ with the following property. Let $R\ge R_0$, $T_1\ge R_0$ and $0\le s\le JR$, and suppose that
+\begin{equation}\label{light}
+ \Big(\frac1R+\frac1R\int_0^{\Theta R}t\,v(T_1+t)\dd t\Big)\log R\,\log\log R<\epsilon .
+\end{equation}
+If $\gamma(T_1)\le R$ and $\gamma\le2R$ on $[T_1,T_1+s]$, then $\gamma(T_1+s)\le\frac95R$.
+\end{prop}
+
+\begin{proof}
+We use the coordinates \eqref{splitF} with $d,k$ at the time $T_1+\Theta R$, and we write $Z(t)=z(T_1+t)-a(T_1)+dt$. Since $a'$ and $d$ are small, $Z(t)$ and $z-a$ differ by a small multiple of $R$. Let $M$ be the number \eqref{Mlater}. By \eqref{light}, $M\log R\log\log R\le C\epsilon R$.
+
+\emph{The real part.} Let $\re Z\ge\frac R2$. In this region we multiply by $\e^{-ku}$ and use the function $g_++\e^{-2ku}g_-$, which has the drift $k$. By \eqref{later1} and \eqref{later3} its modulus is at most $2\e^{M}$, and at real points it is at least $\e^{-M}$ by \eqref{later2}. A finite chain of discs carries this lower bound from the real axis to all points of this region with $|\im u|\le3R$. Hence the function has the size $CM$ at the scale $cR$ near these points. By the remark after Lemma~\ref{exit}, $Z$ follows the drift, which goes to the left, so $\re Z$ cannot exceed $\frac{17}{10}R$. The same argument applies when $\re Z\leq-\frac R2$.
+
+\emph{The imaginary part at small times.} We show that $|\im Z|$ grows by at most a small multiple of $R$ up to a time $c_0R$, with a small constant $c_0$. By symmetry, it is enough to bound upward growth. Up to the time $c_1R/\log R$ this follows from Lemma~\ref{motion}\ref{mo1}. We apply it to $\e^{k^2t/2}(\e^{ku}g_++\e^{-ku}g_-)$, which has the drift zero, with $N=CR$, $b=C$ and $\alpha=c_2/\log R$. The second term of $\mathcal D$ is a small multiple of $R$ if $c_2$ is small, and then the first one is a small multiple of $R$ if $c_1$ is small compared with $c_2$.
+Let $t\in[c_1R/\log R,c_0R]$ be a time at which $Z$ reaches a height $y=\im Z(t)$ for the first time, and suppose that $y$ is not in the exceptional sets of Lemma~\ref{heights} for the functions $g_+(0,u)$ and $g_-(0,-u)$. We apply this lemma with $2R$ in place of $R$ and with $B_0=2K+3$, $A_1=AR$, $A\ge40B_0$ and $L=C_2M$. Here $C_2$ is a large constant, so that these exceptional sets have measure at most a small multiple of $R$. Let $r=t+|\re Z(t)|$. This is at most $2R$, by the bound for the real part. We claim that near $Z(t)$, at the scale $\epsilon_1r$
+and for the times in $[(1-\epsilon_1)t,t]$, either both factors have the size $CM$, or one of the functions $g_++\e^{-2ku}g_-$ and $\e^{2ku}g_++g_-$ has the size $CM$.
+
+To prove the claim, take a point near $B_0r+\ii y$ at which $|g_+(0,\cdot)|\ge\e^{-L}$. By \eqref{backward} and \eqref{later1}, for every $s\le t$ there is a point at distance at most a constant multiple of $r$ from $Z(t)$, with real part at least $r$, at which $|g_+(s,\cdot)|\ge\e^{-CM}$. For this we use that the part of the expectation in \eqref{backward} with
+$\sqrt s|\xi|>r$ is at most $2\e^{M-r/2}$, and that $M$ is small compared with $r\ge c_1R/\log R$. For $g_-$ there is such a point on the left side. If $|\re Z(t)|$ is small compared with $t$, then $Z(t)$ lies in the regions of \eqref{later1} for both signs, at distance of order $r$ from the boundary. A finite chain of discs carries the lower bounds to $Z(t)$, and both
+factors have the size $CM$. If $\re Z(t)$ is positive and comparable to $r$, then we argue in the same way for $g_++\e^{-2ku}g_-$, since the second term is exponentially small in $r$ by \eqref{later3}. If it is negative, we use $\e^{2ku}g_++g_-$.
+
+By the claim the functions are represented near $Z(t)$ with $N=CM$ and $b=C$, and this remains true on smaller discs. We use discs of radius $\epsilon_1t$, which is at most $\epsilon_1r$ and large compared with $M$. Let $l=\frac12\epsilon_1t$. If $|Z-Z(t)|\le l$ on $[(1-\epsilon_1)t,t]$, we put $t'=(1-\epsilon_1)t$. Otherwise let $t'$ be the last time before $t$ with $|Z(t')-Z(t)|=l$. Then the proof of \eqref{exittime}, or the corresponding
+argument for one factor, bounds $l$ from above by a multiple of $t-t'$. In both cases
+\begin{equation}\label{hit}
+ \im Z(t')\ge y-l,\qquad l\le C\Big(1+\frac{M\log R}t\Big)(t-t').
+\end{equation}
+We change the time variable to $\Omega(t)=t+M\log R\,\log t$ for $t\ge t_*=c_1R/(2\log R)$, and we put $\Omega(t)=\Omega(t_*)$ for $t<t_*$. The derivative is decreasing on $[t_*,\infty)$ and $t'\ge t_*$, so \eqref{hit} gives $l\le C(\Omega(t)-\Omega(t'))$. Let $w(y)$ be the value of $\Omega$ at the first time at which the height $y$ is reached. This is a nondecreasing function of $y$, and $w(y)-w(y-l)\ge l/C$ for all heights $y$ that are reached after the time $c_1R/\log R$ and are not exceptional. By a covering argument the measure of the set
+of these heights is at most a constant times the total growth of $w$, which is at most
+\[
+ \Omega(c_0R)-\Omega(t_*)\le c_0R+M\log R\,\big(\log\log R+C\big).
+\]
+If $c_0$ and $\epsilon$ are small, this is a small multiple of $R$. Together with the exceptional heights, the path covers only a small multiple of $R$ in height.
+
+\emph{The imaginary part at later times.} For $c_0R\le t\le JR$ we use a scale that is a small multiple of $R$. If $|\re Z|$ is small compared with $t$, then both factors have the size $CM$ near $Z$ by \eqref{later1}, \eqref{later2} and a chain of discs, and Lemma~\ref{exit}\ref{ex2} and~\ref{ex3} show that $Z$ stays in the disc for a time of at least $cR$ and that $\im Z$ changes by at most
+$\eta R$, with $\eta$ as small as we like. Otherwise we use one function as before. A bounded number of such steps covers the remaining time, so $|\im Z|$ changes by at most a small multiple of $R$. Combining the bounds on $\re Z$ and $\im Z$ gives $\gamma(T_1+s)\le\frac95R$.
+\end{proof}
+
+\subsection{Conclusion}
+
+\begin{proof}[Proof of Theorem~\ref{index}]
+Suppose that $\gamma$ is not bounded, and for large $i$ let $T_i$ be the first time with $\gamma(T_i)=2^i$. Let $R=2^i$. We choose $h_2$ as in \eqref{longstep}, then $J$ large compared with $h_1h_2$, and then $\Theta$ and $\epsilon$ as in
+Proposition~\ref{start}. Let $D=h_2R$ and
+\[
+ e_i=\frac1R+\frac1R\int_0^{\Theta R}t\,v(T_i+t)\dd t+\mathbf 1_{\{T_{i+1}-T_i\ge JR\}}\int_{T_i}^{T_{i+1}+h_1D}v(T)\dd T .
+\]
+We claim that $\sum_ie_i<\infty$. For the first term this is clear. For the second one, let $T$ be fixed. The numbers $(T-T_i)/2^i$ with $T_i\le T\le T_i+\Theta2^i$ are at most $\Theta$ and decrease at least by the factor $2$ from one $i$ to the next. So their sum is at most $2\Theta$, and the sum of the second terms is at most $2\Theta\int v$. For the last
+term, the intervals $[T_i,T_{i+1}]$ are disjoint. The intervals $[T_{i+1},T_{i+1}+h_1D]$ that belong to long passages are disjoint as well, because $D=h_22^i$, and a long passage with a larger number $j>i$ has the length $T_{j+1}-T_j\ge J2^j>h_1h_22^i$. So this sum is at most $2\int v$.
+
+Since $\sum1/(i\log i)$ diverges and $\sum_ie_i<\infty$, for every $\epsilon'>0$ there are infinitely many $i$ with $e_i\log R\log\log R<\epsilon'$, where $R=2^i$. Fix a small $\epsilon'>0$ and take such a large $i$. If $T_{i+1}-T_i\le JR$, then Proposition~\ref{start} with $s=T_{i+1}-T_i$ gives $\gamma(T_{i+1})\le\frac95R$, but $\gamma(T_{i+1})=2R$. So the passage is long. By
+Proposition~\ref{start}, $\gamma(T_i+JR)\le\frac95R$. We divide the time from $T_i+JR$ to $T_{i+1}$ into intervals of length $D$, where the last two may overlap, and apply \eqref{longstep} to each of them. The intervals in \eqref{Ndef} for the different steps overlap a bounded number of times and are contained in $[T_i,T_{i+1}+h_1D]$. So the sum of the numbers $M$ is at most $CRe_i$, and
+$\gamma$ changes by at most
+\[
+ CRe_i\log R\le\frac{C\epsilon'}{\log\log R}\,R<\frac R{10} .
+\]
+This contradicts $\gamma(T_{i+1})=2R$. So $\gamma$ is bounded, and the theorem follows, as we explained after its statement.
+\end{proof}

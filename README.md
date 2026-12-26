@@ -19,6 +19,11 @@ Guo, Wu, Shamai and Verdú conjectured in 2011 that the function $M_X$ determine
 
 If the laws do not agree up to a translation and a reflection, then $|M_X(s)-M_Y(s)|\ge s^n$ for some $n$ and all small $s>0$. The equivalence of 2, 3 and 4 was known ([Theorem 1.4](https://arxiv.org/abs/2612.27963)). The new statement is that they imply 1.
 
+## Related papers of the author
+
+- [A counterexample to the MMSE conjecture](https://arxiv.org/abs/2612.27963) shows that the conjecture is false without the assumption that the inputs are bounded.
+- [First absolute moments of partial sums do not characterize the Gaussian law](https://arxiv.org/abs/2612.20988) introduced the method behind that counterexample, for a question of Braverman, Mallows and Shepp.
+
 ## The formal statement
 
 The theorem is [`MMSE.bounded_inputs`](lean/Two/Final.lean). Its statement uses only definitions of Mathlib: random variables on two probability spaces that are bounded almost surely, independent noise with the law `gaussianReal 0 1`, and the conditional expectation of Mathlib. The lower bound is [`MMSE.bounded_separate`](lean/Two/Final.lean).
@@ -31,7 +36,7 @@ Three further theorems test the statement.
 | [`MMSE.error_zero`](lean/Two/Final.lean) | at $s=0$ the error is the variance |
 | [`MMSE.Article.least_error`](lean/Two/Sanity.lean) | no estimator that uses only the observation has a smaller error |
 
-Section 11 of the article lists the formal version of every numbered statement.
+Section 11 of the article lists the formal version of every numbered statement. The remarks between the numbered statements are not part of the formal proof.
 
 ## The files
 
@@ -52,7 +57,9 @@ lake exe cache get
 lake build
 ```
 
-[`lean/Audit.lean`](lean/Audit.lean) prints the axioms of every declaration that the article cites. They are `propext`, `Classical.choice` and `Quot.sound`.
+[`lean/Audit.lean`](lean/Audit.lean) collects the axioms behind every declaration that the article cites. They are `propext`, `Classical.choice` and `Quot.sound`, and the file does not compile if there is another one.
+
+The kernel of Lean and three further checkers, Nanoda, con-ron and con-leche, accepted the proof. See the [verification record](verification/README.md).
 
 ## License
 

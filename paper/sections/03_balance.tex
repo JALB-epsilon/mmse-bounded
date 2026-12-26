@@ -1,0 +1,150 @@
+\section{The place of a zero}\label{sec:balance}
+
+We now study the zeros of a single law at large positive times, and we show how to continue the small-time equations to all positive times. A translation puts the support of a nonconstant law into a symmetric position, and by \eqref{weightshift} it does
+not change the weights. We say that a law $\rho$ \emph{has the ends $\pm K$}, where $K>0$, if its support is contained in
+$[-K,K]$ and contains both $K$ and $-K$. We fix such a law and write $F=F_\rho$ and $W=W_\rho$.
+
+\subsection{The balance point}
+As $T\to\infty$, the weight $\e^{Tx^2/2}$ concentrates $\rho$ near the two ends $\pm K$. To balance the two ends, we split $\rho$ into its restrictions $\rho_+$ and $\rho_-$ to the positive and negative half lines, giving each half of any atom at zero. For
+real $T$ and $a$ let
+\[
+ S_\pm(T,a)=\int\e^{Tx^2/2+ax}\dd\rho_\pm(x) .
+\]
+The function $\log(S_+/S_-)$ is strictly increasing in $a$, and it tends to $\pm\infty$ as $a\to\pm\infty$. So there is exactly one number $a(T)$ with $S_+(T,a(T))=S_-(T,a(T))$. We call it the \emph{balance
+point}, and we write $S(T)$ for the common value, so that $F(T,a(T))=2S(T)$. Let $\E_\pm$ be the expectation for the probability measure
+\[
+ S(T)^{-1}\e^{Tx^2/2+a(T)x}\dd\rho_\pm(x),
+\]
+and let $m_\pm$ and $v_\pm$ be its mean and its variance. We use the following functions of $T$:
+\begin{equation}\label{parameters}
+\begin{gathered}
+ m_\pm=d\pm k,\qquad v=v_++v_-,\qquad\delta=d+\frac aT,\\
+ B=2Sk\,\e^{a^2/(2T)}.
+\end{gathered}
+\end{equation}
+
+\begin{lemma}\label{balance}\lean{balance}
+The function $a$ is continuously differentiable. As $T\to\infty$,
+\[
+ \frac{a(T)}T\to0,\qquad a'(T)\to0,\qquad m_\pm(T)\to\pm K,\qquad v_\pm(T)\to0 .
+\]
+\end{lemma}
+
+\begin{proof}
+The implicit function theorem gives the first statement. Let $\epsilon>0$ be small. If $a=\epsilon T$, then
+$Tx^2/2+ax\le TK^2/2$ on the support of $\rho_-$, whereas near $x=K$ the exponent is larger by a multiple of $T$. So $S_+>S_-$ at $a=\epsilon T$ for large $T$, and in the
+same way $S_+<S_-$ at $a=-\epsilon T$. This proves $a=o(T)$. Hence, on the support of $\rho_+$, the exponent $Tx^2/2+ax$ has its largest value near $x=K$, and the weighted
+probability measure gives an exponentially small mass to $[0,K-\eta]$ for every fixed $\eta>0$. This and the same argument for $\rho_-$ give the limits of $m_\pm$ and $v_\pm$. We differentiate $S_+=S_-$ and obtain
+\[
+ a'(m_+-m_-)=\tfrac12\big(\E_-X^2-\E_+X^2\big),
+\]
+that is,
+\begin{equation}\label{aprime}
+ a'=-d-\frac{v_+-v_-}{4k},
+\end{equation}
+which tends to zero.
+\end{proof}
+
+The next lemma is simple, but it is the reason why all that follows is possible. The variance can tend to zero arbitrarily slowly, and yet it is integrable.
+
+\begin{lemma}\label{variance}\lean{variance}
+We have $\int^\infty v(T)\dd T<\infty$. For large $T$
+\begin{equation}\label{unit}
+ v(t)\le Cv(T)\qquad(T\le t\le T+1),
+\end{equation}
+and
+\begin{equation}\label{rates}
+\begin{gathered}
+ k'=O(v),\qquad d'=O(v),\qquad\Big(\frac aT\Big)'=-\frac\delta T+O\Big(\frac vT\Big),\\
+ (\log S)'=\frac{k^2-d^2}2+O(v),\qquad(\log B)'=\frac{k^2-\delta^2}2+O(v).
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $X$ be a random variable with the weighted law on the positive half and $D=X-m_+$. The exponent has the time derivative $X^2/2+a'X$, and so
+\[
+ m_+'=\E_+\big[D(X^2/2+a'X)\big]=(m_++a')v_++\tfrac12\E_+D^3\ge\Big(\frac{m_+}2+a'\Big)v_+ ,
+\]
+because $D\ge-m_+$. The factor on the right tends to $K/2$. Since $m_+$ is bounded, $v_+$ is integrable. For $v_-$ we argue in the same way. Since $D$ is bounded, we also see that $m_\pm'=O(v_\pm)$, which gives the bounds for $k'$ and $d'$.
+Similarly $v_+'=\E_+[D^2(X^2/2+a'X)]-v_+\E_+[X^2/2+a'X]=O(v_+)$, and this gives \eqref{unit}. The equation for $a/T$ follows from \eqref{aprime}. Next,
+\[
+ (\log S)'=\E_+\Big[\frac{X^2}2+a'X\Big]=\frac{m_+^2+v_+}2+a'm_+=\frac{(d+k)^2}2-d(d+k)+O(v)=\frac{k^2-d^2}2+O(v),
+\]
+and the derivative of $a^2/(2T)$ is $-\frac12(\delta^2-d^2)+O(v)$. With $k'=O(v)$ this proves the last equation.
+\end{proof}
+
+\subsection{The zeros near the balance point}
+Near the balance point, the function $F$ is close to a hyperbolic cosine, so its zeros lie near the points $a+\ii q_n/k$. We establish this approximation for complex times near a real time, which also gives the local behavior of each zero and its weight.
+
+\begin{lemma}\label{frame}\lean{framelemma}
+For every $U$ and large $T$, uniformly for complex $|t|\le1$ and $|u|\le U$,
+\begin{equation}\label{frameeq}
+ F(T+t,a-dt+u)=2S\,\e^{t(k^2-d^2)/2+du}\big(\cosh(ku)+O(v)\big),
+\end{equation}
+where $a,d,k,S,v$ are taken at $T$. Let $n\in\Z$, and let $z_n$ be a continuous function with $F(T,z_n(T))=0$ and $z_n=a+\ii q_n/k+O(v)$ for large $T$. Then for large $T$
+\begin{equation}\label{localzeroeq}
+ z_n(T+t)=a-dt+\ii\frac{q_n}k+\omega(t)\qquad(-1<t<1),
+\end{equation}
+where $\omega$ is holomorphic for complex $|t|<1$, $|\omega|\le Cv(T)$, and the right side is a zero of $F(T+t,\cdot)$ for all these $t$. The zero is simple, and its weight is
+\begin{equation}\label{weightformeq}
+ W(T,z_n)=\ii(-1)^nB\,\exp\Big(\ii\frac{q_n\delta}k-\frac{q_n^2}{2Tk^2}\Big)\big(1+O(v)\big).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+On the half with the sign $\pm$ we write $X=m_\pm+D$. For $s=u-dt$ the exponent is
+\[
+ \frac{tX^2}2+sX=\frac{tm_\pm^2}2+sm_\pm+(tm_\pm+s)D+\frac{tD^2}2,\qquad
+ \frac{tm_\pm^2}2+sm_\pm=\frac{t(k^2-d^2)}2+du\pm ku .
+\]
+We take expectations. Since $\E_\pm D=0$ and $D$ is bounded, the terms with $D$ give a factor $1+O(v_\pm)$, and \eqref{frameeq} follows. The zeros of $\cosh(ku)$ are $\ii q_n/k$, and they are uniformly simple. By
+Rouch\'e's theorem $F(T+t,\cdot)$ has exactly one zero at a distance $O(v)$ from $a-dt+\ii q_n/k$, and it is holomorphic in $t$. For the weight we use
+$\partial_zF(T,z_n)=2Sk\,\e^{\ii dq_n/k}(\sinh(\ii q_n)+O(v))$ with $\sinh(\ii q_n)=\ii(-1)^n$, and
+\[
+ \frac{z_n^2}{2T}=\frac{a^2}{2T}+\ii\frac{aq_n}{Tk}-\frac{q_n^2}{2Tk^2}+O(v). \qedhere
+\]
+\end{proof}
+
+\begin{definition}\label{indexdef}
+A continuous function $z$ with $F(T,z(T))=0$ for $T\ge T_0$ \emph{has the index} $n\in\Z$ if
+\begin{equation}\label{zeroform}
+ \Big|z(T)-a(T)-\ii\frac{q_n}{k(T)}\Big|\le Cv(T)\qquad\text{for large }T .
+\end{equation}
+\end{definition}
+
+If $z$ has the index $n$, then its conjugate has the index $-n-1$, since $q_{-n-1}=-q_n$. For large $T$ there is only one zero with a given index. The next theorem is the main result of the first half of the paper.
+
+\begin{theorem}\label{index}\lean{index}
+Let $\rho$ be a law with the ends $\pm K$. Every continuous function $z$ on a half line $[T_0,\infty)$ with $F_\rho(T,z(T))=0$ has an index.
+\end{theorem}
+
+The proof is given in Sections~\ref{sec:motion}--\ref{sec:passages}. It shows that $z-a$ is bounded. The rest is easy: on every disc $|u|\le U$ the functions $F(T,a+u)$, divided by $2S\e^{du}$, converge to
+$\cosh(Ku)$, and so a continuous bounded path of zeros $z-a$ must stay near one of the points $\ii q_n/K$ for all large $T$. Then \eqref{zeroform} follows from Lemma~\ref{frame}.
+
+\subsection{Continuation from small times}
+The equations of Section~\ref{sec:contour} hold for small times. The next proposition carries them to all positive times. Zeros can collide on the way, and then the choice of a
+continuation is not unique, but there is always a choice that keeps the equations.
+
+\begin{prop}\label{late}\lean{late}
+Let $\rho_1,\dots,\rho_N$ be laws, and let $\zeta_i$ be holomorphic near $0$ with $F_{\rho_i}(-\varepsilon^2,\zeta_i(\varepsilon))=0$ for small $\varepsilon\ne0$. Suppose that finitely many linear equations with constant
+coefficients hold between the numbers $W_{\rho_i}(-\varepsilon^2,\zeta_i(\varepsilon))$ and $H_{\rho_i}(-\varepsilon^2,\zeta_i(\varepsilon))$ for small $\varepsilon\ne0$, and that in each equation the coefficients of the numbers $H_{\rho_i}$ have the sum zero. Then there are $t_0>0$ and continuous functions $z_i$ on $[t_0,\infty)$ with the
+following properties.
+\begin{enumerate}
+\item $F_{\rho_i}(T,z_i(T))=0$ for $T\ge t_0$, and the same linear equations hold between $W_{\rho_i}(T,z_i(T))$ and $H_{\rho_i}(T,z_i(T))$ for $T>t_0$.
+\item If $\rho_i=\rho_j$ and $\zeta_i\ne\zeta_j$, then $z_i(T)\ne z_j(T)$ for every $T\ge t_0$ at which $z_i(T)$ is a simple zero.
+\end{enumerate}
+\end{prop}
+
+By the condition on the coefficients of the numbers $H_{\rho_i}$ an additive constant in the function $J$ of \eqref{critdef} plays no role. It is satisfied in our applications, and the proof does not use it.
+
+\begin{proof}
+For $\varepsilon=\ii\sqrt T$ with small $T>0$ we have $-\varepsilon^2=T$. So near a small time $t_0>0$ the functions $\zeta_i$ are holomorphic functions of $T$, and different ones have different values at $t_0$ if $t_0$ is small.
+To avoid collisions, we shift the time variable slightly off the real axis. By \eqref{hermite}, which holds at every time and at every zero, the points in $\C^2$ at which $F_{\rho_i}(T,\cdot)$ has a multiple zero are isolated. So only countably many times $T\in\C$ have a multiple zero, and there are arbitrarily small $\sigma>0$
+such that no such time lies on the line $\{T+\ii\sigma\}$. On this line the simple zeros move holomorphically, as long as they do not escape to infinity. They cannot escape in a finite time, by Lemma~\ref{global} below,
+and the bound in this lemma is uniform for small $\sigma$. So all $\zeta_i$ continue along the half line, and the linear equations continue with them. Two different zeros of the same function stay different.
+
+We now let $\sigma\to0$ to return to the real axis. On each compact interval of times the paths are uniformly bounded, again by Lemma~\ref{global}. They are also equicontinuous. Indeed, given a time $T_1$ and $\epsilon>0$, we surround the zeros of $F_{\rho_i}(T_1,\cdot)$ in a
+large disc by disjoint circles of radius less than $\epsilon$. For $T+\ii\sigma$ near $T_1$, all zeros in the disc stay inside these circles, and a continuous path cannot leave its circle. So a subsequence converges locally uniformly to continuous functions $z_i$, and the
+equations hold in the limit. To verify the second property, suppose that $z_i(T)=z_j(T)$ is a simple zero with $\rho_i=\rho_j$ and $\zeta_i\ne\zeta_j$. For small $\sigma$ along the subsequence, both continuations lie near this point, while $F_{\rho_i}(T+\ii\sigma,\cdot)$ has only one zero there. So the two continuations agree at $T+\ii\sigma$, which is impossible.
+\end{proof}

@@ -1,0 +1,187 @@
+\section{Two laws with common zeros}\label{sec:common}
+
+Sections~\ref{sec:common}--\ref{sec:open} prove Theorem~\ref{coincide}. Throughout, $\mu$
+and $\nu$ are laws with ends $\pm K$. Quantities that belong to one of them carry its name as
+an index, and
+\[
+ v_*=v_\mu+v_\nu .
+\]
+For a common index $n$ we write $z_n$ and $y_n$ for the zeros of $F_\mu$ and $F_\nu$ in
+Definition~\ref{commondef}, and $r_n=z_n-y_n$. All statements are about large real $T$, and
+$C,c>0$ are constants that depend on the two laws and on the indices, but not on $T$. We assume that $\mu\ne\nu$ and look for a contradiction. In this section we show that the parameters of $\mu$ and $\nu$ are close, introduce the transform $G$ of the difference of their distribution functions, and locate a zero of $G$ near each matched pair of zeros.
+
+\subsection{The parameters are close}
+
+We first use the agreement of the weights at two common indices to show that the parameters of $\mu$ and $\nu$ are close at large times.
+
+\begin{prop}\label{params}\lean{params}
+Let $j$ and $l$ be common indices with $q_j^2\ne q_l^2$. Then for large $T$
+\begin{equation}\label{paramsclose}
+ |k_\mu-k_\nu|+|\delta_\mu-\delta_\nu|+|\log B_\mu-\log B_\nu|\le C v_* .
+\end{equation}
+Moreover there is a continuous function $u\ge0$ such that $|a_\mu-a_\nu|\le Tu(T)$,
+$Tu(T)\to0$ and $\int^\infty u\dd T<\infty$.
+\end{prop}
+
+\begin{proof}
+Denote differences between $\mu$ and $\nu$ by $\Delta$. By \eqref{weightformeq} the weight at a
+zero with index $n$ is $\ii(-1)^n\exp(E_n)(1+O(v))$, where
+\[
+ E_n=\log B+\ii\,\frac{q_n\delta}k-\frac{q_n^2}{2Tk^2} .
+\]
+Since the weights at a common index agree, $\exp(\Delta E_n)=1+O(v_*)$. The imaginary part of
+$\Delta E_n$ tends to zero, because $\delta\to0$, and so $\Delta E_n=O(v_*)$ without a multiple
+of $2\pi\ii$. We take imaginary parts at $n=j$ and real parts at $n=j,l$. As $q_j^2\ne q_l^2$,
+this gives
+\begin{equation}\label{firstclose}
+ \Delta(\delta/k)=O(v_*),\qquad \Delta\log B=O(v_*).
+\end{equation}
+
+To bound $\Delta k$ we compare $\Delta\log B$ at the times $T$ and $T+1$. Put $\theta=\delta/k\to0$.
+By \eqref{rates},
+\[
+ (\Delta\log B)'=\tfrac12\Delta\big(k^2(1-\theta^2)\big)+O(v_*)
+ =\varrho\,\Delta k+O(v_*),\qquad \varrho=\tfrac12(k_\mu+k_\nu)(1-\theta_\mu^2)\to K .
+\]
+On $[T,T+1]$ we have $v_*(t)\le Cv_*(T)$ by \eqref{unit} and $(\Delta k)'=O(v_*)$ by \eqref{rates}.
+Integration over this interval therefore gives
+\[
+ O(v_*(T))=\Delta\log B(T+1)-\Delta\log B(T)=\Delta k(T)\int_T^{T+1}\varrho\dd t+O(v_*(T)),
+\]
+so $\Delta k=O(v_*)$. With \eqref{firstclose} we also get $\Delta\delta=O(v_*)$.
+
+By \eqref{rates}, $(a/T)'=-\delta/T+O(v/T)$, and hence $(\Delta a/T)'=O(v_*/T)$. Since $a/T\to0$, we have
+\[
+ \frac{|\Delta a|}T\le u(T):=C\int_T^\infty\frac{v_*(t)}t\dd t .
+\]
+Now $Tu(T)\le C\int_T^\infty v_*\to0$, and $\int_{T_0}^\infty u\le C\int_{T_0}^\infty v_*<\infty$ by
+Fubini's theorem.
+\end{proof}
+
+There are at least three common indices, and at most two integers have the same value of
+$q_n^2$, so the proposition applies. From now on $u$ is the function in Proposition~\ref{params}, and we put
+\begin{equation}\label{gdef}
+ g=v_*+u .
+\end{equation}
+Then $g\to0$ and $\int^\infty g<\infty$. By \eqref{zeroform} and
+Proposition~\ref{params}, every common index satisfies
+\begin{equation}\label{rsize}
+ r_n=(a_\mu-a_\nu)+O(v_*),\qquad |r_n|\le C(Tu+v_*)\to0 .
+\end{equation}
+Let $S=S_\mu$. The bounds for $\log B$, $k$ and $a$ also show that
+\begin{equation}\label{masses}
+ S_\nu\le CS .
+\end{equation}
+
+\subsection{The difference of the two laws}
+To work with the critical values directly, we compare the distribution functions instead of the laws. Put
+\[
+ f(x)=\mu([x,\infty))-\nu([x,\infty)),\qquad
+ G(T,z)=\int_\R \e^{Tx^2/2+zx}f(x)\dd x .
+\]
+The function $f$ is real and bounded, and it vanishes outside of $[-K,K]$. So $G$ is entire,
+$G_T=\frac12G_{zz}$ and $G(T,\overline z)=\overline{G(T,z)}$ for real $T$.
+
+\begin{lemma}\label{tails}\lean{tails}
+For real $T>0$ and $z\in\C$,
+\begin{align}
+ F_\mu(T,z)-F_\nu(T,z)&=T\,G_z(T,z)+z\,G(T,z),\label{difftransform}\\
+ H_\mu(T,z)-H_\nu(T,z)&=\sqrt T\,\e^{z^2/(2T)}\,G(T,z).\label{diffcrit}
+\end{align}
+If $\mu\ne\nu$, then for every $T>0$ the zeros of $G(T,\cdot)$ have no accumulation point in $\C$.
+\end{lemma}
+
+\begin{proof}
+If $\varphi$ is continuously differentiable, then integration by parts gives
+$\int\varphi\dd\mu-\int\varphi\dd\nu=\int\varphi'f\dd x$. We take $\varphi(x)=\e^{Tx^2/2+zx}$ for the first
+identity, and $\varphi(x)=J(\sqrt Tx+z/\sqrt T)$ for the second, where $J$ is the function in
+\eqref{critdef}. In the second case $\varphi'(x)=\sqrt T\exp\big(\tfrac12(\sqrt Tx+z/\sqrt T)^2\big)$.
+
+If the zeros of $G(T,\cdot)$ have an accumulation point, then $G(T,\cdot)=0$, and
+\eqref{difftransform} gives $F_\mu(T,\cdot)=F_\nu(T,\cdot)$. On the imaginary axis these are the Fourier
+transforms of the measures $\e^{Tx^2/2}\mu$ and $\e^{Tx^2/2}\nu$, so $\mu=\nu$.
+\end{proof}
+
+At a common index the critical values and weights of $\mu$ and $\nu$ agree. We use this to find a zero of $G$ near $z_n$ and to control its motion. The next proposition contains all the information that we take from the critical values.
+
+\begin{prop}\label{diffzero}\lean{diffzero}
+Let $n$ be a common index. For large $T$ there is a number $w_n(T)$ with
+\begin{equation}\label{zeroG}
+ G(T,z_n+w_n)=0,\qquad |w_n|\le2|r_n| ,
+\end{equation}
+such that $w_n$ is continuously differentiable and
+\begin{equation}\label{wsize}
+ |\im w_n|+|w_n'|\le C g .
+\end{equation}
+For each large $T$ the function $t\mapsto w_n(T+t)$, $|t|<1$, extends to a holomorphic function
+on the complex unit disc whose modulus is at most one.
+\end{prop}
+
+\begin{proof}
+\emph{Square roots of the critical values.} Let $\rho$ be one of the two laws and $z$ its zero with
+index $n$ at the time $T$. By \eqref{critderiv} the function $s\mapsto H_\rho(T,z+s)-H_\rho(T,z)$
+vanishes to second order at $s=0$, and its second derivative there is $T^{-1/2}W$, where
+$W=W_\rho(T,z)$. We write
+\begin{equation}\label{rootform}
+ H_\rho(T,z+s)-H_\rho(T,z)=\frac{W}{2\sqrt T}\,\Lambda_\rho(s)^2,\qquad
+ \Lambda_\rho(s)=s\Big(2\int_0^1(1-\theta)I_\rho(\theta s)\dd\theta\Big)^{1/2},
+\end{equation}
+where $I_\rho$ is the second derivative divided by its value at zero,
+\[
+ I_\rho(s)=W^{-1}\,\partial_s\Big(\e^{(z+s)^2/(2T)}F_\rho(T,z+s)\Big).
+\]
+By \eqref{frameeq} and \eqref{localzeroeq}, and since $z/T=a/T+O(1/T)$, for $|s|\le1$
+\begin{equation}\label{model}
+ I_\rho(s)=I^0_\rho(s)+O(v_\rho+1/T),\qquad
+ I^0_\rho(s)=\partial_s\Big(\e^{\delta s}\,\frac{\sinh(ks)}k\Big).
+\end{equation}
+There is $\sigma>0$, depending only on $K$, such that $|I_\rho-1|\le\frac1{16}$ and
+$|I_\rho^0-1|\le\frac1{16}$ on $|s|<\sigma$ for large $T$. In this disc the square root in
+\eqref{rootform} is the one near $1$, and $\Lambda_\rho(s)-s$ has Lipschitz constant at most $\frac12$ on
+$|s|\le\sigma/2$.
+
+\emph{The equation.} At a common index the weights $W$ and the critical values of the two laws
+agree. By \eqref{diffcrit} and \eqref{rootform},
+\[
+ \sqrt T\,\e^{(z_n+s)^2/(2T)}\,G(T,z_n+s)
+ =\frac W{2\sqrt T}\big(\Lambda_\mu(s)^2-\Lambda_\nu(s+r_n)^2\big).
+\]
+So $G(T,z_n+s)=0$ as soon as
+\begin{equation}\label{rootequation}
+ \Lambda_\mu(s)+\Lambda_\nu(s+r_n)=0 .
+\end{equation}
+The map $s\mapsto s-\frac12(\Lambda_\mu(s)+\Lambda_\nu(s+r_n))$ is a contraction of a small disc with
+constant $\frac12$. Hence \eqref{rootequation} has exactly one small solution $w_n$, and
+$|w_n|\le|\Lambda_\nu(r_n)|\le2|r_n|$.
+
+\emph{Complex times.} We now extend $w_n$ to complex times, which also yields the bounds on $\im w_n$ and $w_n'$. Fix a large $T$ and let $|t|<1$ be complex. By \eqref{localzeroeq} the zeros
+$z_n(T+t)$ and $y_n(T+t)$ are holomorphic in $t$. All the functions above, with $T+t$ in place of $T$,
+are then holomorphic in $t$, and \eqref{model} holds for them with the model $I^0_\rho$ taken at the real
+time $T$. The solution $w_n(T+t)$ of \eqref{rootequation} is a uniform limit of iterates of the
+contraction, and so it is holomorphic in $t$. It is small, and for real $t$ it is the solution at
+the time $T+t$.
+
+By \eqref{localzeroeq}, \eqref{paramsclose} and $\Delta d=\Delta\delta-\Delta a/T$,
+\[
+ r_n(T+t)=x_0+O(g),\qquad x_0=a_\mu(T)-a_\nu(T)\in\R .
+\]
+Let $x$ be the small solution of $\Lambda^0_\mu(x)+\Lambda_\nu^0(x+x_0)=0$, where $\Lambda^0_\rho$ is formed
+with $I^0_\rho$. It is real by uniqueness, because $I^0_\rho$ is real on the real axis. Since
+$\Lambda_\rho-\Lambda^0_\rho=O(|s|(v_\rho+1/T))$ and $|x_0|/T\le u$,
+\[
+ |w_n(T+t)-x|\le C\big(|x_0|(v_*+1/T)+g\big)\le C'g\qquad(|t|<1).
+\]
+Since $x$ is real and independent of $t$, setting $t=0$ bounds $\im w_n$, and Cauchy's estimate bounds $w_n'$.
+\end{proof}
+
+To compare $G$ with $F_\mu$ in the next section, we also need an upper bound on $|G|$. By \eqref{frameeq} and \eqref{masses} the functions $F_\mu(T,\cdot)$ and
+$F_\nu(T,\cdot)$ are at most $CS$ on a disc of fixed radius about $a_\mu$. By
+\eqref{difftransform},
+\[
+ \partial_z\Big(T\,\e^{z^2/(2T)}G(T,z)\Big)=\e^{z^2/(2T)}\big(F_\mu(T,z)-F_\nu(T,z)\big).
+\]
+We integrate from the zero $z_n+w_n$. Since $a_\mu=o(T)$, the exponential factors at two points of
+the disc have a bounded quotient, and we obtain, for every fixed $U$,
+\begin{equation}\label{Gsmall}
+ |G(T,z)|\le C_U\,\frac{S(T)}T\qquad(|z-a_\mu(T)|\le U).
+\end{equation}

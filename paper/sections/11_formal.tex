@@ -1,0 +1,101 @@
+\section{Formal verification}\label{sec:formal}
+
+All numbered theorems, propositions and lemmas of this article have been formalized in Lean~4 with the library Mathlib. The proofs in the text do not depend on the formalization.
+
+The formal version of Theorem~\ref{main} uses only notions from Mathlib. The inputs are almost surely bounded random variables, the noise is a standard Gaussian independent of the input, and the error is defined using Mathlib's conditional expectation. The two channels may live on different probability spaces. Three further declarations test this statement: every law of compact support is the law of an input satisfying the assumptions (\id{exists\_input}), the error at $s=0$ is the variance of the input (\id{error\_zero}),
+and no estimator using only the observation has a smaller error (\id{Article.least\_error}).
+
+Table~\ref{tab:formal} lists the declarations. All names are relative to the namespace \id{MMSE}. Where a statement has several parts, there is one declaration for each of them. The formal statements differ from the text in the following ways.
+\begin{itemize}[leftmargin=1.6em,itemsep=2pt]
+\item The constants are quantified explicitly. Phrases such as \emph{for large $T$} are replaced by the existence of a number $T_1$.
+\item Laws are probability measures on $\R$. In Sections~\ref{sec:balance}--\ref{sec:open} the balance point of a law is given as a function together with its derivative and its defining equation. The formal versions of Proposition~\ref{matching} and
+Theorem~\ref{coincide} use only the definitions of the text.
+\item In Sections~\ref{sec:common}--\ref{sec:open} the assumptions that hold throughout a section are collected in structures.
+\item In Lemma~\ref{spreadlemma} the maximum in \eqref{envelope} is taken over an interval of arbitrary finite length.
+\end{itemize}
+The formal proof has about 41\,000 lines and is available at
+\begin{center}\url{https://github.com/JALB-epsilon/mmse-bounded}.\end{center}
+The kernel of Lean accepts it, using only the axioms \id{propext}, \id{Classical.choice} and \id{Quot.sound}. We also exported the statements in Table~\ref{tab:formal} with their proofs and all their dependencies. Three further checkers, Nanoda, con-ron and con-leche, accepted this export. The remarks between the numbered statements, for example the one on entropy in the introduction, are not part of the formal proof.
+
+{\footnotesize
+\begin{longtable}{@{}l@{\hspace{1em}}l@{\hspace{1em}}l@{}}
+\caption{The formal versions of the numbered statements.}\label{tab:formal}\\
+\hline\noalign{\smallskip}
+Statement & Declaration & File\\
+\noalign{\smallskip}\hline\noalign{\smallskip}
+\endfirsthead
+\hline\noalign{\smallskip}
+Statement & Declaration & File\\
+\noalign{\smallskip}\hline\noalign{\smallskip}
+\endhead
+\noalign{\smallskip}\hline
+\endlastfoot
+\hypertarget{lean:main}{Theorem~\ref{main}} & \id{bounded\_inputs} & \id{Two/Final}\\
+\hypertarget{lean:separation}{Theorem~\ref{separation}} & \id{bounded\_separate} & \id{Two/Final}\\
+\hypertarget{lean:trace}{Proposition~\ref{trace}} & \id{Symm.paired\_trace} & \id{Contour/Balance}\\
+\hypertarget{lean:balance}{Lemma~\ref{balance}} & \id{Bounded.Tilt.Halves.exists\_balance} & \id{Bounded/PointBalance}\\*
+ & \id{Bounded.Tilt.Balance.tendsto\_shift\_div} & \id{Bounded/Weight}\\*
+ & \id{Bounded.Tilt.Balance.tendsto\_spread} & \id{Bounded/Compare}\\
+\hypertarget{lean:variance}{Lemma~\ref{variance}} & \id{Bounded.Tilt.Balance.integrable\_spread} & \id{Bounded/PointBalance}\\*
+ & \id{Two.rates} & \id{Two/Params}\\*
+ & \id{Bounded.Tilt.hasDerivAt\_mean\_abs} & \id{Bounded/Drift}\\*
+ & \id{Two.mass\_rate} & \id{Two/Speed}\\*
+ & \id{Two.spread\_next} & \id{Two/Params}\\
+\hypertarget{lean:framelemma}{Lemma~\ref{frame}} & \id{Bounded.Tilt.Balance.frame\_near} & \id{Bounded/Frame}\\*
+ & \id{Two.local\_zero} & \id{Two/Local}\\*
+ & \id{Bounded.Tilt.Ends.weight\_near} & \id{Bounded/Weight}\\
+\hypertarget{lean:index}{Theorem~\ref{index}} & \id{Bounded.Tilt.Ends.index} & \id{Bounded/Index}\\
+\hypertarget{lean:late}{Proposition~\ref{late}} & \id{Symm.late} & \id{Match/Late}\\
+\hypertarget{lean:matching}{Proposition~\ref{matching}} & \id{Article.matching} & \id{Two/Paper}\\
+\hypertarget{lean:coincide}{Theorem~\ref{coincide}} & \id{Article.coincide} & \id{Two/Paper}\\
+\hypertarget{lean:localrep}{Lemma~\ref{localrep}} & \id{Bounded.local\_representation} & \id{Bounded/Regular}\\
+\hypertarget{lean:motion}{Lemma~\ref{motion}} & \id{Bounded.exists\_displacement} & \id{Bounded/Displace}\\*
+ & \id{Bounded.exists\_general} & \id{Bounded/GeneralScale}\\*
+ & \id{Bounded.exists\_opposite} & \id{Bounded/OppositeScale}\\
+\hypertarget{lean:exit}{Lemma~\ref{exit}} & \id{Bounded.sized\_slice} & \id{Bounded/WronskianSize}\\*
+ & \id{Bounded.exists\_exit} & \id{Bounded/Exit}\\*
+ & \id{Bounded.exists\_small\_im} & \id{Bounded/SmallMove}\\
+\hypertarget{lean:global}{Lemma~\ref{global}} & \id{Bounded.exists\_stay} & \id{Bounded/NoEscape}\\*
+ & \id{Bounded.exists\_bound} & \id{Bounded/NoEscape}\\
+\hypertarget{lean:box}{Lemma~\ref{box}} & \id{Bounded.exists\_box} & \id{Bounded/BoxHeat}\\
+\hypertarget{lean:spreadlemma}{Lemma~\ref{spreadlemma}} & \id{Bounded.lag\_spread} & \id{Bounded/Contact}\\
+\hypertarget{lean:sparse}{Lemma~\ref{sparse}} & \id{Bounded.exists\_sparse\_step} & \id{Bounded/SparseStep}\\
+\hypertarget{lean:entropy}{Lemma~\ref{entropy}} & \id{Bounded.Tilt.entropy\_le} & \id{Bounded/Entropy}\\
+\hypertarget{lean:heights}{Lemma~\ref{heights}} & \id{Bounded.volume\_badHeights\_le} & \id{Bounded/Common}\\
+\hypertarget{lean:start}{Proposition~\ref{start}} & \id{Bounded.Tilt.Balance.initial} & \id{Bounded/InitialProof}\\
+\hypertarget{lean:params}{Proposition~\ref{params}} & \id{Two.params\_close} & \id{Two/CloseBoth}\\*
+ & \id{Two.shift\_close} & \id{Two/CloseBoth}\\
+\hypertarget{lean:tails}{Lemma~\ref{tails}} & \id{Two.heat\_sub} & \id{Two/Tails}\\*
+ & \id{Two.peak\_sub} & \id{Two/Tails}\\*
+ & \id{Two.eq\_of\_tr} & \id{Two/Unique}\\
+\hypertarget{lean:diffzero}{Proposition~\ref{diffzero}} & \id{Two.exists\_diff\_zero} & \id{Two/Zero}\\
+\hypertarget{lean:flow}{Lemma~\ref{flow}} & \id{Two.seg\_flow} & \id{Two/Segment}\\
+\hypertarget{lean:onemode}{Lemma~\ref{onemode}} & \id{Two.Flow.one\_mode} & \id{Two/Share}\\*
+ & \id{Two.Flow.winner\_size} & \id{Two/Slower}\\*
+ & \id{Two.Flow.slower} & \id{Two/Slower}\\
+\hypertarget{lean:rival}{Proposition~\ref{rival}} & \id{Two.Pair.rival} & \id{Two/Rival}\\
+\hypertarget{lean:smallness}{Lemma~\ref{smallness}} & \id{Two.disc\_of\_energy} & \id{Two/Three}\\*
+ & \id{Two.small\_disc} & \id{Two/Three}\\*
+ & \id{Two.small\_grow} & \id{Two/Three}\\
+\hypertarget{lean:close}{Proposition~\ref{close}} & \id{Two.Pair.hush} & \id{Two/Quiet}\\*
+ & \id{Two.Pair.meet} & \id{Two/Exact}\\*
+ & \id{Two.Pair.zeros} & \id{Two/Exact}\\*
+ & \id{Two.tied\_small} & \id{Two/Exact}\\
+\hypertarget{lean:laplace}{Lemma~\ref{laplace}} & \id{Two.integral\_level\_eq\_zero} & \id{Two/Laplace}\\
+\hypertarget{lean:nopure}{Lemma~\ref{nopure}} & \id{Two.no\_pure\_energy} & \id{Two/Energy}\\
+\hypertarget{lean:alone}{Proposition~\ref{alone}} & \id{Two.Pair.alone} & \id{Two/Alone}\\
+\hypertarget{lean:slow}{Lemma~\ref{slow}} & \id{Two.third\_small} & \id{Two/Slow}\\*
+ & \id{Two.spread\_slow} & \id{Two/Slow}\\*
+ & \id{Two.spread\_wide} & \id{Two/Slow}\\
+\hypertarget{lean:second}{Lemma~\ref{second}} & \id{Two.second} & \id{Two/Second}\\*
+ & \id{Two.sharp\_zero} & \id{Two/Sharp}\\
+\hypertarget{lean:profile}{Lemma~\ref{profile}} & \id{Two.Won.profile} & \id{Two/Compare}\\*
+ & \id{Two.Fine.rate} & \id{Two/Wave}\\
+\hypertarget{lean:near}{Lemma~\ref{near}} & \id{Two.near\_segment} & \id{Two/Lens}\\*
+ & \id{Two.Won.near\_bound} & \id{Two/Shift}\\
+\hypertarget{lean:compare}{Proposition~\ref{compare}} & \id{Two.Won.compare} & \id{Two/Ratio}\\*
+ & \id{Two.Won.log\_at} & \id{Two/Ratio}\\*
+ & \id{Two.Won.same\_ratio} & \id{Two/Pure}\\
+\hypertarget{lean:notail}{Lemma~\ref{notail}} & \id{Two.no\_tail} & \id{Two/Last}\\
+\hypertarget{lean:finish}{Proposition~\ref{finish}} & \id{Two.finish} & \id{Two/Finish}\\
+\end{longtable}}

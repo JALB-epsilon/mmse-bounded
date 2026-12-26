@@ -1,0 +1,245 @@
+\section{One mode on a moving segment}\label{sec:modes}
+
+The function $G$ vanishes at $z_n+w_n$ and at its conjugate, and we study it on the vertical segment between them. Along this segment the heat equation runs backwards, so a single sine mode wins as $T\to\infty$. For $F_\mu$ this is the mode $2n+1$, whereas \eqref{Gsmall} forces $G$ to be won by a lower mode. This makes $G$ exponentially smaller than $F_\mu$. At the end of the section we use it to exclude the case in which both ends of $\mu$ are isolated.
+
+\subsection{The equation on a segment}
+
+We rescale a moving vertical segment to $[-1,1]$ so that we can expand in a fixed sine basis.
+For $j\ge1$ let
+\[
+ \varphi_j(x)=\sin\Big(\frac{j\pi(x+1)}2\Big),\qquad\lambda_j=\Big(\frac{j\pi}2\Big)^2 .
+\]
+These functions are an orthonormal basis of $L^2(-1,1)$, and they vanish at $\pm1$.
+
+\begin{lemma}\label{flow}\lean{flow}
+Let $\Phi(T,z)=\int \e^{Tx^2/2+zx}\dd\tau(x)$ with a finite real signed measure $\tau$ of compact
+support, and let $A$, $b>0$, $\alpha$, $\beta$ be continuously differentiable real functions of $T$ such that
+$\Phi(T,A\pm\ii b)=0$. Put
+\[
+ V(T,x)=\exp\Big(-\frac{b\alpha x^2}2+\ii b\beta x\Big)\,\Phi(T,A+\ii bx)\qquad(-1\le x\le1).
+\]
+Then $V(T,\pm1)=0$ and
+\begin{equation}\label{flowequation}
+ V_T=-\kappa V_{xx}+(p_0+p)V+(\varepsilon_1x-\ii\varepsilon_2)V_x ,
+\end{equation}
+where
+\[
+ \kappa=\frac1{2b^2},\qquad p_0=-\frac{\beta^2}2-\frac\alpha{2b},\qquad
+ \varepsilon_1=\frac{b'-\alpha}b,\qquad\varepsilon_2=\frac{A'-\beta}b,
+\]
+and, with $\eta(T,x)=b\alpha x^2/2-\ii b\beta x$,
+\begin{equation}\label{potential}
+ p=\frac{\alpha^2x^2}2-\ii\alpha\beta x-\eta_T+(\varepsilon_1x-\ii\varepsilon_2)\eta_x .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We have $V=\e^{-\eta}\Phi$ and $\Phi_T=\frac12\Phi_{zz}$, with $\Phi$ and its derivatives taken at
+$A+\ii bx$. Hence
+\begin{align*}
+ V_{xx}&=\e^{-\eta}\big((\eta_x^2-\eta_{xx})\Phi-2\ii b\eta_x\Phi_z-b^2\Phi_{zz}\big),\\
+ V_T&=\e^{-\eta}\big(-\eta_T\Phi+\tfrac12\Phi_{zz}+(A'+\ii b'x)\Phi_z\big).
+\end{align*}
+In $V_T+\kappa V_{xx}$ the terms with $\Phi_{zz}$ cancel. The coefficient of $\e^{-\eta}\Phi_z$ is
+$A'+\ii b'x-\ii\eta_x/b=(A'-\beta)+\ii(b'-\alpha)x$. We insert
+$\ii b\,\e^{-\eta}\Phi_z=V_x+\eta_xV$ and
+$(\eta_x^2-\eta_{xx})/(2b^2)=\frac12(\alpha^2x^2-2\ii\alpha\beta x-\beta^2)-\alpha/(2b)$.
+\end{proof}
+
+In the lemma $\alpha$ and $\beta$ are free. The first order terms vanish if $\alpha=b'$ and
+$\beta=A'$, but then $p$ contains $A''$ and $b''$. We have no bound for the second
+derivative of $w_n$, and so we use the velocity of the zero $z_n$ of $\mu$ in the gauge.
+
+Let $V_j=\int_{-1}^1\varphi_jV\dd x$ and $E=\int_{-1}^1|V|^2\dd x=\sum_{j\ge1}|V_j|^2$. We say that the
+mode $j$ \emph{wins} if $|V_j|^2/E\to1$ as $T\to\infty$.
+
+\begin{lemma}\label{onemode}\lean{onemode}
+Let $V$ satisfy \eqref{flowequation} for large $T$, with $V(T,\pm1)=0$ and $E(T)>0$. Suppose that
+$\kappa\ge\kappa_0>0$, and that $|\varepsilon_1|+|\varepsilon_2|+\sup_x|p|\le h$, where $h\to0$ and $\int^\infty h<\infty$. For
+$j\ge1$ let $\Omega_j$ be a primitive of $\kappa\lambda_j+p_0$.
+\begin{enumerate}
+\item\label{wins1} If the mode $j$ wins, then $c\,\e^{\Omega_j}\le|V_j|\le C\e^{\Omega_j}$ for large $T$.
+\item\label{wins2} If $\e^{-2\Omega_i}E\to0$ for some $i\ge1$, then a mode $j<i$ wins.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+We multiply \eqref{flowequation} by $\varphi_j$ and integrate by parts. The boundary terms vanish, and
+\begin{equation}\label{component}
+ V_j'=(\kappa\lambda_j+p_0)V_j+O_j\big(h\sqrt E\big).
+\end{equation}
+If the mode $j$ wins, the error is $O(h|V_j|)$ for large $T$. Since $h$ is integrable,
+$\log|V_j|-\Omega_j$ is bounded, which is \ref{wins1}.
+
+For $i\ge1$ let $\sigma_i=1-E^{-1}\sum_{j\le i}|V_j|^2\in[0,1]$ be the share of the energy above the
+mode $i$. Integration by parts in the derivative of $E$ gives
+\[
+ E'\ge(2\kappa-|\varepsilon_2|)\int_{-1}^1|V_x|^2\dd x+(2p_0-Ch)E ,
+\]
+and Parseval's identity for $V$ together with Bessel's inequality for $V_x$ gives the spectral gap
+\begin{equation}\label{gap}
+ \int_{-1}^1|V_x|^2\dd x\ge\sum_{j\le i}\lambda_j|V_j|^2+\lambda_{i+1}\sigma_iE .
+\end{equation}
+With \eqref{component} we obtain, for large $T$,
+\begin{equation}\label{share}
+ \sigma_i'\ge2\kappa_0(\lambda_{i+1}-\lambda_i)\,\sigma_i(1-\sigma_i)-C_ih .
+\end{equation}
+Such a function tends to zero or to one. Indeed, let $0<\epsilon<\frac12$. For large $T$ the right side
+of \eqref{share} is positive and bounded below when $\epsilon\le\sigma_i\le1-\epsilon$. So $\sigma_i$ can only cross this range upwards, and it leaves the range in a bounded time. Hence either $\sigma_i<\epsilon$ for all large $T$, or $\sigma_i>1-\epsilon$ for all large $T$. Since $\epsilon$ is arbitrary, $\sigma_i$ tends to zero or to one.
+
+Now let $\e^{-2\Omega_i}E\to0$. If $\sigma_i\to1$, then \eqref{gap} gives $E'\ge2(\kappa\lambda_i+p_0+c)E$ for large $T$
+with some $c>0$, and $\e^{-2\Omega_i}E$ grows, a contradiction. So $\sigma_i\to0$. Put $\sigma_0=1$ and let
+$j\le i$ be the smallest number with $\sigma_j\to0$. Then $\sigma_{j-1}\to1$ and
+$|V_j|^2/E=\sigma_{j-1}-\sigma_j\to1$, so the mode $j$ wins. By \ref{wins1} we cannot have $j=i$.
+\end{proof}
+
+\subsection{The difference is won by a lower mode}
+
+Let $n\ge0$ be a common index. We apply Lemma~\ref{flow} to $\Phi=G$ with
+\begin{equation}\label{segment}
+ A+\ii b=z_n+w_n,\qquad \alpha=\im z_n',\qquad\beta=\re z_n' .
+\end{equation}
+By \eqref{localzeroeq} and Cauchy's estimate,
+\begin{equation}\label{speed}
+ z_n=a+\ii\frac{q_n}k+O(v),\qquad z_n'=-d+O(v),\qquad z_n''=O(v),
+\end{equation}
+where $a,k,d,v$ belong to $\mu$. With \eqref{wsize} this gives $b=q_n/k+O(g)$, $\alpha=O(g)$ and
+$\varepsilon_1,\varepsilon_2,p=O(g)$. So the assumptions of Lemma~\ref{onemode} hold with $h=Cg$ and $\kappa_0>0$. The
+energy $E$ is positive by Lemma~\ref{tails}, and
+\begin{equation}\label{rateofmode}
+ \kappa\lambda_j+p_0=\frac12\Big(\Big(\frac j{2n+1}\Big)^2k^2-d^2\Big)+O_j(g),
+\end{equation}
+because $\lambda_j/q_n^2=j^2/(2n+1)^2$.
+
+\begin{prop}\label{rival}\lean{rival}
+On the segment of a common index $n\ge0$ the function $G$ is won by a mode $j<2n+1$.
+\end{prop}
+
+\begin{proof}
+By \eqref{rates} the derivative of $\log S$ is $\frac12(k^2-d^2)+O(v)$. This is the rate \eqref{rateofmode}
+of the mode $i=2n+1$, up to an integrable error. So $\log S-\Omega_{2n+1}$ is
+bounded. Since $b\alpha$ is bounded, the gauge factor in $V$ is bounded, and \eqref{Gsmall} gives $E\le CS^2/T^2$. Therefore $\e^{-2\Omega_{2n+1}}E\to0$, and Lemma~\ref{onemode}\ref{wins2} applies.
+\end{proof}
+
+\subsection{Exponential closeness}
+
+Since $G$ is won by a mode $j<2n+1$, its energy on the segment is exponentially smaller than $S^2$. We now propagate this smallness from the segment to fixed discs around $a_\mu$, and then deduce that $r_n$, $w_n$ and $w_n'$ are exponentially small. For this we use three bounds for holomorphic functions.
+
+\begin{lemma}\label{smallness}\lean{smallness}
+Let $0<m\le M$.
+\begin{enumerate}
+\item\label{sm1} If $f$ is entire and $|f|\le M$ on $|z|\le2$, then
+\begin{equation}\label{energytodisc}
+ |f(z)|^6\le8M^4\int_{-1}^1|f(x)|^2\dd x\qquad(|z|\le\tfrac14).
+\end{equation}
+\item\label{sm2} If $f$ is holomorphic in a neighborhood of the closed unit disc, $|f|\le M$ on this disc and $|f|\le m$ on $[-1,1]$, then $|f|\le\sqrt{mM}$ on $|z|\le\frac14$.
+\item\label{sm3} If $f$ is entire, $r>\frac14$, $|f|\le M$ on $|z|\le4r^2$ and $|f|\le m$ on $|z|\le\frac14$, then $|f|\le\sqrt{mM}$ on $|z|\le r$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For \ref{sm2} we use the three lines theorem for $\zeta\mapsto f(\tanh(\zeta/2))$ in the strips $0\le\pm\im\zeta\le\pi/2$. Real $\zeta$ correspond to the real
+diameter, the other boundary lines correspond to the unit circle, and the points with $|z|\le\frac14$ have
+$|\im\zeta|\le\pi/4$. For \ref{sm1} we have $|f'|\le M$ on $[-1,1]$ by Cauchy's estimate. If $|f(x)|=y\le M$ at a point of $[-1,1]$, then
+$|f|\ge y/2$ on an interval in $[-1,1]$ of length at least $y/(2M)$. So $y^3\le8M\int_{-1}^1|f|^2$, and \ref{sm2} gives \eqref{energytodisc}. The statement \ref{sm3} is the three circles theorem for the
+radii $\frac14$, $r$ and $4r^2$.
+\end{proof}
+
+\begin{prop}\label{close}\lean{close}
+For every $U$ there is $c>0$ such that for large $T$
+\begin{equation}\label{hush}
+ |G(T,z)|+|F_\mu(T,z)-F_\nu(T,z)|\le C\e^{-cT}S(T)\qquad(|z-a_\mu(T)|\le U).
+\end{equation}
+For every common index $n$ there is $c>0$ such that for large $T$
+\begin{equation}\label{fast}
+ |r_n|+|w_n|+|w_n'|\le C\e^{-cT}.
+\end{equation}
+\end{prop}
+
+\begin{proof}
+Let $n\ge0$ be a common index and let $j$ be the mode in Proposition~\ref{rival}. The difference of the rates
+\eqref{rateofmode} of the modes $2n+1$ and $j$ is at least a positive constant, up to an integrable error. By
+Lemma~\ref{onemode}\ref{wins1}, $E\le C\e^{-cT}S^2$. The gauge factor in $V$ is bounded above and below, because $b\alpha$ is
+bounded. So the same bound holds for the integral of $|G|^2$ over the segment. By \eqref{Gsmall} and
+Lemma~\ref{smallness}\ref{sm1} and~\ref{sm3}, applied in the coordinate $(z-A)/(\ii b)$, the function $G$ is at most $C\e^{-cT}S$ on every
+fixed disc about $a_\mu$, with $c$ depending on the disc. Cauchy's estimate gives the same type of bound for $G_z$. Inserting these bounds into \eqref{difftransform}, where $z=O(T)$, and absorbing the factors $T$ and $z$ into the exponential gives \eqref{hush}.
+
+By \eqref{frameeq} the derivative of $F_\mu$ at $z_n$ has modulus at least $cS$, and its second derivative is at most $CS$
+nearby. Since $F_\nu(T,y_n)=0$, \eqref{hush} gives $|F_\mu(T,y_n)|\le C\e^{-cT}S$. As $r_n\to0$, we get
+$|r_n|\le C\e^{-cT}$, and $|w_n|\le2|r_n|$. By Proposition~\ref{diffzero} the function $t\mapsto w_n(T+t)$ is
+holomorphic and bounded by one on the unit disc, and it is exponentially small on the real diameter. So it is
+exponentially small on a smaller disc, by Lemma~\ref{smallness}\ref{sm2}. Cauchy's estimate
+bounds $w_n'$.
+\end{proof}
+
+\subsection{Both ends isolated}\label{sec:alone}
+
+We say that the \emph{ends of $\mu$ are isolated} if $\mu$ has no mass in $(K-\eta,K)$ and in
+$(-K,-K+\eta)$ for some $\eta>0$. In this case all parameters converge exponentially fast, and the energy of $G$ on a segment is a pure exponential up to bounded factors. We show that the transform of a real function on a bounded interval cannot have such a size, which excludes that both ends are isolated.
+
+\begin{lemma}\label{laplace}\lean{laplace}
+Let $\psi$ be an integrable real function on a measure space, and let $\phi$ be a measurable function with $\phi\le M$. Suppose that
+$\int \e^{T\phi}\psi$ is bounded for $T\ge T_0$. Then $\int_{\{\phi>t\}}\psi=0$ for every $t>0$ such that
+$\phi\ne t$ almost everywhere.
+\end{lemma}
+
+\begin{proof}
+We expand the exponential function and integrate term by term, for $T\ge\max(T_0,0)$,
+\[
+ \int\Big(1-\exp\big(-\e^{T(\phi-t)}\big)\Big)\psi
+ =\sum_{m\ge1}\frac{(-1)^{m-1}}{m!}\,\e^{-mTt}\int\e^{mT\phi}\psi .
+\]
+As $T\to\infty$ the left side tends to $\int_{\{\phi>t\}}\psi$ by dominated convergence. If $C$ bounds the integrals,
+then the right side is at most $C(\exp(\e^{-Tt})-1)\to0$.
+\end{proof}
+
+\begin{lemma}\label{nopure}\lean{nopure}
+Let $f$ be a real integrable function that vanishes outside of $[-K,K]$, and let $G(T,z)=\int\e^{Tx^2/2+zx}f(x)\dd x$. Let
+$A(T)$ converge to a real number, and let $b(T)$ stay in a compact subset of $(0,\infty)$. Then there are no $\varkappa\ge0$
+and $C\ge1$ such that for all large $T$
+\begin{equation}\label{pure}
+ C^{-1}\e^{\varkappa^2T}\le\int_{-1}^1|G(T,A+\ii bx)|^2\dd x\le C\e^{\varkappa^2T} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Suppose that \eqref{pure} holds. Let $r$ be the smallest number in $[0,K]$ such that $f=0$ almost everywhere outside of
+$[-r,r]$. If $r\le\varkappa$, then on bounded sets
+\[
+ \e^{-\varkappa^2T/2}|G(T,z)|\le\int\e^{T(x^2-\varkappa^2)/2+|z||x|}|f(x)|\dd x\longrightarrow0
+\]
+by dominated convergence. This contradicts the lower bound in \eqref{pure}.
+
+Let $r>\varkappa$, and let $\alpha=\lim A$. We have $|G|\le C\e^{r^2T/2}$ on bounded sets. This bound, the upper bound in \eqref{pure}
+and Lemma~\ref{smallness}\ref{sm1} in the coordinate $(z-A)/(\ii b)$ give, with
+\[
+ \sigma=\frac{r^2}3+\frac{\varkappa^2}6,\qquad 2\sigma<r^2,
+\]
+and a small $y>0$ with $yK<\pi/2$,
+\[
+ \Big|\int\e^{T(x^2/2-\sigma)}\e^{(\alpha+\ii y)x}f(x)\dd x\Big|\le C\qquad(T\ge T_0).
+\]
+We apply Lemma~\ref{laplace} to the real and the imaginary part, with $\phi(x)=x^2/2-\sigma$ and
+all $t>0$. It follows that the even part of $\e^{(\alpha+\ii y)x}f(x)$ vanishes for almost every $x$ with
+$x^2>2\sigma$, that is,
+\[
+ f(-x)=-\e^{2\alpha x}\,\e^{2\ii yx}f(x)\qquad\text{for almost every }x>\sqrt{2\sigma}.
+\]
+For $0<x\le K$ the number $\e^{2\ii yx}$ is not real, whereas $f$ is real. So $f=0$ almost everywhere outside of
+$[-\sqrt{2\sigma},\sqrt{2\sigma}]$, which contradicts the choice of $r$.
+\end{proof}
+
+\begin{prop}\label{alone}\lean{alone}
+The ends of $\mu$ are not isolated.
+\end{prop}
+
+\begin{proof}
+Suppose that they are. Since the balance point $a$ is $o(T)$, the weighted half laws under $\e^{Tx^2/2+ax}$ put an exponentially small mass outside $\{K\}$ and $\{-K\}$, so $v\le C\e^{-cT}$. By \eqref{rates},
+$k-K$ and $d$ are $O(\e^{-cT})$ and $a$ converges. Let $n\ge0$ be a common index and let $j<2n+1$ be the mode of $G$ on
+its segment. Then \eqref{rateofmode} gives
+\[
+ 2\Omega_j=\varkappa^2T+O(1),\qquad\varkappa=\frac{jK}{2n+1},
+\]
+and $E$ lies between two multiples of $\e^{\varkappa^2T}$ by Lemma~\ref{onemode}\ref{wins1}. The gauge factor is bounded
+above and below, $A$ converges and $b\to q_n/K$. This contradicts Lemma~\ref{nopure}.
+\end{proof}

@@ -1,0 +1,132 @@
+\section{Introduction}\label{sec:intro}
+
+\subsection{The result}
+Let $X$ be a real random variable and let $Z$ be a standard Gaussian independent of $X$. The \emph{minimum
+mean-square error} (MMSE) of $X$ at the signal-to-noise ratio $s$ is
+\begin{equation}\label{mmsedef}
+ M_X(s)=\E\big[(X-\E[X\mid\sqrt s\,X+Z])^2\big]\qquad(s\ge0).
+\end{equation}
+It is the smallest mean-square error with which $X$ can be estimated from the observation $\sqrt s\,X+Z$. How much does the function $M_X$ tell
+us about the law of $X$? A translation or a reflection of $X$ does not change it. We call two laws \emph{congruent} if one of
+them is the image of the other under a map $x\mapsto b+\eta x$ with $b\in\R$ and $\eta\in\{-1,1\}$. In 2011 Guo, Wu, Shamai and
+Verd\'u \cite[Conjecture~1]{guo} conjectured that congruence is the only ambiguity: if $M_X=M_Y$, then the laws of $X$ and $Y$
+are congruent.
+
+This is false in general. In \cite{lb} we constructed two incongruent laws of variance one with the same MMSE function, and He \cite{he} constructed
+such laws that also have the same moments of every order. All these laws have unbounded support. We show in this paper that unbounded support is necessary: for bounded random variables the conjecture is true.
+
+\begin{theorem}\label{main}\lean{main}
+Let $X$ and $Y$ be bounded real random variables. The following are equivalent.
+\begin{enumerate}
+\item\label{m1} The laws of $X$ and $Y$ are congruent.
+\item\label{m2} $M_X(s)=M_Y(s)$ for every $s\ge0$.
+\item\label{m3} $M_X(s)=M_Y(s)$ for every $s$ in some infinite bounded subset of $(0,\infty)$.
+\item\label{m4} There is a sequence $s_k>0$ tending to zero such that, for every integer $n\ge0$,
+\begin{equation}\label{flat}
+ M_X(s_k)-M_Y(s_k)=o(s_k^n)\qquad(k\to\infty).
+\end{equation}
+\end{enumerate}
+\end{theorem}
+
+The equivalence of \ref{m2}, \ref{m3} and \ref{m4} for bounded random variables is known \cite[Theorem~1.4]{lb}. The new statement is that they imply \ref{m1}, a question that was left open in \cite{lb}.
+
+There is no other assumption on the two laws. They can have atoms, singular parts and densities, they can be asymmetric, and nothing is
+known in advance about their supports. The set in \ref{m3} can be very sparse. For example, the values of $M_X$ at the points
+$s=2^{-2^k}$, $k\in\N$, determine every bounded law up to congruence. In \ref{m4} the same sequence is used for all $n$, and nothing is assumed about other values of $s$. If the laws are not congruent, then \ref{m4} fails for every
+sequence, and this gives a lower bound in a neighborhood of zero.
+
+\begin{theorem}\label{separation}\lean{separation}
+Let $X$ and $Y$ be bounded real random variables whose laws are not congruent. Then there are an integer $n\ge0$ and a
+number $\delta>0$ such that
+\[
+ |M_X(s)-M_Y(s)|\ge s^n\qquad(0<s<\delta).
+\]
+\end{theorem}
+
+\begin{proof}
+If not, then for every $n\ge1$ there is $s_n\in(0,1/n)$ with $|M_X(s_n)-M_Y(s_n)|<s_n^n$. The sequence $(s_n)$
+satisfies \eqref{flat}, and the laws are congruent by Theorem~\ref{main}.
+\end{proof}
+
+The result can also be read as a statement about entropy. By the identity of Guo, Shamai and Verd\'u \cite{immse}, the differential entropy
+of $X+\sqrt t\,Z$ is
+\[
+ h(X+\sqrt t\,Z)=\frac12\log(2\pi\e t)+\frac12\int_0^{1/t}M_X(s)\dd s\qquad(t>0).
+\]
+So if $X$ and $Y$ are bounded and not congruent, then Theorem~\ref{separation} and the continuity of the MMSE imply that the difference of their MMSE functions has constant sign near zero, and hence the entropies of $X+\sqrt t\,Z$ and $Y+\sqrt t\,Z$ are
+different for all sufficiently large $t$. In particular the entropies along any sequence $t_k\to\infty$ determine a bounded law up to congruence.
+
+\subsection{Related results}
+The counterexamples in \cite{lb} are constructed by a method that cancels errors across scales while all masses stay positive. We introduced it in \cite{bmsgauss} to answer a question of Braverman, Mallows and
+Shepp \cite{bms}: the first absolute moments of all partial sums do not characterize the Gaussian law. The present paper goes in the opposite direction, and that method plays no role here.
+
+Koide \cite{koide} and Badalov \cite{badalov} proved that the MMSE function identifies laws of finite support among each other. In \cite{lb} we showed that a law of finite
+support is identified among all laws of compact support by the values of its MMSE function on any infinite subset of $(0,\infty)$. For laws with
+$\E\e^{\beta X^2}<\infty$ for some $\beta>0$, and in particular for bounded random variables, Koide \cite[Theorem~3.3]{koide} proved identification if both
+centered laws are symmetric or if one of the moment generating functions has only imaginary zeros. For other classes of laws see \cite{ledoux,mps,yamana} and the discussion
+in \cite{lb}. We do not know of an earlier result for two arbitrary bounded laws.
+
+Two questions remain open for general bounded laws. First, the infinite set in Theorem~\ref{main}\ref{m3} is assumed to be bounded. If one of the two laws has finite support, then any infinite set is sufficient \cite{lb}, even one that tends to infinity. For two general bounded laws, however, we do not
+know whether the values on an unbounded discrete set determine the law. Second, the integer $n$ in Theorem~\ref{separation} must depend on the two laws, because incongruent laws on $[0,1]$ can have as many equal moments as we like. We do not know an explicit bound for $n$ in terms of the laws.
+
+For a nonconstant bounded $X$ the function $M_X$ is smooth on $[0,\infty)$ and analytic on $(0,\infty)$, but it is not analytic at zero \cite{zhang}. So the information in \eqref{flat} cannot be extended to
+positive $s$ by a convergent series. We extract it by contour integrals, as in \cite{lb,koide,badalov,zhang}.
+
+\subsection{The idea of the proof}\label{sec:idea}
+For a law $\rho$ of compact support let
+\begin{equation}\label{Fdef}
+ F_\rho(T,z)=\int_\R\e^{Tx^2/2+zx}\dd\rho(x)\qquad(T,z\in\C).
+\end{equation}
+This is an entire function of two variables with $\partial_TF_\rho=\frac12\partial_z^2F_\rho$, and $F_\rho(0,\cdot)$ is the moment generating function
+of $\rho$. The MMSE at $s>0$ is a Gaussian average of a rational expression in $F_\rho(-s,\cdot)$ and its derivatives, with poles at the zeros of
+$F_\rho(-s,\cdot)$. The proof has four parts.
+
+\emph{Equations between zeros.} Let $\mu$ and $\nu$ be the laws of $X$ and $Y$. If \eqref{flat} holds, then the
+residues at the zeros of $F_\mu$ and $F_\nu$ near each point satisfy exact equations for small $s$ (Section~\ref{sec:contour}). Since the
+reflected laws have the same MMSE functions, the opposite zeros of $\mu$ and of $\nu$ appear in the same equation. This is the difficulty:
+an equation can have two terms on each side. To separate them we continue the zeros to positive time, $T=-s>0$, and let $T\to\infty$.
+
+\emph{The place of a zero.} As $T\to\infty$, the measure $\e^{Tx^2/2}\rho$ concentrates at the two ends of the support, which we place at $\pm K$. Let
+$a(T)$ be the real point at which the positive and the negative half of $\e^{Tx^2/2+a(T)x}\rho$ have the same mass. Near this point $F_\rho(T,\cdot)$ is close to a
+multiple of $\cosh(K(z-a(T)))$, whose zeros are $a(T)+\ii(n+\frac12)\pi/K$ with $n\in\Z$ (Figure~\ref{fig:zeros}). The main step of the first half of the paper,
+Theorem~\ref{index}, says that \emph{every} zero that we follow from $T=0$ settles at one of these points, with a fixed index $n$. The difficulty is that the half laws may approach the ends of
+the support arbitrarily slowly, and that zeros can collide. We prove that the variances of the two half laws are integrable in time, and that the
+total motion of a single zero is controlled by this integral. This is done in Sections~\ref{sec:motion}--\ref{sec:passages}.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.05cm,y=.62cm]
+\draw[-{Stealth[length=5pt]},black!45] (-.4,0)--(12.2,0) node[above,black]{$T$};
+\draw[-{Stealth[length=5pt]},black!45] (0,-3.5)--(0,3.8) node[left,black]{$\im z$};
+\foreach \y/\l in {.8/{$n=0$},2.4/{$n=1$},-.8/{$n=-1$},-2.4/{$n=-2$}}
+ {\draw[black!35,densely dashed] (4.6,\y)--(10.6,\y); \node[right,font=\footnotesize] at (10.6,\y) {\l};}
+\draw[ink,line width=1pt] plot[smooth] coordinates {(0,1.7) (1,2.0) (2,2.9) (3.2,2.75) (4.5,2.5) (6.5,2.43) (10.4,2.4)};
+\draw[ink,line width=1pt] plot[smooth] coordinates {(0,.5) (1.2,.6) (2.4,1.15) (3.6,.95) (5,.84) (7,.81) (10.4,.8)};
+\draw[rust,line width=1pt] plot[smooth] coordinates {(0,-1.9) (1,-1.6) (2,-.6) (3.4,-.72) (5,-.78) (7,-.8) (10.4,-.8)};
+\draw[rust,line width=1pt] plot[smooth] coordinates {(0,-2.6) (1.2,-3.1) (2.6,-2.85) (4,-2.5) (6,-2.42) (10.4,-2.4)};
+\end{tikzpicture}
+\caption{The imaginary parts of four zeros of $F_\rho(T,\cdot)$, schematic. The dashed lines have the heights $(n+\frac12)\pi/K$. By Theorem~\ref{index} each zero
+has a limit height with a fixed index.}
+\label{fig:zeros}
+\end{figure}
+
+\emph{Common indices.} Once every zero settles at a fixed index, the terms in our equations have known sizes at late times. Comparing them, we see that either $\mu$ and $\nu$ are congruent, or after a reflection infinitely many
+zeros of $\mu$ and $\nu$ are matched one by one, with the same index and the same residue. This is done in Section~\ref{sec:matching}.
+
+\emph{Recovery of the law.} It remains to show that two laws with infinitely many common indices are equal, which is
+Theorem~\ref{coincide}. The difference of the two distribution functions has a transform $G$, which also solves the heat equation, and $G$ has a zero near each matched pair of zeros. On the vertical
+segment between such a zero and its conjugate the heat equation runs backwards, and one sine function dominates as $T\to\infty$. For $\mu$ it is the sine with $2n+1$ half waves. Since $G$ is
+smaller than $F_\mu$, it is dominated by a sine with fewer half waves, which grows at a smaller exponential rate. Hence $G$ is exponentially small compared with $F_\mu$. Two cases remain. If the support of $\mu$ has a gap next to
+each end, then the mean square of $G$ on the segment is, up to bounded factors, a pure exponential $\e^{\varkappa^2T}$ with $\varkappa<K$. We show that the transform of a real function on a bounded interval cannot have
+such a size on moving vertical segments. In the other case the variance $v$ of the half laws is not exponentially small, so it is much larger than all exponentially small errors, and we can expand
+in powers of $v$. We expand the zeros and the sizes of the dominant sine functions to first order in $v$ and compare two common indices. All terms cancel
+except for one of the exact size $v$. Its derivative is of the order $v^2$ up to exponentially small terms, and since $v$ is integrable, this is a contradiction. This is done in Sections~\ref{sec:common}--\ref{sec:open}.
+
+\subsection{Conventions}
+A \emph{law} is a probability measure on $\R$, and all laws in this paper have compact support. For a law $\rho$ we denote by $\rho^*$ its reflection, the image under $x\mapsto-x$.
+We write $M_\rho$ for the MMSE function of a random variable with law $\rho$. The letters $C$ and $c$ denote positive constants, which may change from line to line.
+They may depend on the laws and on fixed indices, but not on the time $T$. We put
+\[
+ q_n=\Big(n+\frac12\Big)\pi\qquad(n\in\Z).
+\]
+The word \textsf{Lean} in the margin leads from a statement to its formal version, which is listed in Section~\ref{sec:formal}.

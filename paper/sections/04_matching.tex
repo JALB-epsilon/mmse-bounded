@@ -1,0 +1,147 @@
+\section{Matching the indices}\label{sec:matching}
+
+We now use Theorem~\ref{index} to compare the zeros of the two laws at large times. Our goal in this section is to prove the proposition below: either the two laws are congruent, or after translations and reflections they share infinitely many indices in the following sense.
+
+\begin{definition}\label{commondef}
+Let $\mu$ and $\nu$ be laws with the ends $\pm K$. An integer $n$ is a \emph{common index} if there are continuous zeros $z$ of $F_\mu(T,\cdot)$ and $y$ of $F_\nu(T,\cdot)$, both with
+the index $n$, such that for all large $T$
+\begin{equation}\label{commoneq}
+ W_\mu(T,z)=W_\nu(T,y),\qquad H_\mu(T,z)=H_\nu(T,y).
+\end{equation}
+\end{definition}
+
+If $n$ is a common index, then so is $-n-1$, by complex conjugation.
+
+\begin{prop}\label{matching}\lean{matching}
+Let $\mu$ and $\nu$ be laws of compact support that satisfy \eqref{agree}. Then $\mu$ and $\nu$ are congruent, or there are $K>0$, a translate $\mu'$ of
+$\mu$ or of $\mu^*$ and a translate $\nu'$ of $\nu$ or of $\nu^*$ such that $\mu'$ and $\nu'$ have the ends $\pm K$ and infinitely many common indices.
+\end{prop}
+
+In Sections~\ref{sec:common}--\ref{sec:open} we prove the second main result of the paper, which shows that the two laws are also congruent in the second case. Together with the proposition above, this gives the main theorem.
+
+\begin{theorem}\label{coincide}\lean{coincide}
+Two laws with the ends $\pm K$ and with infinitely many common indices are equal.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{main}]
+Congruent laws have the same MMSE function, so \ref{m1} implies \ref{m2}, and \ref{m2} implies \ref{m3}. If \ref{m3} holds, then $M_X=M_Y$ on $[0,\infty)$ by \cite[Theorem~1.4]{lb}, and \ref{m4} follows. The reason is that the MMSE of a bounded
+random variable is analytic on $(0,\infty)$. So the two functions agree if the set in \ref{m3} has an accumulation point $s_0>0$, and if zero is the only accumulation point, then \ref{m4} is clear. Finally, \ref{m4} is \eqref{agree} for the laws of $X$ and $Y$, and
+Proposition~\ref{matching} and Theorem~\ref{coincide} give \ref{m1}.
+\end{proof}
+
+\subsection{Zeros at time zero}
+We begin the proof by collecting three facts about the zeros at time zero. Let $\rho$ be a law of compact support. Its moment generating function $F_\rho(0,\cdot)$ is of exponential type and has the value $1$ at zero.
+
+\emph{If $\rho$ is not a point mass, then $F_\rho(0,\cdot)$ has infinitely many zeros.} Otherwise Hadamard's theorem gives $F_\rho(0,z)=p(z)\e^{\alpha z}$ with a polynomial $p$ and $\alpha\in\R$. This is bounded on the
+imaginary axis, so $p$ is constant.
+
+\emph{If $F_\rho(0,\cdot)$ and $F_\tau(0,\cdot)$ have the same zeros with multiplicities, then $\tau$ is a translate of $\rho$.} Indeed, Hadamard's theorem gives $F_\rho(0,z)=\e^{\alpha z}F_\tau(0,z)$, and $\alpha$ is the difference of the
+mean values.
+
+\emph{The numbers $N_\rho(w,\lambda)$, $\lambda\in\R$, determine the two orders $m_\rho(w)$ and $m_\rho(-w)$ up to a permutation.} The polynomials $\He_m$ have simple roots, and their smallest root strictly decreases with $m$. So we find the larger order from the smallest $\lambda$ with $N_\rho(w,\lambda)\neq0$, and then
+the other one. In particular
+\begin{equation}\label{ordersum}
+ \sum_\lambda N_\rho(w,\lambda)=m_\rho(w)+m_\rho(-w),
+\end{equation}
+and if $m_\rho(w)\ne m_\rho(-w)$, then $N_\rho(w,\lambda)=1$ for some $\lambda$. In this case we call the point $w$ \emph{unbalanced} for $\rho$.
+
+\subsection{Sizes at late times}
+Let $\mu$ and $\nu$ satisfy \eqref{agree}. If both are point masses, they are congruent. Suppose that $\mu$ is not a point mass. We translate it so that it has the ends $\pm K$, and if $\nu$ is not a point mass, we translate it so that it has the
+ends $\pm L$. We now compare the sizes of the two sides of \eqref{pointeq} at large times. Fix $w\ne0$ and $\lambda$. By Proposition~\ref{late} the equation continues to large times, and by Theorem~\ref{index} each zero in it has an index. Two zeros of the same function have different indices, because the zeros in Lemma~\ref{frame} are simple. So
+for large $T$ the equation becomes
+\begin{equation}\label{lateeq}
+ \sum\pm W_\mu(T,z)=\sum\pm W_\nu(T,y).
+\end{equation}
+Since $v_\mu+v_\nu$ is integrable, there is a sequence $T_i\to\infty$ with $T_i\big(v_\mu(T_i)+v_\nu(T_i)\big)\to0$. We evaluate the two sides at these times. By \eqref{weightformeq} a side with one term, of the law $\mu$ and with the index $n$, satisfies
+\begin{equation}\label{oneterm}
+ \frac{|W_\mu(T,z)|}{B_\mu}=1-\frac{q_n^2}{2K^2T}+o\Big(\frac1T\Big)\qquad(T=T_i).
+\end{equation}
+A side with two terms is a difference $\pm(W_\mu(T,z)-W_\mu(T,z'))$ with different indices $n$ and $l$. If $n$ and $l$ have different parity, then its modulus divided by $B_\mu$ tends to $2$. If they have the same parity, then the quotient tends to $0$. In this case $q_n^2\ne q_l^2$, since
+$-n-1$ and $n$ have different parity, and by \eqref{oneterm} the quotient is at least $c/T_i$. So for every nonempty side
+\begin{equation}\label{sidesize}
+ \log|\text{side}|=\log B_\mu+O(\log T)=\frac{K^2}2\,T+o(T)\qquad(T=T_i),
+\end{equation}
+because $(\log B_\mu)'\to K^2/2$ by \eqref{rates}. For $\nu$ the same holds with $L$. In particular, a nonempty side is not zero for large $T_i$, so $N_\mu(w,\lambda)\ne0$ if and only if $N_\nu(w,\lambda)\neq0$. Since $\mu$ is not a point mass, $F_\mu(0,\cdot)$ has zeros, so $\nu$ is not a point mass either. Comparing \eqref{sidesize} for $\mu$ and $\nu$ then gives $K=L$.
+
+\subsection{Symmetric laws}
+We next compare the numbers $N_\mu$ and $N_\nu$. The argument depends on whether the laws are symmetric.
+
+\emph{Two symmetric laws.} If $\mu=\mu^*$ and $\nu=\nu^*$, then $N_\mu$ and $N_\nu$ have only the values $0$ and $2$. So $N_\mu=N_\nu$, all orders of the zeros agree, and $\nu$ is a translate of $\mu$. Both have the ends $\pm K$, so
+$\mu=\nu$.
+
+\emph{One symmetric law.} Let $\mu=\mu^*$ and $\nu\ne\nu^*$. The orders $m_\nu(w)$ and $m_\nu(-w)$ cannot agree for all $w$, because otherwise $\nu^*$ would be a translate of $\nu$ with the same ends, giving $\nu=\nu^*$. So there are $w$ and $\lambda$ with $N_\nu(w,\lambda)=1$. The side of $\mu$ has two
+terms. They start at opposite points $\pm w$, and since $\mu$ is symmetric, we can choose the second zero in \eqref{pointeq} as the negative of the first one. The two terms are then equal, and the
+side is $2W_\mu(T,z)$. So $B_\mu/B_\nu\to\frac12$ along $T_i$. If there were also $w,\lambda$ with $N_\nu(w,\lambda)=2$, then we would obtain in the same way that $B_\mu/B_\nu$ tends to $1$ or to $0$. Hence $N_\nu\le1$ everywhere, and
+$N_\nu(w,\lambda)=1$ exactly if $\He_{m_\mu(w)}(\lambda)=0$. By \eqref{ordersum}, $m_\mu(w)=m_\nu(w)+m_\nu(-w)$ for all $w$. This is the order of the zero at $w$ of the function
+\[
+ F_\nu(0,z)F_\nu(0,-z),
+\]
+which is the moment generating function of $X-X'$, where $X$ and $X'$ are independent with the law $\nu$. So $\mu$ is a translate of the law of $X-X'$. But the ends of this law are $\pm2K$ and the ends of $\mu$ are $\pm K$, a contradiction.
+
+\emph{No symmetric law.} Now both laws have unbalanced points. There are $w,\lambda$ with $N_\mu(w,\lambda)=1$. If $N_\nu(w,\lambda)=1$, then $B_\mu/B_\nu\to1$ along $T_i$, and if $N_\nu(w,\lambda)=2$, then $B_\mu/B_\nu$ tends to $2$ or to $0$. We exchange the laws and
+see in the same way that $B_\nu/B_\mu$ tends to $1$, $2$ or $0$ along $T_i$. Both statements are true only if
+\[
+ \frac{B_\mu}{B_\nu}\longrightarrow1\qquad(T=T_i).
+\]
+Then two sides of the same equation have the same number of terms,
+\begin{equation}\label{samecount}
+ N_\mu(w,\lambda)=N_\nu(w,\lambda)\qquad\text{for all }w\ne0,\ \lambda\in\R .
+\end{equation}
+In particular, $m_\mu(w)+m_\mu(-w)=m_\nu(w)+m_\nu(-w)$, and $\mu$ and $\nu$ have the same unbalanced points. We now distinguish whether there are finitely many or infinitely many of them.
+
+\subsection{Finitely many unbalanced points}\label{sec:finite}
+Suppose that $\mu$ has only finitely many unbalanced points. We show that $\mu$ is congruent to $\nu$. Let
+\[
+ r(z)=\frac{F_\mu(0,z)}{F_\nu(0,z)},\qquad s(z)=\frac{F_\nu(0,-z)}{F_\nu(0,z)} .
+\]
+At every other point $w$, which we call balanced, $F_\mu(0,\cdot)$ and $F_\nu(0,\cdot)$ have zeros of the same order at $w$ and at $-w$. By \eqref{samecount} the functions $F_\mu(0,z)F_\mu(0,-z)$ and $F_\nu(0,z)F_\nu(0,-z)$ have the same zeros, and both are even, so they are equal. This means that
+\begin{equation}\label{rr}
+ r(z)\,r(-z)=1 .
+\end{equation}
+
+To determine $r$, we extract the leading term of the equation for $(w,\lambda)$ at balanced zeros $w$. For a function $g$ that is holomorphic and not zero at $w$ let
+\[
+ \Lambda_w(g)=g(w)\exp\Big(-w\,\frac{g'(w)}{g(w)}\Big).
+\]
+This is multiplicative in $g$. Let $w\neq0$ be a balanced zero of order $m\ge1$, let $\lambda$ be a root of $\He_m$, and write $F_\rho(0,z)=(z-w)^mg_\rho(z)$ for $\rho\in\{\mu,\mu^*,\nu,\nu^*\}$. By \eqref{hermite} the function
+$x_\lambda$ in \eqref{branch} satisfies $x_\lambda(\varepsilon)=\lambda+\varepsilon\,g_\rho'(w)/g_\rho(w)+O(\varepsilon^2)$, because $\He_{m+1}(\lambda)=-\He_m'(\lambda)$. So the weight in \eqref{splitform} is
+\[
+ W_\rho(-\varepsilon^2,\zeta_\lambda(\varepsilon))=\e^{-w^2/(2\varepsilon^2)-w\lambda/\varepsilon}\,\varepsilon^{m-1}\,\e^{-\lambda^2/2}\He_m'(\lambda)\big(\Lambda_w(g_\rho)+O(\varepsilon)\big).
+\]
+The leading coefficients in the equation for $(w,\lambda)$ give
+\begin{equation}\label{leadeq}
+ \Lambda_w(g_\mu)+\Lambda_w(g_{\mu^*})=\Lambda_w(g_\nu)+\Lambda_w(g_{\nu^*}).
+\end{equation}
+Now $g_\mu=rg_\nu$, $g_{\nu^*}=sg_\nu$, and by \eqref{rr} $g_{\mu^*}=(s/r)g_\nu$. We divide by $\Lambda_w(g_\nu)$ and put $A=\Lambda_w(r)$ and $A'=\Lambda_w(s)$. Then $A+A'/A=1+A'$, that is,
+\[
+ (A-1)(A-A')=0 .
+\]
+There are infinitely many balanced zeros $w$, and they tend to infinity. So for infinitely many of them $\Lambda_w(r)=1$, or for infinitely many of them $\Lambda_w(r/s)=1$. In the second case we replace $\nu$ by $\nu^*$, which replaces $r$ by $r/s$. So we may assume the first case.
+
+The zeros of $F_\mu(0,\cdot)$ and $F_\nu(0,\cdot)$ differ only at the finitely many unbalanced points. By Hadamard's theorem $r(z)=\e^{\alpha z}R(z)$ with a rational function $R$. The number of zeros of $R$ is equal to the number of its poles, because the
+unbalanced points come in pairs $\pm w$ with $m_\mu(w)+m_\mu(-w)=m_\nu(w)+m_\nu(-w)$. So $R$ is holomorphic at infinity and $R(\infty)\ne0$. As $\Lambda_w(\e^{\alpha z})=1$, we have $R(w)\exp(-wR'(w)/R(w))=1$ for infinitely many $w$ that tend to infinity, and by the
+identity theorem this holds for all $w$ near infinity. Let $\log R=\sum_{l\ge0}c_lz^{-l}$ near infinity. Then
+\[
+ \log R-z(\log R)'=\sum_{l\ge0}(l+1)c_lz^{-l}
+\]
+is constant. So $c_l=0$ for $l\ge1$, and $R$ is constant. Hence $F_\mu(0,z)=\e^{\alpha z}F_\nu(0,z)$, and $\mu$ is a translate of $\nu$.
+
+\subsection{Infinitely many unbalanced points}\label{sec:infinite}
+\begin{proof}[Proof of Proposition~\ref{matching}]
+By what we have shown, it remains to consider two laws $\mu$ and $\nu$ with the ends $\pm K$ such that \eqref{samecount} holds and such that $\mu$ has infinitely many unbalanced points.
+For each unbalanced point $w$ we choose $\lambda$ with $N_\mu(w,\lambda)=1$. Then the equation \eqref{pointeq} has one term on each side. After replacing $w$ by $-w$, we may assume that the zero of
+$\mu$ starts at $w$. The zero of $\nu$ starts at $w$ for infinitely many of the chosen points, or it starts at $-w$ for infinitely many of them. In the second case we replace $\nu$ by $\nu^*$. So there are infinitely
+many points $w$ with an equation
+\[
+ W_\mu(-\varepsilon^2,\zeta(\varepsilon))=W_\nu(-\varepsilon^2,\xi(\varepsilon)),
+\]
+where both zeros start at $w$. By \eqref{criteq} the critical values agree as well. Take any finite number of these points. By Proposition~\ref{late} all equations continue to large times at once, and by Theorem~\ref{index} the zeros of $\mu$ and $\nu$ that start at $w$ have indices
+$n=n(w)$ and $l=l(w)$. For different $w$ the indices $n(w)$ are different, and so are the $l(w)$.
+
+We show that $n(w)=l(w)$. By \eqref{oneterm}
+\[
+ \frac{B_\mu}{B_\nu}=1+\frac{q_n^2-q_l^2}{2K^2T}+o\Big(\frac1T\Big)\qquad(T=T_i).
+\]
+Since $B_\mu/B_\nu$ does not depend on $w$, the integer $(2n+1)^2-(2l+1)^2$ is the same for all chosen $w$. A nonzero integer has only finitely many factorizations, so if we choose sufficiently many points $w$, this integer must be zero. The two weights are equal, and by \eqref{weightformeq} their quotient has a positive real limit only if $n$ and $l$ have the same parity. As
+$-n-1$ and $n$ have different parity, $l=n$. So $\mu$ and $\nu$ have as many common indices as we like, and hence infinitely many.
+\end{proof}

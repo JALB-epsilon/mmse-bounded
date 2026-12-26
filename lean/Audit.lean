@@ -1,3 +1,4 @@
+import Lean.Util.CollectAxioms
 import Bounded.BoxHeat
 import Bounded.Common
 import Bounded.Compare
@@ -50,74 +51,102 @@ import Two.Three
 import Two.Unique
 import Two.Wave
 import Two.Zero
+import Two.Sanity
 
-/-! The axioms of every declaration in the table of the article. -/
+/-! The axioms behind the article. The file does not compile if one of the declarations below depends
+on an axiom other than the three standard ones, for example on `sorryAx`. -/
+
+open Lean Elab Command
+
+/-- The declarations in the table of the article. -/
+def article : Array Name := #[
+  ``MMSE.bounded_inputs,
+  ``MMSE.bounded_separate,
+  ``MMSE.Symm.paired_trace,
+  ``MMSE.Bounded.Tilt.Halves.exists_balance,
+  ``MMSE.Bounded.Tilt.Balance.tendsto_shift_div,
+  ``MMSE.Bounded.Tilt.Balance.tendsto_spread,
+  ``MMSE.Bounded.Tilt.Balance.integrable_spread,
+  ``MMSE.Two.rates,
+  ``MMSE.Bounded.Tilt.hasDerivAt_mean_abs,
+  ``MMSE.Two.mass_rate,
+  ``MMSE.Two.spread_next,
+  ``MMSE.Bounded.Tilt.Balance.frame_near,
+  ``MMSE.Two.local_zero,
+  ``MMSE.Bounded.Tilt.Ends.weight_near,
+  ``MMSE.Bounded.Tilt.Ends.index,
+  ``MMSE.Symm.late,
+  ``MMSE.Article.matching,
+  ``MMSE.Article.coincide,
+  ``MMSE.Bounded.local_representation,
+  ``MMSE.Bounded.exists_displacement,
+  ``MMSE.Bounded.exists_general,
+  ``MMSE.Bounded.exists_opposite,
+  ``MMSE.Bounded.sized_slice,
+  ``MMSE.Bounded.exists_exit,
+  ``MMSE.Bounded.exists_small_im,
+  ``MMSE.Bounded.exists_stay,
+  ``MMSE.Bounded.exists_bound,
+  ``MMSE.Bounded.exists_box,
+  ``MMSE.Bounded.lag_spread,
+  ``MMSE.Bounded.exists_sparse_step,
+  ``MMSE.Bounded.Tilt.entropy_le,
+  ``MMSE.Bounded.volume_badHeights_le,
+  ``MMSE.Bounded.Tilt.Balance.initial,
+  ``MMSE.Two.params_close,
+  ``MMSE.Two.shift_close,
+  ``MMSE.Two.heat_sub,
+  ``MMSE.Two.peak_sub,
+  ``MMSE.Two.eq_of_tr,
+  ``MMSE.Two.exists_diff_zero,
+  ``MMSE.Two.seg_flow,
+  ``MMSE.Two.Flow.one_mode,
+  ``MMSE.Two.Flow.winner_size,
+  ``MMSE.Two.Flow.slower,
+  ``MMSE.Two.Pair.rival,
+  ``MMSE.Two.disc_of_energy,
+  ``MMSE.Two.small_disc,
+  ``MMSE.Two.small_grow,
+  ``MMSE.Two.Pair.hush,
+  ``MMSE.Two.Pair.meet,
+  ``MMSE.Two.Pair.zeros,
+  ``MMSE.Two.tied_small,
+  ``MMSE.Two.integral_level_eq_zero,
+  ``MMSE.Two.no_pure_energy,
+  ``MMSE.Two.Pair.alone,
+  ``MMSE.Two.third_small,
+  ``MMSE.Two.spread_slow,
+  ``MMSE.Two.spread_wide,
+  ``MMSE.Two.second,
+  ``MMSE.Two.sharp_zero,
+  ``MMSE.Two.Won.profile,
+  ``MMSE.Two.Fine.rate,
+  ``MMSE.Two.near_segment,
+  ``MMSE.Two.Won.near_bound,
+  ``MMSE.Two.Won.compare,
+  ``MMSE.Two.Won.log_at,
+  ``MMSE.Two.Won.same_ratio,
+  ``MMSE.Two.no_tail,
+  ``MMSE.Two.finish]
+
+/-- The theorems that test the statement, and the balance point. -/
+def tests : Array Name := #[
+  ``MMSE.exists_input,
+  ``MMSE.error_zero,
+  ``MMSE.Article.least_error,
+  ``MMSE.Article.exists_isBalance,
+  ``MMSE.Article.IsBalance.unique,
+  ``MMSE.Article.commonIndex_iff]
+
+/-- The three standard axioms. -/
+def standard : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]
+
+run_cmd do
+  let names := article ++ tests
+  let (_, s) := ((names.forM CollectAxioms.collect).run (← getEnv)).run {}
+  for a in s.axioms do
+    unless standard.contains a do throwError "unexpected axiom {a}"
+  logInfo m!"{names.size} declarations, axioms: {s.axioms}"
 
 #print axioms MMSE.bounded_inputs
 #print axioms MMSE.bounded_separate
-#print axioms MMSE.Symm.paired_trace
-#print axioms MMSE.Bounded.Tilt.Halves.exists_balance
-#print axioms MMSE.Bounded.Tilt.Balance.tendsto_shift_div
-#print axioms MMSE.Bounded.Tilt.Balance.tendsto_spread
-#print axioms MMSE.Bounded.Tilt.Balance.integrable_spread
-#print axioms MMSE.Two.rates
-#print axioms MMSE.Bounded.Tilt.hasDerivAt_mean_abs
-#print axioms MMSE.Two.mass_rate
-#print axioms MMSE.Two.spread_next
-#print axioms MMSE.Bounded.Tilt.Balance.frame_near
-#print axioms MMSE.Two.local_zero
-#print axioms MMSE.Bounded.Tilt.Ends.weight_near
-#print axioms MMSE.Bounded.Tilt.Ends.index
-#print axioms MMSE.Symm.late
-#print axioms MMSE.Article.matching
-#print axioms MMSE.Article.coincide
-#print axioms MMSE.Bounded.local_representation
-#print axioms MMSE.Bounded.exists_displacement
-#print axioms MMSE.Bounded.exists_general
-#print axioms MMSE.Bounded.exists_opposite
-#print axioms MMSE.Bounded.sized_slice
-#print axioms MMSE.Bounded.exists_exit
-#print axioms MMSE.Bounded.exists_small_im
-#print axioms MMSE.Bounded.exists_stay
-#print axioms MMSE.Bounded.exists_bound
-#print axioms MMSE.Bounded.exists_box
-#print axioms MMSE.Bounded.lag_spread
-#print axioms MMSE.Bounded.exists_sparse_step
-#print axioms MMSE.Bounded.Tilt.entropy_le
-#print axioms MMSE.Bounded.volume_badHeights_le
-#print axioms MMSE.Bounded.Tilt.Balance.initial
-#print axioms MMSE.Two.params_close
-#print axioms MMSE.Two.shift_close
-#print axioms MMSE.Two.heat_sub
-#print axioms MMSE.Two.peak_sub
-#print axioms MMSE.Two.eq_of_tr
-#print axioms MMSE.Two.exists_diff_zero
-#print axioms MMSE.Two.seg_flow
-#print axioms MMSE.Two.Flow.one_mode
-#print axioms MMSE.Two.Flow.winner_size
-#print axioms MMSE.Two.Flow.slower
-#print axioms MMSE.Two.Pair.rival
-#print axioms MMSE.Two.disc_of_energy
-#print axioms MMSE.Two.small_disc
-#print axioms MMSE.Two.small_grow
-#print axioms MMSE.Two.Pair.hush
-#print axioms MMSE.Two.Pair.meet
-#print axioms MMSE.Two.Pair.zeros
-#print axioms MMSE.Two.tied_small
-#print axioms MMSE.Two.integral_level_eq_zero
-#print axioms MMSE.Two.no_pure_energy
-#print axioms MMSE.Two.Pair.alone
-#print axioms MMSE.Two.third_small
-#print axioms MMSE.Two.spread_slow
-#print axioms MMSE.Two.spread_wide
-#print axioms MMSE.Two.second
-#print axioms MMSE.Two.sharp_zero
-#print axioms MMSE.Two.Won.profile
-#print axioms MMSE.Two.Fine.rate
-#print axioms MMSE.Two.near_segment
-#print axioms MMSE.Two.Won.near_bound
-#print axioms MMSE.Two.Won.compare
-#print axioms MMSE.Two.Won.log_at
-#print axioms MMSE.Two.Won.same_ratio
-#print axioms MMSE.Two.no_tail
-#print axioms MMSE.Two.finish

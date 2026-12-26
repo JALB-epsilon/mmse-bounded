@@ -1,0 +1,294 @@
+\section{An end that is not isolated}\label{sec:open}
+
+By Proposition~\ref{alone} at least one end of $\mu$ is not isolated. We show first that the variance $v=v_\mu$ is not
+exponentially small and changes slowly, so it dominates all exponentially small errors. We then expand the zeros and the
+winning modes to first order in $v$ and compare two common indices. The main terms cancel, leaving an error $o(v)$ and a
+term of exact size $v$ whose derivative is only of the order $v^2$. This contradicts the integrability of $v$.
+
+In this section $a,k,d,v,\delta,S$ belong to $\mu$, and $c>0$ may change from line to line. We write
+$D=X-m_\pm$ for a random variable $X$ whose law is the weighted half law of $\mu$ on the side $\pm$, and
+$\E_\pm$ for its expectation.
+
+\subsection{The variance changes slowly}
+
+\begin{lemma}\label{slow}\lean{slow}
+As $T\to\infty$,
+\[
+ \E_+|D|^3+\E_-|D|^3=o(v),\qquad v'=o(v),
+\]
+and for every $\epsilon>0$ we have $v\ge \e^{-\epsilon T}$ for large $T$.
+\end{lemma}
+
+\begin{proof}
+Suppose that $K$ is not isolated. The other case is the same. Given $\epsilon>0$, choose two disjoint compact
+intervals of positive $\mu$-mass in $(0,K)$ near $K$. Since $a=o(T)$, if the intervals are close enough to $K$, each
+has mass at least $\e^{-\epsilon T}$ under the weighted half law for large $T$. The variance of $X$ is
+half of the mean square distance of two independent copies, and this gives the lower bound for $v$.
+
+Let $\epsilon>0$ be small. The mass of $\{|D|>\epsilon\}$ is $O(\e^{-cT})$ with $c=c(\epsilon)$, because the weighted half laws
+concentrate at the ends $\pm K$, and $m_\pm\to\pm K$. So
+$\E_\pm|D|^3\le\epsilon v_\pm+C\e^{-cT}\le2\epsilon v$ for large $T$. The derivative of $v_\pm$ is
+\begin{equation}\label{thirdorder}
+ v_\pm'=(m_\pm+a')\,\E_\pm D^3+\tfrac12\big(\E_\pm D^4-v_\pm^2\big),
+\end{equation}
+and this is $o(v)$.
+\end{proof}
+
+In particular every quantity $O(\e^{-cT})$ is $O(v^2)$. By Proposition~\ref{close} this holds for $r_n$, $w_n$ and $w_n'$ at all common
+indices. We now expand the zeros of $F_\mu$ to first order in $v$.
+
+\begin{lemma}\label{second}\lean{second}
+For each index $n$ of a continuous zero $z_n$ of $F_\mu$, uniformly for complex $|t|<1$,
+\begin{equation}\label{secondorder}
+ z_n(T+t)=a-dt+\ii\frac{q_n}k-\frac1{4k}\Big((v_+-v_-)\Big(k^2t^2-\frac{q_n^2}{k^2}+t\Big)+2\ii q_nt\,v\Big)+o(v),
+\end{equation}
+where the parameters on the right are taken at $T$. Consequently
+\begin{equation}\label{sharp}
+ \im z_n=\frac{q_n}k+o(v),\qquad\im z_n'=-\frac{q_n}{2k}\,v+o(v),\qquad\im z_n''=o(v),
+\end{equation}
+and for two indices $\re z_n-\re z_m=O(v)$.
+\end{lemma}
+
+\begin{proof}
+For $|t|\le1$ and bounded $u$ put $s=u-dt$. On the half with sign $\pm$ we expand
+$\E_\pm\exp(tX^2/2+sX)$ about $m_\pm$. With $\tau_\pm=tm_\pm+s=u\pm tk$ and Lemma~\ref{slow},
+\[
+ \E_\pm\exp\Big(\frac{tX^2}2+sX\Big)
+ =\exp\Big(\frac{tm_\pm^2}2+sm_\pm\Big)\Big(1+\frac{\tau_\pm^2+t}2\,v_\pm+o(v)\Big).
+\]
+The exponents on the two sides are equal to $\pm ku$ plus a common term. So $a-dt+u$ is a zero of
+$F_\mu(T+t,\cdot)$ if and only if
+\[
+ \e^{ku}\Big(1+\frac{(u+tk)^2+t}2v_+\Big)+\e^{-ku}\Big(1+\frac{(u-tk)^2+t}2v_-\Big)=o(v).
+\]
+By \eqref{localzeroeq} we can write $u=\ii q_n/k+\omega$ with $\omega=O(v)$, and we insert this into the equation. Then $\e^{\pm ku}=\pm\ii(-1)^n(1\pm k\omega+O(v^2))$, and
+\eqref{secondorder} follows. Cauchy's estimate allows us to differentiate \eqref{secondorder} in $t$ at $t=0$. The first derivative of the
+bracket is $(v_+-v_-)+2\ii q_nv$, and the second derivative is real. This proves \eqref{sharp}. The real part of \eqref{secondorder} at
+$t=0$ gives the last statement.
+\end{proof}
+
+\subsection{The profile of the winning mode}\label{sec:profile}
+
+Next we determine the profile and the growth rate of the winning mode to order $v$ on the segment of a common index $n\ge0$.
+We consider two functions $\Phi$. The first is $G$, on the segment between $z_n+w_n$ and its conjugate, where by
+Proposition~\ref{rival} it is won by a mode $j<2n+1$. The second is $F_\mu$, on the segment between $z_n$ and its conjugate. By \eqref{frameeq},
+\[
+ F_\mu(T,a+u)=2S\,\e^{du}\big(\cosh(ku)+O(v)\big).
+\]
+On the second segment $u=\ii q_nx/k+O(v)$, and $\cosh(\ii q_nx)=\cos(q_nx)=\pm\varphi_{2n+1}(x)$. So $F_\mu$ is won by the mode
+$2n+1$. To treat the two functions together, we say that $(\Phi,n,j)$ is \emph{admissible} if it is $(G,n,j)$ with the winning mode
+$j$, or $(F_\mu,n,2n+1)$. In both cases we use $\alpha=\im z_n'$ and $\beta=\re z_n'$ in Lemma~\ref{flow}, and we put
+\[
+ \rho=\frac j{2n+1}\le1 .
+\]
+
+\begin{lemma}\label{profile}\lean{profile}
+Let $(\Phi,n,j)$ be admissible. Then for large $T$
+\begin{equation}\label{profileest}
+ \Big\|\frac V{V_j}-\varphi_j\Big\|_{L^2(-1,1)}\le Cv,\qquad
+ \Big\|\re\frac V{V_j}-\varphi_j\Big\|_{L^2(-1,1)}=o(v),
+\end{equation}
+and
+\begin{equation}\label{fineRate}
+ \big(\log|V_j|\big)'=\kappa\lambda_j+p_0-\frac{b\,\im z_n''}2\Big(\frac13-\frac1{2\lambda_j}\Big)+O(v^2).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+By \eqref{speed}, \eqref{sharp} and $w_n'=O(\e^{-cT})$ the coefficients in Lemma~\ref{flow} satisfy
+\[
+ \varepsilon_1,\varepsilon_2=O(\e^{-cT}),\qquad p=O(v),\qquad
+ \re p=-\frac{b\,\im z_n''}2\,x^2+O(v^2)=o(v).
+\]
+Indeed $\alpha=O(v)$, $b'=O(v)$ and $\alpha'=\im z_n''$, and the terms with $\beta$ in \eqref{potential} are imaginary, up to
+$O(\e^{-cT})$.
+
+For $m\ne j$ put $\xi_m=V_m/V_j$. The equations of the components give
+\begin{equation}\label{quotients}
+ \xi_m'=\kappa(\lambda_m-\lambda_j)\,\xi_m+f_m,\qquad|f_m|\le C(m+1)v,
+\end{equation}
+where the factor $m+1$ comes from the integration by parts in the terms with $\varepsilon_1,\varepsilon_2$. We have $|\xi_m|\le2$ for large $T$,
+because the mode $j$ wins. We bound $\xi_m$ by integrating \eqref{quotients} in the direction in which the homogeneous equation decays. If $m>j$, then the homogeneous equation
+grows exponentially, and since $\xi_m$ is bounded, it is the integral of $-f_m$ from $T$ to $\infty$ against a decaying exponential.
+If $m<j$, the homogeneous equation decays, and we integrate from a fixed time. As $v$ changes slowly, both integrals are bounded by a multiple of the
+supremum of $|f_m|/(\kappa|\lambda_m-\lambda_j|)$ near $T$, up to an error $O(\e^{-cT})=o(v)$. Since
+$|\lambda_m-\lambda_j|\ge c|m-j|(m+j)$,
+\begin{equation}\label{xibound}
+ |\xi_m|\le\frac{Cv}{|m-j|}\qquad(m\ne j),
+\end{equation}
+with $C$ independent of $m$. By Parseval's identity this gives the first estimate in \eqref{profileest}.
+
+We insert this estimate into $f_m$. The part of $\re f_m$ that is linear in $p$ is $\int\varphi_m\varphi_j\re p\dd x=o(v)$, and all other
+terms are $O(v^2)$ or $O((m+1)\e^{-cT})$. So $|\re f_m|\le(m+1)\,o(v)$ uniformly in $m$. Since $\kappa$ is real, the same argument for
+$\re\xi_m$ gives $|\re\xi_m|\le o(v)/|m-j|$ uniformly in $m$, and the second estimate in \eqref{profileest} follows.
+
+Finally, by \eqref{flowequation},
+\[
+ (\log|V_j|)'=\kappa\lambda_j+p_0+\re\int_{-1}^1\varphi_j\,p\,\frac V{V_j}\dd x+O(\e^{-cT})
+ =\kappa\lambda_j+p_0+\int_{-1}^1\varphi_j^2\,\re p\dd x+O(v^2),
+\]
+and $\int_{-1}^1x^2\varphi_j^2\dd x=\frac13-\frac1{2\lambda_j}$.
+\end{proof}
+
+For both functions the main term $\kappa\lambda_j+p_0$ in \eqref{fineRate} is $\frac12(\rho^2k^2-d^2)+O(v)$. This is \eqref{rateofmode} with a better error term. By \eqref{speed} and \eqref{fast} the errors in its proof are now of the order $v$.
+
+\subsection{The function near a segment}
+The segments of two common indices have different real parts, at distance $O(v)$. To compare the two profiles, we need a bound
+for $\Phi$ in a neighborhood of its segment.
+
+\begin{lemma}\label{near}\lean{near}
+Let $(\Phi,n,j)$ be admissible. For large $T$
+\begin{equation}\label{nearbound}
+ |\Phi(T,z)|\le C\,|V_j(T)|\qquad\text{if}\quad|\re z-A|\le\frac\pi{256K}\quad\text{and}\quad|\im z|\le\frac\pi{16K} .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We bound $\Phi(T,\cdot)$ on a bent curve by moving the curve back to the straight segment at time $T+1$. For small $|\theta|$ put $\gamma_\theta(x)=A+\ii bx+\theta(1-x^2)$, which has the same end points as the segment. Fix a
+large time $T$ and a small $\theta_0$, and let $\theta(t)=\theta_0(T+1-t)$ for $T\le t\le T+1$. We consider
+\[
+ \mathcal E(t)=\int_{-1}^1\big|\Phi(t,\gamma_{\theta(t)}(x))\big|^2\dd x,
+\]
+where $A$ and $b$ are also taken at the time $t$. Let $\gamma=\gamma_{\theta(t)}$. Since $\Phi$ vanishes at the end points, integration by parts gives
+\[
+ \int_{-1}^1\overline\Phi\,\Phi_{zz}\dd x
+ =-\int_{-1}^1\frac{\overline{\gamma_x}}{\gamma_x}\,|\Phi_z|^2\dd x
+ -\int_{-1}^1\overline\Phi\,\Phi_z\,\partial_x\Big(\frac1{\gamma_x}\Big)\dd x .
+\]
+For $\theta=0$ we have $\gamma_x=\ii b$ and $-\overline{\gamma_x}/\gamma_x=1$. So for small $\theta_0$ the real part of the left side is at
+least $\frac12\int|\Phi_z|^2-C\int|\Phi||\Phi_z|$. The velocity $\gamma_t$ is bounded, and with $\Phi_t=\frac12\Phi_{zz}$ we get
+\[
+ \mathcal E'(t)=\re\int_{-1}^1\overline\Phi\,\Phi_{zz}\dd x+2\re\int_{-1}^1\overline\Phi\,\Phi_z\gamma_t\dd x\ge-C\mathcal E(t).
+\]
+Hence $\mathcal E(T)\le C\mathcal E(T+1)$. On the right the path is the segment at the time $T+1$, and
+$\mathcal E(T+1)\le C|V_j(T+1)|^2\le C'|V_j(T)|^2$ by \eqref{fineRate}.
+
+So $\Phi(T,\cdot)$ is bounded in $L^2$ by $C|V_j(T)|$ on the two curves $\gamma_{\theta_0}$ and $\gamma_{-\theta_0}$, which enclose a lens
+about the segment. Cauchy's formula on the lens gives the bound at interior points that have a positive distance to the curves. Since
+$b$ is at least $\pi/(4K)$ for large $T$, the points in \eqref{nearbound} have this property if $\theta_0=\pi/(32K)$, and this number is small enough for the first part of the proof.
+\end{proof}
+
+\subsection{Two segments}
+
+To relate the winning modes on two segments of the same function $\Phi$, we compare its means over short vertical segments. Let $\eta_0=1/(8K)$ and
+\[
+ N_\Phi(T,s)=\int_0^{\eta_0}\e^{-d(s+\ii y-a)}\,\Phi(T,s+\ii y)\dd y\qquad(s\in\R).
+\]
+For $0<\rho\le1$ and $j\ge1$ let
+\begin{equation}\label{target}
+ \tau_{\rho,j}(T)=\log\Big|\int_0^{\eta_0}\Big(1-\frac{vy^2}4\Big)\sin\Big(\rho ky+\frac{j\pi}2\Big)\dd y\Big| .
+\end{equation}
+Since $0\le\rho ky<\frac\pi2$ and $\sin(\cdot+j\pi/2)$ is $\pm\sin$ or $\pm\cos$, the integral stays away from zero. For
+large $T$, $\tau_{\rho,j}$ depends on $j$ only through its parity.
+
+\begin{prop}\label{compare}\lean{compare}
+Let $(\Phi,n_1,j_1)$ and $(\Phi,n_2,j_2)$ be admissible with the same function $\Phi$, and let $V^{(1)}$, $V^{(2)}$ be the functions on the two segments. Then
+\[
+ \log\big|V^{(1)}_{j_1}\big|-\log\big|V^{(2)}_{j_2}\big|=\tau_{\rho_2,j_2}-\tau_{\rho_1,j_1}+o(v),
+\]
+and $\rho_1=\rho_2$.
+\end{prop}
+
+\begin{proof}
+Let $(\Phi,n,j)$ be admissible. We first show that for every fixed $C_0$
+\begin{equation}\label{meansize}
+ \log|N_\Phi(T,s)|=\log|V_j|+\tau_{\rho,j}+o(v)\qquad(|s-A|\le C_0v)
+\end{equation}
+uniformly in $s$. First take $s=A$. With $x=y/b$ we have $\Phi(T,A+\ii y)=V(T,x)\exp(\alpha y^2/(2b)-\ii\beta y)$. By \eqref{sharp} and
+\eqref{speed}, $\alpha/(2b)=-v/4+o(v)$ and $\beta+d=O(v)$. By \eqref{secondorder} $A-a=O(v)$, and $d\to0$. So
+\[
+ \e^{-d(A+\ii y-a)}\Phi(T,A+\ii y)=V(T,y/b)\Big(1-\frac{vy^2}4+o(v)+\ii\,O(v)\Big),
+\]
+where $O(v)$ denotes a real function. By Lemma~\ref{profile} and
+$j\pi/(2b)=\rho k+o(v)$, the quotient $N_\Phi(T,A)/V_j$ has real part
+$\int_0^{\eta_0}(1-vy^2/4)\sin(\rho ky+j\pi/2)\dd y+o(v)$ and imaginary part $O(v)$. This is \eqref{meansize} for $s=A$.
+
+Now let $|s-A|\le C_0v$, and let $\Theta(z)$ be the function $\e^{-d(z-a)}\Phi(T,z)/V_j$. By Cauchy's theorem on a thin rectangle
+\[
+ \int_0^{\eta_0}\Theta(s+\ii y)\dd y-\int_0^{\eta_0}\Theta(A+\ii y)\dd y
+ =-\ii\int_A^s\big(\Theta(x+\ii\eta_0)-\Theta(x)\big)\dd x .
+\]
+The function $\Theta$ is bounded near the segment by Lemma~\ref{near}. By Lemma~\ref{profile} it converges on the segment to a
+real function, first in $L^2$ and then, by Cauchy's estimates, uniformly near the points $A$ and $A+\ii\eta_0$. So the imaginary part of
+$\Theta$ on the two horizontal sides is $o(1)$, and the right side has real part $o(v)$ and size $O(v)$. This proves
+\eqref{meansize}.
+
+By Lemma~\ref{second} the abscissas of the two segments differ by $O(v)$. We apply \eqref{meansize} on both segments with the
+same $s$, and the first assertion follows. In particular the difference of the two logarithms is bounded. By \eqref{fineRate} and
+\eqref{rateofmode} its derivative is $\frac12(\rho_1^2-\rho_2^2)k^2+O(v)$, and since $k\to K$ and $v$ is integrable, $\rho_1=\rho_2$.
+\end{proof}
+
+\subsection{The contradiction}
+
+We now combine the growth rates and the comparison of two segments to reach a contradiction. First we rule out a function of size $v$ whose derivative is of order $v^2$ up to exponentially small terms.
+
+\begin{lemma}\label{notail}\lean{notail}
+There is no continuously differentiable function $Y$ with $Y\to0$ and, for large $T$ and some $c,\epsilon>0$,
+\[
+ |Y|\ge\epsilon v,\qquad|Y'|\le C(v^2+\e^{-cT}).
+\]
+\end{lemma}
+
+\begin{proof}
+Since $v>0$ and $v\to0$, there are arbitrarily large $T$ with $v(T)=\max_{t\ge T}v(t)$. For such $T$
+\[
+ \epsilon v(T)\le|Y(T)|\le C\int_T^\infty(v^2+\e^{-ct})\dd t\le Cv(T)\int_T^\infty v\dd t+\frac Cc\e^{-cT}.
+\]
+The right side is $o(v(T))$ by the integrability of $v$ and Lemma~\ref{slow}.
+\end{proof}
+
+\begin{prop}\label{finish}\lean{finish}
+Let $n_1\ne n_2$ be nonnegative common indices, and let $j_1$, $j_2$ be the winning modes of $G$ on their segments. Then
+$j_1-j_2$ is odd.
+\end{prop}
+
+\begin{proof}
+Suppose that $j_1-j_2$ is even. By Proposition~\ref{compare} the number $\rho=j_i/(2n_i+1)<1$ is the same for $i=1,2$. Let $V^{(i)}$ and
+$\widetilde V^{(i)}$ be the functions on the segment of $n_i$ that belong to $G$ and to $F_\mu$, and put
+\[
+ X_i=\log\big|V^{(i)}_{j_i}\big|,\qquad Q_i=\log\big|\widetilde V^{(i)}_{2n_i+1}\big| .
+\]
+The numbers $j_1$ and $j_2$ have the same parity, and so do $2n_1+1$ and $2n_2+1$. Applying Proposition~\ref{compare} to $G$ and to $F_\mu$ gives
+\begin{equation}\label{fourterms}
+ (X_1-X_2)-\rho^2(Q_1-Q_2)=o(v).
+\end{equation}
+
+We compute the derivative of the left side. In what follows $b_i=\im z_{n_i}$, $e_i=\re z_{n_i}'$, $A_i=\re z_{n_i}$ and $h_i=q_{n_i}$. The numbers $w_{n_i}$ and
+$w_{n_i}'$ are exponentially small and change \eqref{fineRate} by $O(\e^{-cT})$ only. As
+$\lambda_{j_i}=\rho^2h_i^2$ and $\lambda_{2n_i+1}=h_i^2$, the terms $\lambda/(2b_i^2)$ cancel in $X_i'-\rho^2Q_i'$, and
+\begin{align*}
+ X_i'-\rho^2Q_i'={}&(1-\rho^2)\Big(-\frac{e_i^2}2-\frac{b_i'}{2b_i}-\frac{b_ib_i''}6\Big)
+ +\varsigma\,\frac{b_ib_i''}{h_i^2}+O(v^2),\qquad
+ \varsigma=\frac14\Big(\frac1{\rho^2}-\rho^2\Big).
+\end{align*}
+In the difference between $i=1$ and $i=2$, the right side is a derivative up to $O(v^2)$. We have $b_i''b_i=(b_ib_i')'-(b_i')^2$ with $b_i'=O(v)$. Moreover
+$e_i=A_i'$, $A_1-A_2=O(v)$ and $e_i'=O(v)$, so
+\[
+ e_1^2-e_2^2=\big((A_1-A_2)(e_1+e_2)\big)'+O(v^2).
+\]
+Let therefore
+\[
+ \Pi=(1-\rho^2)\Big(-\frac{(A_1-A_2)(e_1+e_2)}2-\frac12\log\frac{b_1}{b_2}-\frac{b_1b_1'-b_2b_2'}6\Big)
+ +\varsigma\Big(\frac{b_1b_1'}{h_1^2}-\frac{b_2b_2'}{h_2^2}\Big).
+\]
+The function
+\[
+ Y=(X_1-X_2)-\rho^2(Q_1-Q_2)-\Pi-\frac{1-\rho^2}2\log\frac{h_1}{h_2}
+\]
+satisfies $Y'=O(v^2)$. We determine its size with \eqref{sharp}. Since $e_i\to0$, the first term of $\Pi$ is $o(v)$. Next
+$\log(b_1/b_2)=\log(h_1/h_2)+o(v)$ and
+\[
+ b_ib_i'=-\frac{h_i^2}{2K^2}\,v+o(v).
+\]
+So the bracket with the factor $\varsigma$ is $o(v)$, and with \eqref{fourterms}
+\[
+ Y=-(1-\rho^2)\,\frac{h_1^2-h_2^2}{12K^2}\,v+o(v).
+\]
+The coefficient is not zero, because $\rho<1$ and $h_1\ne h_2$ are positive. This contradicts Lemma~\ref{notail}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{coincide}]
+Suppose that $\mu\ne\nu$. There are five common indices. As $n$ and $-n-1$ are common indices at the same time, there are at least three
+common indices $n\ge0$. By Proposition~\ref{rival} the function $G$ has a winning mode on each of the three segments. Two of these modes have
+the same parity, which contradicts Proposition~\ref{finish}.
+\end{proof}
