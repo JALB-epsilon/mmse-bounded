@@ -39,6 +39,11 @@
 \DeclareMathOperator{\osc}{osc}
 \newcommand{\id}[1]{{\small\texttt{#1}}}
 
+% The release of the repository that contains this version of the article. \src{file}{line} leads to a line of a Lean file.
+\newcommand{\leantag}{manuscript-2026-12-25}
+\newcommand{\leanbase}{https://github.com/JALB-epsilon/mmse-bounded/blob/\leantag/}
+\newcommand{\src}[2]{\href{\leanbase lean/#1.lean\#L#2}{\id{#1}}}
+
 % The word Lean in the margin leads to the table of formal statements.
 \newcommand{\lean}[1]{\leavevmode\marginpar[\raggedleft\hyperlink{lean:#1}{\footnotesize\textsf{Lean}}]{\raggedright\hyperlink{lean:#1}{\footnotesize\textsf{Lean}}}\ignorespaces}
 \setlength{\marginparwidth}{40pt}

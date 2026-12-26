@@ -19,6 +19,8 @@ Guo, Wu, Shamai and Verdú conjectured in 2011 that the function $M_X$ determine
 
 If the laws do not agree up to a translation and a reflection, then $|M_X(s)-M_Y(s)|\ge s^n$ for some $n$ and all small $s>0$. The equivalence of 2, 3 and 4 was known ([Theorem 1.4](https://arxiv.org/abs/2612.27963)). The new statement is that they imply 1.
 
+**Current release: [manuscript-2026-12-25](https://github.com/JALB-epsilon/mmse-bounded/tree/manuscript-2026-12-25).** It contains the article and the Lean files that the article cites. The file names in the table of Section 11 are links to the declarations in this release.
+
 ## Related papers of the author
 
 - [A counterexample to the MMSE conjecture](https://arxiv.org/abs/2612.27963) shows that the conjecture is false without the assumption that the inputs are bounded.

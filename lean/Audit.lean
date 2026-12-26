@@ -72,8 +72,7 @@ def article : Array Name := #[
   ``MMSE.Two.mass_rate,
   ``MMSE.Two.spread_next,
   ``MMSE.Article.frame_eq,
-  ``MMSE.Two.local_zero,
-  ``MMSE.Bounded.Tilt.Ends.weight_near,
+  ``MMSE.Article.zero_eq,
   ``MMSE.Bounded.Tilt.Ends.index,
   ``MMSE.Symm.late,
   ``MMSE.Article.matching,
@@ -90,12 +89,12 @@ def article : Array Name := #[
   ``MMSE.Bounded.exists_box,
   ``MMSE.Bounded.lag_spread,
   ``MMSE.Bounded.exists_sparse_step,
-  ``MMSE.Bounded.Tilt.entropy_le,
+  ``MMSE.Article.relative_entropy_le,
   ``MMSE.Bounded.volume_badHeights_le,
   ``MMSE.Bounded.Tilt.Balance.initial,
   ``MMSE.Two.params_close,
   ``MMSE.Two.shift_close,
-  ``MMSE.Two.heat_sub,
+  ``MMSE.Article.heat_diff,
   ``MMSE.Two.peak_sub,
   ``MMSE.Two.eq_of_tr,
   ``MMSE.Two.exists_diff_zero,
@@ -136,7 +135,8 @@ def tests : Array Name := #[
   ``MMSE.Article.least_error, ``MMSE.Article.error_attained,
   ``MMSE.Article.exists_isBalance,
   ``MMSE.Article.IsBalance.unique,
-  ``MMSE.Article.commonIndex_iff]
+  ``MMSE.Article.commonIndex_iff,
+  ``MMSE.Two.exists_pair, ``MMSE.Two.Pair.track, ``MMSE.Two.Pair.fine, ``MMSE.Two.Pair.won]
 
 /-- The three standard axioms. -/
 def standard : Array Name := #[``propext, ``Classical.choice, ``Quot.sound]

@@ -7,7 +7,7 @@ moment instead of being bounded. `not_withoutBound` proves that it is false. So 
 inputs is not true for formal reasons, and the assumption that the inputs are bounded is used.
 
 This file is not part of the build of this repository. It uses the formal counterexample in
-https://github.com/JALB-epsilon/mmse-conjecture-counterexample, tag `manuscript-2026-12-16-r5`, which has the
+https://github.com/JALB-epsilon/mmse-conjecture-counterexample, tag `manuscript-2026-12-23-r7`, which has the
 same versions of Lean and Mathlib. To check it, build that project and run there
 
     lake env lean WithoutBound.lean

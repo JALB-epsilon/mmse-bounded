@@ -1,9 +1,9 @@
-con-leche: reading proof.ndjson
-con-leche: parse done: 62743 fold records — the file's 62743, 0 built-in prelude records synthesised t=3.6s (parse 3.6s)
-con-leche: checking: 62743 declarations on 2 workers t=3.6s
-con-leche: check 40000 (63%) t=18.2s busy=1/2
-con-leche: check done: 62743 declarations t=50.3s (check 46.6s)
-con-leche: done: parse 3.6s, check 46.6s, 2 workers t=50.3s
-con-leche: stats: phases: parse 3.6s (index 0.0s), check 46.6s
-con-leche: stats: check pool: 46.660s wall, 2 workers, 62743 records, busy 93.208s (99.8%); tail 0.022s after the last start, 2 busy then, 0.015s worker-time in it (34.4%)
-con-leche: accepted 62743 declarations (--verified)
+con-leche: reading /private/tmp/claude-501/s/715552045466/scratchpad/readers/proof.ndjson
+con-leche: parse done: 62806 fold records — the file's 62806, 0 built-in prelude records synthesised t=3.0s (parse 3.0s)
+con-leche: checking: 62806 declarations on 2 workers t=3.0s
+con-leche: check 40000 (63%) t=19.4s busy=1/2
+con-leche: check done: 62806 declarations t=49.5s (check 46.5s)
+con-leche: done: parse 3.0s, check 46.5s, 2 workers t=49.5s
+con-leche: stats: phases: parse 3.0s (index 0.0s), check 46.5s
+con-leche: stats: check pool: 46.505s wall, 2 workers, 62806 records, busy 92.915s (99.8%); tail 0.017s after the last start, 2 busy then, 0.011s worker-time in it (33.7%)
+con-leche: accepted 62806 declarations (--verified)
