@@ -1,4 +1,4 @@
-con-ron: reading /private/tmp/claude-501/s/715552045466/scratchpad/readers/proof.ndjson
+con-ron: reading proof.ndjson
 con-ron: parse done: 62806 fold records — the file's 62806, 0 built-in prelude records synthesised; store 11730766 expression, 2908 level, 417307 name nodes t=7.180s (parse 7.180s)
 con-ron: checking: 62806 declarations on 2 workers t=7.181s
 con-ron: check 40000 (63%) t=17.397s

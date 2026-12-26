@@ -1,4 +1,4 @@
-con-leche: reading /private/tmp/claude-501/s/715552045466/scratchpad/readers/proof.ndjson
+con-leche: reading proof.ndjson
 con-leche: parse done: 62806 fold records — the file's 62806, 0 built-in prelude records synthesised t=3.0s (parse 3.0s)
 con-leche: checking: 62806 declarations on 2 workers t=3.0s
 con-leche: check 40000 (63%) t=19.4s busy=1/2
