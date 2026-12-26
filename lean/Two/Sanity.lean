@@ -58,6 +58,21 @@ theorem least_error (hX : Measurable X) (hZ : Measurable Z) (hb : ∃ C : ℝ, �
   obtain ⟨C, hC⟩ := hb
   exact least_error_of (by fun_prop) (MemLp.of_bound hX.aestronglyMeasurable C hC) hh hh2
 
+/-- **The error is attained**: the conditional expectation is a function of the observation. -/
+theorem error_attained (hX : Measurable X) (hb : ∃ C : ℝ, ∀ᵐ ω ∂P, |X ω| ≤ C) (s : ℝ) :
+    ∃ h : ℝ → ℝ, Measurable h ∧ MemLp (fun ω ↦ h (√s * X ω + Z ω)) 2 P ∧
+      ∫ ω, (X ω - P[X | MeasurableSpace.comap (fun ω ↦ √s * X ω + Z ω) inferInstance] ω) ^ 2 ∂P =
+        ∫ ω, (X ω - h (√s * X ω + Z ω)) ^ 2 ∂P := by
+  obtain ⟨C, hC⟩ := hb
+  have h2 : MemLp (P[X | MeasurableSpace.comap (fun ω ↦ √s * X ω + Z ω) inferInstance]) 2 P :=
+    (MemLp.of_bound hX.aestronglyMeasurable C hC).condExp
+  obtain ⟨h, hh, he⟩ := (stronglyMeasurable_condExp (μ := P) (f := X)
+    (m := MeasurableSpace.comap (fun ω ↦ √s * X ω + Z ω) inferInstance)).measurable.exists_eq_measurable_comp
+  refine ⟨h, hh, ?_, ?_⟩
+  · rw [he] at h2; exact h2
+  · rw [he]; rfl
+
 end MMSE.Article
 
 #print axioms MMSE.Article.least_error
+#print axioms MMSE.Article.error_attained

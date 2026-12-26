@@ -1,7 +1,7 @@
 \section{Two laws with common zeros}\label{sec:common}
 
 Sections~\ref{sec:common}--\ref{sec:open} prove Theorem~\ref{coincide}. Throughout, $\mu$
-and $\nu$ are laws with ends $\pm K$. Quantities that belong to one of them carry its name as
+and $\nu$ are laws with the ends $\pm K$ and with infinitely many common indices. Quantities that belong to one of them carry its name as
 an index, and
 \[
  v_*=v_\mu+v_\nu .
@@ -37,7 +37,7 @@ this gives
  \Delta(\delta/k)=O(v_*),\qquad \Delta\log B=O(v_*).
 \end{equation}
 
-To bound $\Delta k$ we compare $\Delta\log B$ at the times $T$ and $T+1$. Put $\theta=\delta/k\to0$.
+The two real parts also give $\Delta k=O(Tv_*)$, which is not sufficient because of the factor $T$. For a better bound we compare $\Delta\log B$ at the times $T$ and $T+1$. Put $\theta=\delta/k\to0$.
 By \eqref{rates},
 \[
  (\Delta\log B)'=\tfrac12\Delta\big(k^2(1-\theta^2)\big)+O(v_*)
@@ -118,6 +118,8 @@ on the complex unit disc whose modulus is at most one.
 \end{prop}
 
 \begin{proof}
+By \eqref{diffcrit} a zero of $G$ is a point at which $H_\mu$ and $H_\nu$ agree. At their critical points $z_n$ and $y_n$, which are close to each other, the two functions have the same value and the same second derivative. We write the increments of $H_\mu$ and $H_\nu$ as multiples of squares, so that $H_\mu-H_\nu$ is a product of two factors, and one of the factors vanishes near $z_n$.
+
 \emph{Square roots of the critical values.} Let $\rho$ be one of the two laws and $z$ its zero with
 index $n$ at the time $T$. By \eqref{critderiv} the function $s\mapsto H_\rho(T,z+s)-H_\rho(T,z)$
 vanishes to second order at $s=0$, and its second derivative there is $T^{-1/2}W$, where

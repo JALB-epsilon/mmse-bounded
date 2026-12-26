@@ -2,8 +2,8 @@
 
 By Proposition~\ref{alone} at least one end of $\mu$ is not isolated. We show first that the variance $v=v_\mu$ is not
 exponentially small and changes slowly, so it dominates all exponentially small errors. We then expand the zeros and the
-winning modes to first order in $v$ and compare two common indices. The main terms cancel, leaving an error $o(v)$ and a
-term of exact size $v$ whose derivative is only of the order $v^2$. This contradicts the integrability of $v$.
+winning modes to first order in $v$ and compare two common indices $n\ge0$ for which the winning modes of $G$ have the same parity. The main terms cancel, and there remains
+a function of the exact size $v$ whose derivative is only of the order $v^2$. This contradicts the integrability of $v$. So the winning modes of any two common indices $n\ge0$ have different parity, which is impossible for three indices.
 
 In this section $a,k,d,v,\delta,S$ belong to $\mu$, and $c>0$ may change from line to line. We write
 $D=X-m_\pm$ for a random variable $X$ whose law is the weighted half law of $\mu$ on the side $\pm$, and
@@ -70,7 +70,7 @@ $t=0$ gives the last statement.
 \subsection{The profile of the winning mode}\label{sec:profile}
 
 Next we determine the profile and the growth rate of the winning mode to order $v$ on the segment of a common index $n\ge0$.
-We consider two functions $\Phi$. The first is $G$, on the segment between $z_n+w_n$ and its conjugate, where by
+The main term $\kappa\lambda_j$ of the growth rate contains the length of the segment, which we know only up to $o(v)$. This is not sufficient. But the growth rate of $F_\mu$ on the segment between $z_n$ and its conjugate has the same main term up to a constant factor, so we will be able to cancel it. We therefore consider two functions $\Phi$. The first is $G$, on the segment between $z_n+w_n$ and its conjugate, where by
 Proposition~\ref{rival} it is won by a mode $j<2n+1$. The second is $F_\mu$, on the segment between $z_n$ and its conjugate. By \eqref{frameeq},
 \[
  F_\mu(T,a+u)=2S\,\e^{du}\big(\cosh(ku)+O(v)\big).
@@ -170,7 +170,7 @@ $b$ is at least $\pi/(4K)$ for large $T$, the points in \eqref{nearbound} have t
 
 \subsection{Two segments}
 
-To relate the winning modes on two segments of the same function $\Phi$, we compare its means over short vertical segments. Let $\eta_0=1/(8K)$ and
+To relate the winning modes on two segments of the same function $\Phi$, we compare its means over short vertical segments. For means it is sufficient to know the profile in $L^2$. The weight in the means is holomorphic, so that we can shift the short segments by Cauchy's theorem, and it cancels the gauge factor up to $O(v)$. Let $\eta_0=1/(8K)$ and
 \[
  N_\Phi(T,s)=\int_0^{\eta_0}\e^{-d(s+\ii y-a)}\,\Phi(T,s+\ii y)\dd y\qquad(s\in\R).
 \]
@@ -179,7 +179,7 @@ For $0<\rho\le1$ and $j\ge1$ let
  \tau_{\rho,j}(T)=\log\Big|\int_0^{\eta_0}\Big(1-\frac{vy^2}4\Big)\sin\Big(\rho ky+\frac{j\pi}2\Big)\dd y\Big| .
 \end{equation}
 Since $0\le\rho ky<\frac\pi2$ and $\sin(\cdot+j\pi/2)$ is $\pm\sin$ or $\pm\cos$, the integral stays away from zero. For
-large $T$, $\tau_{\rho,j}$ depends on $j$ only through its parity.
+large $T$, $\tau_{\rho,j}$ depends on $j$ only through its parity. So these numbers, including their part of the order $v$, cancel for two segments with the same $\rho$ and the same parity of $j$.
 
 \begin{prop}\label{compare}\lean{compare}
 Let $(\Phi,n_1,j_1)$ and $(\Phi,n_2,j_2)$ be admissible with the same function $\Phi$, and let $V^{(1)}$, $V^{(2)}$ be the functions on the two segments. Then
@@ -248,7 +248,7 @@ $\widetilde V^{(i)}$ be the functions on the segment of $n_i$ that belong to $G$
 \[
  X_i=\log\big|V^{(i)}_{j_i}\big|,\qquad Q_i=\log\big|\widetilde V^{(i)}_{2n_i+1}\big| .
 \]
-The numbers $j_1$ and $j_2$ have the same parity, and so do $2n_1+1$ and $2n_2+1$. Applying Proposition~\ref{compare} to $G$ and to $F_\mu$ gives
+The numbers $j_1$ and $j_2$ have the same parity, and so do $2n_1+1$ and $2n_2+1$. We subtract $\rho^2$ times the difference for $F_\mu$ from the difference for $G$, because then the main terms of the growth rates cancel in the derivative. Proposition~\ref{compare} for $G$ and for $F_\mu$ gives
 \begin{equation}\label{fourterms}
  (X_1-X_2)-\rho^2(Q_1-Q_2)=o(v).
 \end{equation}
@@ -288,7 +288,7 @@ The coefficient is not zero, because $\rho<1$ and $h_1\ne h_2$ are positive. Thi
 \end{proof}
 
 \begin{proof}[Proof of Theorem~\ref{coincide}]
-Suppose that $\mu\ne\nu$. There are five common indices. As $n$ and $-n-1$ are common indices at the same time, there are at least three
+Suppose that $\mu\ne\nu$. There are infinitely many common indices, and $n$ and $-n-1$ are common indices at the same time. So there are at least three
 common indices $n\ge0$. By Proposition~\ref{rival} the function $G$ has a winning mode on each of the three segments. Two of these modes have
 the same parity, which contradicts Proposition~\ref{finish}.
 \end{proof}

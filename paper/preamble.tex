@@ -5,7 +5,7 @@
 \usepackage{xcolor}
 \usepackage{longtable}
 \usepackage{tikz}
-\usetikzlibrary{arrows.meta}
+\usetikzlibrary{arrows.meta,decorations.markings}
 \definecolor{ink}{RGB}{22,65,97}
 \definecolor{rust}{RGB}{166,74,32}
 \usepackage[unicode,colorlinks=true,citecolor=ink,linkcolor=ink,urlcolor=ink,
@@ -48,3 +48,13 @@
 \setlist[enumerate]{label=\textup{(\roman*)},leftmargin=2.4em,itemsep=2pt}
 \setlength{\emergencystretch}{1.5em}
 \allowdisplaybreaks[1]
+
+% Styles shared by the figures. Each figure is a file in the folder figures.
+\tikzset{
+ figlabel/.style={font=\footnotesize},
+ axis/.style={-{Stealth[length=5pt]},black!45,line width=.5pt},
+ to/.style={-{Stealth[length=4.5pt]},black!65,line width=.6pt,rounded corners=4pt},
+}
+% A small cross, used for zeros.
+\newcommand{\figcross}[2][]{\draw[line width=.8pt,#1] (#2) ++(-2.4pt,-2.4pt)--++(4.8pt,4.8pt)
+ (#2) ++(-2.4pt,2.4pt)--++(4.8pt,-4.8pt);}

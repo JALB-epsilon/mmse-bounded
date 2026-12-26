@@ -128,6 +128,24 @@ theorem coincide (hP : Ends P K) (hR : Ends R K) (ha : IsBalance P a) (hb : IsBa
   rwa [show indices P R a₀ b₀ = {n | CommonIndex P R a b n} from
     ext fun n ↦ (commonIndex_iff fP fR ha hb n).symm]
 
+/-- **The formula near the balance point**, for complex times and in terms of the law itself. -/
+theorem frame_eq (h : Framed P K a a') (U r : ℝ) : ∃ C T₁ : ℝ, 0 ≤ C ∧ ∀ T, T₁ ≤ T → ∀ t u : ℂ,
+    ‖t‖ ≤ r → ‖u‖ ≤ U → ∃ e : ℂ, ‖e‖ ≤ C * spread (posHalf P) (negHalf P) a T ∧
+      cheat P (T + t) (a T - Balance.middle (posHalf P) (negHalf P) a T * t + u) =
+        2 * mom (posHalf P) a 0 T * Complex.exp (t * ((Balance.halfGap (posHalf P) (negHalf P) a T ^ 2 -
+          Balance.middle (posHalf P) (negHalf P) a T ^ 2) / 2 : ℝ) + Balance.middle (posHalf P) (negHalf P) a T * u) *
+          (Complex.cosh (Balance.halfGap (posHalf P) (negHalf P) a T * u) + e) := by
+  have := h.ends.halves.neZero_right
+  have := h.ends.halves.neZero_left
+  obtain ⟨C, T₁, hC, hb, h1⟩ := h.balance.frame_near U r
+  refine ⟨C, T₁, hC, fun T hT t u ht hu ↦ ?_⟩
+  refine ⟨(Balance.frame (posHalf P) (negHalf P) a T t u -
+    2 * Complex.cosh (Balance.halfGap (posHalf P) (negHalf P) a T * u)) / 2, ?_, ?_⟩
+  · rw [norm_div, Complex.norm_ofNat]
+    exact (half_le_self (norm_nonneg _)).trans ((h1 T hT).2.2 t u ht hu)
+  · rw [← Two.cheat_halves h.ends, h.balance.cheat_frame (hb.trans_le hT), add_comm (t * _)]
+    ring
+
 end balance
 
 variable {μ ν : Measure ℝ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν] {K L : ℝ}

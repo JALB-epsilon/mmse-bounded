@@ -1,0 +1,39 @@
+% Space and time in Section 6. Left: zeros of g_+ and g_- that move with the constant speeds -k and k, and a
+% path Z (schematic). Right: the function W_x for x=0 and these zeros, computed from the definition with alpha=.05.
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \fill[black!5,rounded corners=2pt] (-2.75,-.95) rectangle (2.75,5.15);
+ \fill[black!5,rounded corners=2pt] (4.35,-.95) rectangle (8.45,5.15);
+ \node[figlabel,anchor=base] at (0,5.4) {zeros of the two factors};
+ \node[figlabel,anchor=base] at (6.4,5.4) {growth of $W_x$};
+ \fill[ink!14] (-2.45,0.560) rectangle (2.45,1.288); \fill[ink!14] (4.65,0.560) rectangle (8.2,1.288);
+ \node[figlabel] at (3.55,0.924) {not quiet};
+ \draw[black!35,line width=.4pt] (2.45,0.560)--(2.75,0.560) (2.45,1.288)--(2.75,1.288);
+ \fill[ink!14] (-2.45,2.744) rectangle (2.45,3.584); \fill[ink!14] (4.65,2.744) rectangle (8.2,3.584);
+ \node[figlabel] at (3.55,3.164) {not quiet};
+ \draw[black!35,line width=.4pt] (2.45,2.744)--(2.75,2.744) (2.45,3.584)--(2.75,3.584);
+ \node[figlabel] at (3.55,2.016) {quiet};
+ \begin{scope}
+  \clip (-2.45,0) rectangle (2.45,4.480);
+  \draw[ink,line width=1.1pt] (1.330,0)--(-6.270,4.480);
+  \draw[ink,line width=1.1pt] (1.520,0)--(-6.080,4.480);
+  \draw[ink,line width=1.1pt] (1.758,0)--(-5.843,4.480);
+  \draw[ink,line width=1.1pt] (5.178,0)--(-2.422,4.480);
+  \draw[ink,line width=1.1pt] (5.510,0)--(-2.090,4.480);
+  \draw[ink,line width=1.1pt] (-2.090,0)--(-9.690,4.480);
+  \draw[ink,line width=1.1pt] (10.640,0)--(3.040,4.480);
+  \draw[rust,line width=1.1pt,densely dashed] (-1.425,0)--(6.175,4.480);
+  \draw[rust,line width=1.1pt,densely dashed] (-5.035,0)--(2.565,4.480);
+  \draw[rust,line width=1.1pt,densely dashed] (-5.320,0)--(2.280,4.480);
+  \draw[rust,line width=1.1pt,densely dashed] (-5.652,0)--(1.947,4.480);
+  \draw[rust,line width=1.1pt,densely dashed] (2.280,0)--(9.880,4.480);
+  \draw[rust,line width=1.1pt,densely dashed] (-9.880,0)--(-2.280,4.480);
+ \end{scope}
+ \draw[white,line width=3.6pt] plot[smooth,tension=.6] coordinates {(0.000,0.000) (0.000,0.280) (0.000,0.560) (-0.070,0.784) (0.060,0.980) (0.150,1.176) (0.150,1.456) (0.150,2.016) (0.150,2.632) (0.200,2.884) (0.080,3.136) (-0.040,3.360) (-0.030,3.640) (-0.020,4.032) (-0.020,4.480)};
+ \draw[black,line width=1.6pt] plot[smooth,tension=.6] coordinates {(0.000,0.000) (0.000,0.280) (0.000,0.560) (-0.070,0.784) (0.060,0.980) (0.150,1.176) (0.150,1.456) (0.150,2.016) (0.150,2.632) (0.200,2.884) (0.080,3.136) (-0.040,3.360) (-0.030,3.640) (-0.020,4.032) (-0.020,4.480)};
+ \node[figlabel,anchor=west,inner sep=4pt] at (.1,1.680) {$Z$};
+ \draw[axis] (-2.45,-.12)--(2.6,-.12) node[below,figlabel,black,inner sep=3pt,xshift=-6pt]{$\re z$}; \draw[axis] (-2.45,-.12)--(-2.45,4.85) node[right,figlabel,black,inner sep=3pt,yshift=-2pt]{$t$};
+ \draw[ink,line width=1.4pt,line join=round] plot coordinates {(4.750,0.000) (4.764,0.045) (4.778,0.090) (4.793,0.134) (4.808,0.179) (4.824,0.224) (4.840,0.269) (4.857,0.314) (4.876,0.358) (4.895,0.403) (4.915,0.448) (4.937,0.493) (4.962,0.538) (4.988,0.582) (5.019,0.627) (5.054,0.672) (5.097,0.717) (5.158,0.762) (5.221,0.806) (5.283,0.851) (5.344,0.896) (5.395,0.941) (5.441,0.986) (5.485,1.030) (5.527,1.075) (5.568,1.120) (5.608,1.165) (5.648,1.210) (5.687,1.254) (5.725,1.299) (5.764,1.344) (5.802,1.389) (5.840,1.434) (5.878,1.478) (5.916,1.523) (5.954,1.568) (5.992,1.613) (6.030,1.658) (6.064,1.702) (6.080,1.747) (6.096,1.792) (6.112,1.837) (6.127,1.882) (6.143,1.926) (6.159,1.971) (6.174,2.016) (6.190,2.061) (6.206,2.106) (6.222,2.150) (6.238,2.195) (6.254,2.240) (6.271,2.285) (6.288,2.330) (6.305,2.374) (6.323,2.419) (6.353,2.464) (6.394,2.509) (6.434,2.554) (6.476,2.598) (6.517,2.643) (6.559,2.688) (6.602,2.733) (6.646,2.778) (6.690,2.822) (6.737,2.867) (6.785,2.912) (6.837,2.957) (6.895,3.002) (6.958,3.046) (7.020,3.091) (7.082,3.136) (7.145,3.181) (7.207,3.226) (7.269,3.270) (7.332,3.315) (7.394,3.360) (7.456,3.405) (7.513,3.450) (7.564,3.494) (7.613,3.539) (7.640,3.584) (7.665,3.629) (7.687,3.674) (7.707,3.718) (7.727,3.763) (7.745,3.808) (7.762,3.853) (7.779,3.898) (7.795,3.942) (7.810,3.987) (7.825,4.032) (7.839,4.077) (7.852,4.122) (7.866,4.166) (7.879,4.211) (7.891,4.256) (7.903,4.301) (7.915,4.346) (7.927,4.390) (7.939,4.435) (7.950,4.480)};
+ \draw[axis] (4.65,-.12)--(8.35,-.12) node[below,figlabel,black,inner sep=3pt,xshift=-6pt]{$W_x$}; \draw[axis] (4.65,-.12)--(4.65,4.85) node[right,figlabel,black,inner sep=3pt,yshift=-2pt]{$t$};
+ \draw[ink,line width=1.1pt] (-2.3,-.72)--(-1.85,-.72) node[right,figlabel,black,inner sep=3pt]{zeros of $g_+$};
+ \draw[rust,line width=1.1pt,densely dashed] (.2,-.72)--(.65,-.72) node[right,figlabel,black,inner sep=3pt]{zeros of $g_-$};
+\end{tikzpicture}

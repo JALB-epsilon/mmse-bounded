@@ -71,7 +71,7 @@ def article : Array Name := #[
   ``MMSE.Bounded.Tilt.hasDerivAt_mean_abs,
   ``MMSE.Two.mass_rate,
   ``MMSE.Two.spread_next,
-  ``MMSE.Bounded.Tilt.Balance.frame_near,
+  ``MMSE.Article.frame_eq,
   ``MMSE.Two.local_zero,
   ``MMSE.Bounded.Tilt.Ends.weight_near,
   ``MMSE.Bounded.Tilt.Ends.index,
@@ -133,7 +133,7 @@ def article : Array Name := #[
 def tests : Array Name := #[
   ``MMSE.exists_input,
   ``MMSE.error_zero,
-  ``MMSE.Article.least_error,
+  ``MMSE.Article.least_error, ``MMSE.Article.error_attained,
   ``MMSE.Article.exists_isBalance,
   ``MMSE.Article.IsBalance.unique,
   ``MMSE.Article.commonIndex_iff]

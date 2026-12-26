@@ -4,10 +4,10 @@ Let $\mu$ and $\nu$ be laws with compact support. In this section we assume that
 \begin{equation}\label{agree}
  M_\mu(s_k)-M_\nu(s_k)=o(s_k^n)\quad(k\to\infty)\qquad\text{for every }n\ge0,
 \end{equation}
-where $s_k>0$ is a sequence with $s_k\to0$, and we derive equations between the zeros of $F_\mu$ and $F_\nu$ at small negative times.
+where $s_k>0$ is a sequence with $s_k\to0$, and we derive equations between the zeros of $F_\mu$ and $F_\nu$ at small complex times.
 
 \subsection{Weights}
-Our contour integrals will pick up residues at the zeros of $F_\rho(T,\cdot)$. For $T\ne0$ we define the \emph{weight} of a zero $\zeta$ of $F_\rho(T,\cdot)$ as
+The integrand of our contour integrals contains the Gaussian factor $\e^{z^2/(2T)}$ with $T=-s$, and it has poles at the zeros of $F_\rho(T,\cdot)$. The residue at a simple zero $\zeta$ will be $-W_\rho(T,\zeta)$, where for $T\ne0$ we define the \emph{weight} of a zero $\zeta$ of $F_\rho(T,\cdot)$ as
 \begin{equation}\label{weightdef}
  W_\rho(T,\zeta)=\e^{\zeta^2/(2T)}\,\partial_zF_\rho(T,\zeta).
 \end{equation}
@@ -21,7 +21,7 @@ a zero of $F_{\rho_b}(T,\cdot)$, and it has the same weight,
  W_{\rho_b}(T,\zeta-Tb)=W_\rho(T,\zeta).
 \end{equation}
 
-We next describe how a zero of the moment generating function $F_\rho(0,\cdot)$ splits at small times $T=-\varepsilon^2$, with a complex $\varepsilon$. Let $w\ne0$ be such a zero of order $m\ge1$. Let $\He_m$
+We next describe how a zero of the moment generating function $F_\rho(0,\cdot)$ splits at small times. By the heat equation the new zeros lie at a distance $O(\sqrt{|T|})$ from the old one, so we put $T=-\varepsilon^2$ with a complex $\varepsilon$. Let $w\ne0$ be such a zero of order $m\ge1$. Let $\He_m$
 be the monic Hermite polynomial with $\He_{m+1}=x\He_m-\He_m'$. If
 $F_\rho(0,w+x)=\sum_{l\ge m}c_lx^l$, then
 \begin{equation}\label{hermite}
@@ -50,7 +50,7 @@ $\partial_zF_\rho/F_\rho$ and $\partial_z^2F_\rho/F_\rho$ at $(-s,\sqrt sy)$. Wi
 \begin{equation}\label{average}
  M_\rho(s)=\frac1{\sqrt{2\pi s}}\int_\R\e^{-z^2/(2s)}\,Q_\rho(-s,z)\dd z .
 \end{equation}
-Since a reflection does not change the MMSE, we symmetrize and put
+A reflection does not change the MMSE. We can therefore make the integrand even in $z$, and we put
 \[
  D(s,z)=\big(Q_\mu+Q_{\mu^*}-Q_\nu-Q_{\nu^*}\big)(-s,z).
 \]
@@ -65,7 +65,7 @@ We claim that for every circle $\Gamma\subset\mathcal U$
 \begin{equation}\label{periodzero}
  \oint_\Gamma\e^{-z^2/(2s)}D(s,z)\dd z=0\qquad\text{for all small complex }s\ne0 .
 \end{equation}
-This is \cite[Section~7]{lb}; we recall the argument. Write $D=\sum_{j\ge0}s^jD_j(z)$. We look for holomorphic functions $\Psi_j$ on
+This is \cite[Section~7]{lb}; we recall the argument. The idea is to write the integrand as a derivative in $z$, whose integral over $\Gamma$ vanishes, plus a remainder of arbitrarily high order in $s$. Write $D=\sum_{j\ge0}s^jD_j(z)$. We look for holomorphic functions $\Psi_j$ on
 $\mathcal U$ with $\Psi_0=0$ and
 \begin{equation}\label{psirec}
  z\Psi_{j+1}=\Psi_j'-D_j+d_j,\qquad d_j=D_j(0)-\Psi_j'(0).
@@ -100,7 +100,7 @@ be the number of these occurrences. By \eqref{weightmirror} the second one contr
 where the left side has $N_\mu(w,\lambda)$ terms and the right side has $N_\nu(w,\lambda)$ terms. If a side has two terms, they have opposite signs and belong to two different zeros of the same function, one near $w$ and one near $-w$.
 
 \subsection{Critical values}
-Besides the weights, we need a second quantity that agrees on zeros matched one by one. Let
+Besides the weights, we need a second quantity that agrees on zeros matched one by one. In Section~\ref{sec:common} its difference for $\mu$ and $\nu$ will be a multiple of the transform $G$ from the introduction, and its values at the matched zeros will give us the zeros of $G$. Let
 \begin{equation}\label{critdef}
  J(x)=\int_0^x\e^{y^2/2}\dd y,\qquad H_\rho(T,z)=\int_\R J\Big(\sqrt T\,x+\frac z{\sqrt T}\Big)\dd\rho(x),
 \end{equation}

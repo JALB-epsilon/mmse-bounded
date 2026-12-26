@@ -15,7 +15,7 @@ point}, and we write $S(T)$ for the common value, so that $F(T,a(T))=2S(T)$. Let
 \[
  S(T)^{-1}\e^{Tx^2/2+a(T)x}\dd\rho_\pm(x),
 \]
-and let $m_\pm$ and $v_\pm$ be its mean and its variance. We use the following functions of $T$:
+and let $m_\pm$ and $v_\pm$ be its mean and its variance. Let $d$ be the midpoint and $k$ half the distance of the two means, and let $v$ be the sum of the two variances. We also need two functions $\delta$ and $B$, which will describe the phase and the size of the weights in \eqref{weightformeq}:
 \begin{equation}\label{parameters}
 \begin{gathered}
  m_\pm=d\pm k,\qquad v=v_++v_-,\qquad\delta=d+\frac aT,\\
@@ -75,7 +75,7 @@ and the derivative of $a^2/(2T)$ is $-\frac12(\delta^2-d^2)+O(v)$. With $k'=O(v)
 \end{proof}
 
 \subsection{The zeros near the balance point}
-Near the balance point, the function $F$ is close to a hyperbolic cosine, so its zeros lie near the points $a+\ii q_n/k$. We establish this approximation for complex times near a real time, which also gives the local behavior of each zero and its weight.
+Near the balance point, the function $F$ is close to a hyperbolic cosine, so its zeros lie near the points $a+\ii q_n/k$. We establish this approximation for complex times near a real time, so that later we can bound derivatives in time by Cauchy's estimate. It also gives the local behavior of each zero and its weight.
 
 \begin{lemma}\label{frame}\lean{framelemma}
 For every $U$ and large $T$, uniformly for complex $|t|\le1$ and $|u|\le U$,
@@ -119,7 +119,7 @@ If $z$ has the index $n$, then its conjugate has the index $-n-1$, since $q_{-n-
 Let $\rho$ be a law with the ends $\pm K$. Every continuous function $z$ on a half line $[T_0,\infty)$ with $F_\rho(T,z(T))=0$ has an index.
 \end{theorem}
 
-The proof is given in Sections~\ref{sec:motion}--\ref{sec:passages}. It shows that $z-a$ is bounded. The rest is easy: on every disc $|u|\le U$ the functions $F(T,a+u)$, divided by $2S\e^{du}$, converge to
+We first use this theorem to compare two laws, and we give its proof in Sections~\ref{sec:motion}--\ref{sec:passages}. There we show that $z-a$ is bounded. The rest is easy: on every disc $|u|\le U$ the functions $F(T,a+u)$, divided by $2S\e^{du}$, converge to
 $\cosh(Ku)$, and so a continuous bounded path of zeros $z-a$ must stay near one of the points $\ii q_n/K$ for all large $T$. Then \eqref{zeroform} follows from Lemma~\ref{frame}.
 
 \subsection{Continuation from small times}
@@ -127,7 +127,7 @@ The equations of Section~\ref{sec:contour} hold for small times. The next propos
 continuation is not unique, but there is always a choice that keeps the equations.
 
 \begin{prop}\label{late}\lean{late}
-Let $\rho_1,\dots,\rho_N$ be laws, and let $\zeta_i$ be holomorphic near $0$ with $F_{\rho_i}(-\varepsilon^2,\zeta_i(\varepsilon))=0$ for small $\varepsilon\ne0$. Suppose that finitely many linear equations with constant
+Let $\rho_1,\dots,\rho_N$ be laws, and let $\zeta_i$ be holomorphic near $0$ with $F_{\rho_i}(-\varepsilon^2,\zeta_i(\varepsilon))=0$ for small $\varepsilon\ne0$. Suppose that finitely many homogeneous linear equations with constant
 coefficients hold between the numbers $W_{\rho_i}(-\varepsilon^2,\zeta_i(\varepsilon))$ and $H_{\rho_i}(-\varepsilon^2,\zeta_i(\varepsilon))$ for small $\varepsilon\ne0$, and that in each equation the coefficients of the numbers $H_{\rho_i}$ have the sum zero. Then there are $t_0>0$ and continuous functions $z_i$ on $[t_0,\infty)$ with the
 following properties.
 \begin{enumerate}
@@ -141,7 +141,7 @@ By the condition on the coefficients of the numbers $H_{\rho_i}$ an additive con
 \begin{proof}
 For $\varepsilon=\ii\sqrt T$ with small $T>0$ we have $-\varepsilon^2=T$. So near a small time $t_0>0$ the functions $\zeta_i$ are holomorphic functions of $T$, and different ones have different values at $t_0$ if $t_0$ is small.
 To avoid collisions, we shift the time variable slightly off the real axis. By \eqref{hermite}, which holds at every time and at every zero, the points in $\C^2$ at which $F_{\rho_i}(T,\cdot)$ has a multiple zero are isolated. So only countably many times $T\in\C$ have a multiple zero, and there are arbitrarily small $\sigma>0$
-such that no such time lies on the line $\{T+\ii\sigma\}$. On this line the simple zeros move holomorphically, as long as they do not escape to infinity. They cannot escape in a finite time, by Lemma~\ref{global} below,
+such that no such time lies on the line $\{T+\ii\sigma\}$. On this line the simple zeros move holomorphically, as long as they do not escape to infinity. They cannot escape in a finite time, by Lemma~\ref{global} below, whose proof does not use this section,
 and the bound in this lemma is uniform for small $\sigma$. So all $\zeta_i$ continue along the half line, and the linear equations continue with them. Two different zeros of the same function stay different.
 
 We now let $\sigma\to0$ to return to the real axis. On each compact interval of times the paths are uniformly bounded, again by Lemma~\ref{global}. They are also equicontinuous. Indeed, given a time $T_1$ and $\epsilon>0$, we surround the zeros of $F_{\rho_i}(T_1,\cdot)$ in a

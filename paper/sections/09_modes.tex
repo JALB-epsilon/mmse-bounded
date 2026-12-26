@@ -1,10 +1,18 @@
 \section{One mode on a moving segment}\label{sec:modes}
 
-The function $G$ vanishes at $z_n+w_n$ and at its conjugate, and we study it on the vertical segment between them. Along this segment the heat equation runs backwards, so a single sine mode wins as $T\to\infty$. For $F_\mu$ this is the mode $2n+1$, whereas \eqref{Gsmall} forces $G$ to be won by a lower mode. This makes $G$ exponentially smaller than $F_\mu$. At the end of the section we use it to exclude the case in which both ends of $\mu$ are isolated.
+The function $G$ vanishes at $z_n+w_n$ and at its conjugate, and we study it on the vertical segment between them. Along this segment the heat equation runs backwards, so a single sine mode wins as $T\to\infty$. For $F_\mu$ this is the mode $2n+1$, whereas \eqref{Gsmall} forces $G$ to be won by a lower mode. This makes $G$ exponentially smaller than $F_\mu$ (Figure~\ref{fig:modes}). At the end of the section we use the winning mode of $G$ to exclude the case in which both ends of $\mu$ are isolated.
+
+\begin{figure}[t]
+\centering
+\input{figures/05_modes}
+\caption{One mode wins, for $n=1$ (schematic). Left: the segment between a zero $z_1$ of $F_\mu$ and its conjugate. The function $G$ has a zero $z_1+w_1$ close to $z_1$. Middle: on the segment, rescaled to $[-1,1]$, the function $F_\mu$ is close to a multiple of
+the sine with $2n+1=3$ half waves, and $G$ to a multiple of a sine with one or two. Right: the logarithms of the sizes of three modes, without lower-order terms. The mode $j$ grows with the rate $\frac12\big(\frac{j}{2n+1}\big)^2K^2$.}
+\label{fig:modes}
+\end{figure}
 
 \subsection{The equation on a segment}
 
-We rescale a moving vertical segment to $[-1,1]$ so that we can expand in a fixed sine basis.
+We rescale a moving vertical segment to $[-1,1]$ so that we can expand in a fixed sine basis. Since the segment moves, this produces a term of first order in the equation. We multiply by an exponential factor, the \emph{gauge factor}, to cancel most of it.
 For $j\ge1$ let
 \[
  \varphi_j(x)=\sin\Big(\frac{j\pi(x+1)}2\Big),\qquad\lambda_j=\Big(\frac{j\pi}2\Big)^2 .
@@ -16,7 +24,7 @@ Let $\Phi(T,z)=\int \e^{Tx^2/2+zx}\dd\tau(x)$ with a finite real signed measure 
 support, and let $A$, $b>0$, $\alpha$, $\beta$ be continuously differentiable real functions of $T$ such that
 $\Phi(T,A\pm\ii b)=0$. Put
 \[
- V(T,x)=\exp\Big(-\frac{b\alpha x^2}2+\ii b\beta x\Big)\,\Phi(T,A+\ii bx)\qquad(-1\le x\le1).
+ V(T,x)=\exp\Big(-\frac{b\alpha x^2}2+\ii b\beta x\Big)\,\Phi(T,A+\ii bx)\qquad(x\in\R).
 \]
 Then $V(T,\pm1)=0$ and
 \begin{equation}\label{flowequation}
@@ -54,8 +62,8 @@ Let $V_j=\int_{-1}^1\varphi_jV\dd x$ and $E=\int_{-1}^1|V|^2\dd x=\sum_{j\ge1}|V
 mode $j$ \emph{wins} if $|V_j|^2/E\to1$ as $T\to\infty$.
 
 \begin{lemma}\label{onemode}\lean{onemode}
-Let $V$ satisfy \eqref{flowequation} for large $T$, with $V(T,\pm1)=0$ and $E(T)>0$. Suppose that
-$\kappa\ge\kappa_0>0$, and that $|\varepsilon_1|+|\varepsilon_2|+\sup_x|p|\le h$, where $h\to0$ and $\int^\infty h<\infty$. For
+Let $V$ satisfy \eqref{flowequation} for large $T$ and all $x\in\R$, with $V(T,\pm1)=0$ and $E(T)>0$. Suppose that
+$\kappa\ge\kappa_0>0$, and that $|\varepsilon_1|+|\varepsilon_2|+\sup_{|x|\le1}|p|\le h$, where $h\to0$ and $\int^\infty h<\infty$. For
 $j\ge1$ let $\Omega_j$ be a primitive of $\kappa\lambda_j+p_0$.
 \begin{enumerate}
 \item\label{wins1} If the mode $j$ wins, then $c\,\e^{\Omega_j}\le|V_j|\le C\e^{\Omega_j}$ for large $T$.
@@ -123,7 +131,7 @@ bounded. Since $b\alpha$ is bounded, the gauge factor in $V$ is bounded, and \eq
 
 \subsection{Exponential closeness}
 
-Since $G$ is won by a mode $j<2n+1$, its energy on the segment is exponentially smaller than $S^2$. We now propagate this smallness from the segment to fixed discs around $a_\mu$, and then deduce that $r_n$, $w_n$ and $w_n'$ are exponentially small. For this we use three bounds for holomorphic functions.
+Since $G$ is won by a mode $j<2n+1$, its energy on the segment is exponentially smaller than $S^2$. We now propagate this smallness from the segment to fixed discs around $a_\mu$, and then deduce that $r_n$, $w_n$ and $w_n'$ are exponentially small. In Section~\ref{sec:open} this will allow us to neglect them. We use three bounds for holomorphic functions.
 
 \begin{lemma}\label{smallness}\lean{smallness}
 Let $0<m\le M$.
@@ -174,8 +182,8 @@ bounds $w_n'$.
 
 \subsection{Both ends isolated}\label{sec:alone}
 
-We say that the \emph{ends of $\mu$ are isolated} if $\mu$ has no mass in $(K-\eta,K)$ and in
-$(-K,-K+\eta)$ for some $\eta>0$. In this case all parameters converge exponentially fast, and the energy of $G$ on a segment is a pure exponential up to bounded factors. We show that the transform of a real function on a bounded interval cannot have such a size, which excludes that both ends are isolated.
+In Section~\ref{sec:open} the variance $v$ must be larger than all exponentially small quantities. This is false if there are gaps in the support next to both ends, and so we treat this case first. We say that the \emph{ends of $\mu$ are isolated} if $\mu$ has no mass in $(K-\eta,K)$ and in
+$(-K,-K+\eta)$ for some $\eta>0$. In this case all parameters converge exponentially fast, and the energy of $G$ on a segment is a pure exponential up to bounded factors. We show that the transform of a real function on a bounded interval cannot have such a size, which excludes that both ends are isolated. The next lemma turns a bound for a Laplace integral into the vanishing of integrals over the sets where the exponent is large. We will use it to show that the function vanishes on a larger set than assumed.
 
 \begin{lemma}\label{laplace}\lean{laplace}
 Let $\psi$ be an integrable real function on a measure space, and let $\phi$ be a measurable function with $\phi\le M$. Suppose that

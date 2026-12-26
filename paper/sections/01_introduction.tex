@@ -28,7 +28,7 @@ Let $X$ and $Y$ be bounded real random variables. The following are equivalent.
 \end{enumerate}
 \end{theorem}
 
-The equivalence of \ref{m2}, \ref{m3} and \ref{m4} for bounded random variables is known \cite[Theorem~1.4]{lb}. The new statement is that they imply \ref{m1}, a question that was left open in \cite{lb}.
+The equivalence of \ref{m2}, \ref{m3} and \ref{m4} for bounded random variables is known \cite[Theorem~1.4]{lb}. The new statement is that they imply \ref{m1}, a question that was left open in \cite{lb,he}.
 
 There is no other assumption on the two laws. They can have atoms, singular parts and densities, they can be asymmetric, and nothing is
 known in advance about their supports. The set in \ref{m3} can be very sparse. For example, the values of $M_X$ at the points
@@ -60,7 +60,7 @@ different for all sufficiently large $t$. In particular the entropies along any 
 The counterexamples in \cite{lb} are constructed by a method that cancels errors across scales while all masses stay positive. We introduced it in \cite{bmsgauss} to answer a question of Braverman, Mallows and
 Shepp \cite{bms}: the first absolute moments of all partial sums do not characterize the Gaussian law. The present paper goes in the opposite direction, and that method plays no role here.
 
-Koide \cite{koide} and Badalov \cite{badalov} proved that the MMSE function identifies laws of finite support among each other. In \cite{lb} we showed that a law of finite
+Koide \cite{koide} and Badalov \cite{badalov} proved that the MMSE function identifies laws of finite support among each other. Badalov \cite{badalovtail} also showed that its values at all large $s$ identify two-point laws and uniform laws on finite arithmetic progressions among all laws of finite variance. In \cite{lb} we showed that a law of finite
 support is identified among all laws of compact support by the values of its MMSE function on any infinite subset of $(0,\infty)$. For laws with
 $\E\e^{\beta X^2}<\infty$ for some $\beta>0$, and in particular for bounded random variables, Koide \cite[Theorem~3.3]{koide} proved identification if both
 centered laws are symmetric or if one of the moment generating functions has only imaginary zeros. For other classes of laws see \cite{ledoux,mps,yamana} and the discussion
@@ -69,20 +69,29 @@ in \cite{lb}. We do not know of an earlier result for two arbitrary bounded laws
 Two questions remain open for general bounded laws. First, the infinite set in Theorem~\ref{main}\ref{m3} is assumed to be bounded. If one of the two laws has finite support, then any infinite set is sufficient \cite{lb}, even one that tends to infinity. For two general bounded laws, however, we do not
 know whether the values on an unbounded discrete set determine the law. Second, the integer $n$ in Theorem~\ref{separation} must depend on the two laws, because incongruent laws on $[0,1]$ can have as many equal moments as we like. We do not know an explicit bound for $n$ in terms of the laws.
 
-For a nonconstant bounded $X$ the function $M_X$ is smooth on $[0,\infty)$ and analytic on $(0,\infty)$, but it is not analytic at zero \cite{zhang}. So the information in \eqref{flat} cannot be extended to
-positive $s$ by a convergent series. We extract it by contour integrals, as in \cite{lb,koide,badalov,zhang}.
-
 \subsection{The idea of the proof}\label{sec:idea}
-For a law $\rho$ of compact support let
+For a nonconstant bounded $X$ the function $M_X$ is smooth on $[0,\infty)$ and analytic on $(0,\infty)$, but it is not analytic at zero \cite{zhang}. So the information in \eqref{flat} cannot be extended to
+positive $s$ by a convergent series. We extract it by contour integrals, as in \cite{lb,koide,badalov,zhang}. For a law $\rho$ of compact support let
 \begin{equation}\label{Fdef}
  F_\rho(T,z)=\int_\R\e^{Tx^2/2+zx}\dd\rho(x)\qquad(T,z\in\C).
 \end{equation}
 This is an entire function of two variables with $\partial_TF_\rho=\frac12\partial_z^2F_\rho$, and $F_\rho(0,\cdot)$ is the moment generating function
 of $\rho$. The MMSE at $s>0$ is a Gaussian average of a rational expression in $F_\rho(-s,\cdot)$ and its derivatives, with poles at the zeros of
-$F_\rho(-s,\cdot)$. The proof has four parts.
+$F_\rho(-s,\cdot)$. We follow these zeros as $T$ changes from small to large values.
+
+The proof has four parts, and Figure~\ref{fig:map} shows how they are arranged. Sections~\ref{sec:contour}--\ref{sec:matching} reduce Theorem~\ref{main} to two theorems about zeros: every zero settles at a fixed place relative to a moving real point (Theorem~\ref{index}), and two laws with the same ends are equal if infinitely many of their zeros have the same relative place and, at all large times, the same values of two further functions
+(Theorem~\ref{coincide}). Sections~\ref{sec:motion}--\ref{sec:passages} prove the first of these theorems, and Sections~\ref{sec:common}--\ref{sec:open} prove the second one.
+
+\begin{figure}[t]
+\centering
+\input{figures/02_map}
+\caption{How the results of the sections depend on one another. The middle row reduces Theorem~\ref{main} to Theorems~\ref{index}
+and~\ref{coincide}, which are proved in the upper and in the lower row. The lower row also uses Definition~\ref{commondef} from Section~\ref{sec:matching}. Figure~\ref{fig:proof} shows the dependencies between all numbered statements.}
+\label{fig:map}
+\end{figure}
 
 \emph{Equations between zeros.} Let $\mu$ and $\nu$ be the laws of $X$ and $Y$. If \eqref{flat} holds, then the
-residues at the zeros of $F_\mu$ and $F_\nu$ near each point satisfy exact equations for small $s$ (Section~\ref{sec:contour}). Since the
+residues at the zeros of $F_\mu$ and $F_\nu$ near each point, which up to their sign we call weights, satisfy exact equations for small complex $s$ (Section~\ref{sec:contour}). Since the
 reflected laws have the same MMSE functions, the opposite zeros of $\mu$ and of $\nu$ appear in the same equation. This is the difficulty:
 an equation can have two terms on each side. To separate them we continue the zeros to positive time, $T=-s>0$, and let $T\to\infty$.
 
@@ -90,36 +99,28 @@ an equation can have two terms on each side. To separate them we continue the ze
 $a(T)$ be the real point at which the positive and the negative half of $\e^{Tx^2/2+a(T)x}\rho$ have the same mass. Near this point $F_\rho(T,\cdot)$ is close to a
 multiple of $\cosh(K(z-a(T)))$, whose zeros are $a(T)+\ii(n+\frac12)\pi/K$ with $n\in\Z$ (Figure~\ref{fig:zeros}). The main step of the first half of the paper,
 Theorem~\ref{index}, says that \emph{every} zero that we follow from $T=0$ settles at one of these points, with a fixed index $n$. The difficulty is that the half laws may approach the ends of
-the support arbitrarily slowly, and that zeros can collide. We prove that the variances of the two half laws are integrable in time, and that the
-total motion of a single zero is controlled by this integral. This is done in Sections~\ref{sec:motion}--\ref{sec:passages}.
+the support arbitrarily slowly, and that zeros can collide. But the variances of the two half laws are integrable in time (Section~\ref{sec:balance}), and this integral controls the
+total motion of a single zero relative to $a(T)$ (Sections~\ref{sec:motion}--\ref{sec:passages}).
 
 \begin{figure}[t]
 \centering
-\begin{tikzpicture}[x=1.05cm,y=.62cm]
-\draw[-{Stealth[length=5pt]},black!45] (-.4,0)--(12.2,0) node[above,black]{$T$};
-\draw[-{Stealth[length=5pt]},black!45] (0,-3.5)--(0,3.8) node[left,black]{$\im z$};
-\foreach \y/\l in {.8/{$n=0$},2.4/{$n=1$},-.8/{$n=-1$},-2.4/{$n=-2$}}
- {\draw[black!35,densely dashed] (4.6,\y)--(10.6,\y); \node[right,font=\footnotesize] at (10.6,\y) {\l};}
-\draw[ink,line width=1pt] plot[smooth] coordinates {(0,1.7) (1,2.0) (2,2.9) (3.2,2.75) (4.5,2.5) (6.5,2.43) (10.4,2.4)};
-\draw[ink,line width=1pt] plot[smooth] coordinates {(0,.5) (1.2,.6) (2.4,1.15) (3.6,.95) (5,.84) (7,.81) (10.4,.8)};
-\draw[rust,line width=1pt] plot[smooth] coordinates {(0,-1.9) (1,-1.6) (2,-.6) (3.4,-.72) (5,-.78) (7,-.8) (10.4,-.8)};
-\draw[rust,line width=1pt] plot[smooth] coordinates {(0,-2.6) (1.2,-3.1) (2.6,-2.85) (4,-2.5) (6,-2.42) (10.4,-2.4)};
-\end{tikzpicture}
-\caption{The imaginary parts of four zeros of $F_\rho(T,\cdot)$, schematic. The dashed lines have the heights $(n+\frac12)\pi/K$. By Theorem~\ref{index} each zero
-has a limit height with a fixed index.}
+\input{figures/01_zeros}
+\caption{The zeros of $F_\rho(T,\cdot)$ for a law with five atoms and $K=1$, computed numerically. Above, the measure $\e^{Tx^2/2+a(T)x}\rho$, normalized. Its positive and
+negative halves have the same mass, and they concentrate at the two ends, drawn as thick lines. Below, the five zeros with $-4<\im z<12$ and their paths since $T=0$. They approach the points
+$a(T)+\ii(n+\frac12)\pi/K$ on the dashed lines. By Theorem~\ref{index} every zero has such an index~$n$, however irregular its beginning is.}
 \label{fig:zeros}
 \end{figure}
 
-\emph{Common indices.} Once every zero settles at a fixed index, the terms in our equations have known sizes at late times. Comparing them, we see that either $\mu$ and $\nu$ are congruent, or after a reflection infinitely many
-zeros of $\mu$ and $\nu$ are matched one by one, with the same index and the same residue. This is done in Section~\ref{sec:matching}.
+\emph{Common indices.} Once every zero settles at a fixed index, the terms in our equations have known sizes at late times. Comparing them, we see that either $\mu$ and $\nu$ are congruent, or after translations and a reflection infinitely many
+zeros of $\mu$ and $\nu$ are matched one by one. Two matched zeros have the same index, the same weight, and the same value of a second function, whose critical points are the zeros. We call their indices common. This is done in Section~\ref{sec:matching}.
 
 \emph{Recovery of the law.} It remains to show that two laws with infinitely many common indices are equal, which is
-Theorem~\ref{coincide}. The difference of the two distribution functions has a transform $G$, which also solves the heat equation, and $G$ has a zero near each matched pair of zeros. On the vertical
-segment between such a zero and its conjugate the heat equation runs backwards, and one sine function dominates as $T\to\infty$. For $\mu$ it is the sine with $2n+1$ half waves. Since $G$ is
+Theorem~\ref{coincide}. The difference of the two distribution functions has a transform $G$, which also solves the heat equation. Since the weights and the critical values agree, $G$ has a zero near each matched pair of zeros. On the vertical
+segment between such a zero and its conjugate the heat equation runs backwards, and one sine function dominates as $T\to\infty$ (Figure~\ref{fig:modes}). For $\mu$ it is the sine with $2n+1$ half waves. Since $G$ is
 smaller than $F_\mu$, it is dominated by a sine with fewer half waves, which grows at a smaller exponential rate. Hence $G$ is exponentially small compared with $F_\mu$. Two cases remain. If the support of $\mu$ has a gap next to
 each end, then the mean square of $G$ on the segment is, up to bounded factors, a pure exponential $\e^{\varkappa^2T}$ with $\varkappa<K$. We show that the transform of a real function on a bounded interval cannot have
-such a size on moving vertical segments. In the other case the variance $v$ of the half laws is not exponentially small, so it is much larger than all exponentially small errors, and we can expand
-in powers of $v$. We expand the zeros and the sizes of the dominant sine functions to first order in $v$ and compare two common indices. All terms cancel
+such a size on these segments. In the other case the variance $v$ of the half laws is not exponentially small, so it is much larger than all exponentially small errors, and we can expand
+in powers of $v$. We expand the zeros and the sizes of the dominant sine functions to first order in $v$ and compare two common indices $n\ge0$ for which the dominant sines of $G$ have the same parity. All terms cancel
 except for one of the exact size $v$. Its derivative is of the order $v^2$ up to exponentially small terms, and since $v$ is integrable, this is a contradiction. This is done in Sections~\ref{sec:common}--\ref{sec:open}.
 
 \subsection{Conventions}

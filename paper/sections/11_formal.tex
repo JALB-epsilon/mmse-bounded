@@ -2,20 +2,32 @@
 
 All numbered theorems, propositions and lemmas of this article have been formalized in Lean~4 with the library Mathlib. The proofs in the text do not depend on the formalization.
 
-The formal version of Theorem~\ref{main} uses only notions from Mathlib. The inputs are almost surely bounded random variables, the noise is a standard Gaussian independent of the input, and the error is defined using Mathlib's conditional expectation. The two channels may live on different probability spaces. Three further declarations test this statement: every law of compact support is the law of an input satisfying the assumptions (\id{exists\_input}), the error at $s=0$ is the variance of the input (\id{error\_zero}),
-and no estimator using only the observation has a smaller error (\id{Article.least\_error}).
+\begin{figure}[t]
+\centering
+\input{figures/06_proof}
+\caption{The structure of the proof. The numbers are those of the statements in the text, and an arrow means that the first statement is used in the proof of the second one. Arrows that follow from other
+arrows are left out. The dark boxes are the four theorems. Lemmas~\ref{localrep} and~\ref{motion} are both used in all three
+statements to which the common point leads.}
+\label{fig:proof}
+\end{figure}
 
-Table~\ref{tab:formal} lists the declarations. All names are relative to the namespace \id{MMSE}. Where a statement has several parts, there is one declaration for each of them. The formal statements differ from the text in the following ways.
+The formal version of Theorem~\ref{main} uses only notions from Mathlib. The inputs are almost surely bounded random variables, the noise is a standard Gaussian independent of the input, and the error is defined using Mathlib's conditional expectation. The two channels may live on different probability spaces. Four further declarations test this statement: every law of compact support is the law of an input satisfying the assumptions (\id{exists\_input}), the error at $s=0$ is the variance of the input (\id{error\_zero}),
+and among all square-integrable estimators that use only the observation there is one with this error (\id{Article.error\_attained}) and none with a smaller error (\id{Article.least\_error}). If the assumption that the inputs are bounded is replaced by a finite second moment, then the same formal statement is false. We proved this in Lean as well, using the formal counterexample of \cite{lb}.
+
+Table~\ref{tab:formal} lists the declarations. All names are relative to the namespace \id{MMSE}. Some statements are divided among several declarations. The formal statements differ from the text in the following ways.
 \begin{itemize}[leftmargin=1.6em,itemsep=2pt]
 \item The constants are quantified explicitly. Phrases such as \emph{for large $T$} are replaced by the existence of a number $T_1$.
-\item Laws are probability measures on $\R$. In Sections~\ref{sec:balance}--\ref{sec:open} the balance point of a law is given as a function together with its derivative and its defining equation. The formal versions of Proposition~\ref{matching} and
-Theorem~\ref{coincide} use only the definitions of the text.
+\item Laws are probability measures on $\R$. In Sections~\ref{sec:balance}--\ref{sec:open} the balance point of a law is given as a function together with its derivative, its defining equation, and the limits of $a'$ and $m_\pm$ from Lemma~\ref{balance}. The declaration \id{exists\_balance} constructs such a function for every law with the ends $\pm K$, and the balance point is unique. The formal versions of Proposition~\ref{matching} and
+Theorem~\ref{coincide} do not mention these data.
+\item The function $H_\rho$ of \eqref{critdef} is replaced by $\ii H_\rho$ plus a constant that does not depend on $\rho$. This changes neither Proposition~\ref{late} nor the notion of a common index.
 \item In Sections~\ref{sec:common}--\ref{sec:open} the assumptions that hold throughout a section are collected in structures.
 \item In Lemma~\ref{spreadlemma} the maximum in \eqref{envelope} is taken over an interval of arbitrary finite length.
 \end{itemize}
 The formal proof has about 41\,000 lines and is available at
 \begin{center}\url{https://github.com/JALB-epsilon/mmse-bounded}.\end{center}
 The kernel of Lean accepts it, using only the axioms \id{propext}, \id{Classical.choice} and \id{Quot.sound}. We also exported the statements in Table~\ref{tab:formal} with their proofs and all their dependencies. Three further checkers, Nanoda, con-ron and con-leche, accepted this export. The remarks between the numbered statements, for example the one on entropy in the introduction, are not part of the formal proof.
+
+Figure~\ref{fig:proof} shows how the numbered statements depend on one another in the text. The formal proof uses a few of the lemmas in other places as well.
 
 {\footnotesize
 \begin{longtable}{@{}l@{\hspace{1em}}l@{\hspace{1em}}l@{}}
@@ -41,7 +53,7 @@ Statement & Declaration & File\\
  & \id{Bounded.Tilt.hasDerivAt\_mean\_abs} & \id{Bounded/Drift}\\*
  & \id{Two.mass\_rate} & \id{Two/Speed}\\*
  & \id{Two.spread\_next} & \id{Two/Params}\\
-\hypertarget{lean:framelemma}{Lemma~\ref{frame}} & \id{Bounded.Tilt.Balance.frame\_near} & \id{Bounded/Frame}\\*
+\hypertarget{lean:framelemma}{Lemma~\ref{frame}} & \id{Article.frame\_eq} & \id{Two/Paper}\\*
  & \id{Two.local\_zero} & \id{Two/Local}\\*
  & \id{Bounded.Tilt.Ends.weight\_near} & \id{Bounded/Weight}\\
 \hypertarget{lean:index}{Theorem~\ref{index}} & \id{Bounded.Tilt.Ends.index} & \id{Bounded/Index}\\

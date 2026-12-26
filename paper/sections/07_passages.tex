@@ -4,7 +4,7 @@ We return to a law $\rho$ with the ends $\pm K$ and to a continuous path $z(T)$ 
 \[
  \gamma(T)=\max\big(|\re z(T)-a(T)|,\,|\im z(T)|\big)
 \]
-be its distance to the balance point. Suppose that $\gamma$ is not bounded. Then for every large $R$ of the form $2^i$ there is a \emph{passage}, that is, a time interval in which $\gamma$ grows from $R$ to $2R$ for the first time. During a passage we can bound the motion by an integral of the variance $v$. Since $v$ is integrable, the sum of these bounds over all passages is finite, so some passage has a bound too small for $\gamma$ to reach $2R$.
+be its distance to the balance point. Suppose that $\gamma$ is not bounded. Then for every large $R$ of the form $2^i$ there is a \emph{passage}, that is, a time interval in which $\gamma$ grows from $R$ to $2R$ for the first time. During a passage we can bound the motion by an integral of the variance $v$. The bound from Section~\ref{sec:box} also contains the variance at earlier times, so close to the beginning of a passage it would count the same times for many passages. We therefore use it only after an initial time comparable to $R$, and for the initial part we prove a bound that contains only later times. This bound also shows that no passage with a small integral is short. Since $v$ is integrable, the integrals in these bounds, suitably normalized, have a finite sum over all passages. So in some passage the integral remains small after multiplication by the logarithms in our bounds, and then $\gamma$ cannot reach $2R$.
 
 \subsection{Moving coordinates}
 To study $F$ near a time $T_1$, we shift to moving coordinates and split $F$ into the two half laws. Fix $T_1$ and choose real numbers $d$ and $k>0$. Put $m_\pm=d\pm k$, let $\E_\pm$ be the expectation for the weighted half laws at the time $T_1$, and let
@@ -23,7 +23,7 @@ We first bound the motion of $\gamma$ near a time $T_1$ that is late compared wi
 \begin{equation}\label{Ndef}
  M=D\int_{T_1-h_1D}^{T_1+h_1D}v(T)\dd T
 \end{equation}
-with a sufficiently large constant $h_1$, and let $d,k$ belong to the time $T_1$ itself. Then for $|t|\le hD$ and $|u|\le hD$ with the number $h$ of Lemma~\ref{box}
+with a sufficiently large constant $h_1\ge3$, and let $d,k$ belong to the time $T_1$ itself. Then for $|t|\le hD$ and $|u|\le hD$ with the number $h$ of Lemma~\ref{box}
 \begin{equation}\label{twosided}
  |g_\pm(t,u)|\le\e^{CM},\qquad g_\pm(t,0)\ge\e^{-CM},\qquad|a(T_1+t)-a(T_1)+dt|\le CM .
 \end{equation}
@@ -31,7 +31,7 @@ The last estimate follows from \eqref{aprime} and \eqref{rates}. For $u=0$ we co
 \[
  |g_\pm-1-\E_\pm(uD_\pm+tV)|\le\E_\pm\big(\e^{h_1DV}+\e^{-h_1DV}-2\big)\le2\big(\e^{CM}-1\big),
 \]
-where we have used $|\e^x-1-x|\le\e^{|x|}+\e^{-|x|}-2$, and the linear term is $\frac12tv_\pm(T_1)=O(M)$ by \eqref{unit}. Hence Lemma~\ref{box} applies and gives a large constant $h_2$ such that for large $R$, $D=h_2R$ and late $T_1$,
+where we have used $|\e^x-1-x|\le\e^{|x|}+\e^{-|x|}-2$, and the linear term is $\frac12tv_\pm(T_1)=O(M)$ by \eqref{unit}. Hence Lemma~\ref{box} applies, where we replace $M$ by an arbitrarily small positive number if $M=0$, and gives a large constant $h_2$ such that for large $R$, $D=h_2R$ and late $T_1$,
 \begin{equation}\label{longstep}
  \sup_{T_1-D\le T\le T_1}|\gamma(T)-\gamma(T_1)|\le CM\log R\qquad\text{if }\gamma\le2R\text{ on }[T_1-3D,T_1]\text{ and }M\log R\le cR .
 \end{equation}
@@ -74,7 +74,7 @@ There is also a relation between different times. If $\xi$ is a standard Gaussia
 This follows from $\E\,\e^{\ii\sqrt s\xi D}=\e^{-sD^2/2}$. So a lower bound at the time $0$ gives a lower bound at the time $s$ at some point nearby.
 
 \subsection{Good heights}
-At the beginning of the passage, at small times $t$, we need lower bounds for $|g_\pm|$ at a distance of about $t$ from the imaginary axis. By \eqref{later2} we only have them on the real axis. The next lemma gives them for most heights and for all scales at once.
+At the beginning of the passage, at small times $t$, we need lower bounds for $|g_\pm|$ at a distance of about $t$ from the imaginary axis. By \eqref{later2} we only have them on the real axis, and by \eqref{later1} the upper bound holds only up to the distance $ct$ beyond the imaginary axis, so for small $t$ a chain of discs from the real axis would be too long. The next lemma gives lower bounds at the time zero, for most heights and for all scales at once, and \eqref{backward} carries them to later times.
 
 \begin{lemma}\label{heights}\lean{heights}
 Let $g$ be holomorphic in the strip $0<\re z<A_1$ with $|g|\le\e^M$ there, and let $|g(A_1/2)|\ge\e^{-M}$, where $M\ge1$. Let $B_0\ge1$, $B_0R\le A_1/20$ and $L\ge168B_0^2$. Then the set of all $y\in[-A_1/20,A_1/20]$ for which there is $r\in(0,R]$ with
@@ -109,8 +109,10 @@ We use the coordinates \eqref{splitF} with $d,k$ at the time $T_1+\Theta R$, and
 \emph{The real part.} Let $\re Z\ge\frac R2$. In this region we multiply by $\e^{-ku}$ and use the function $g_++\e^{-2ku}g_-$, which has the drift $k$. By \eqref{later1} and \eqref{later3} its modulus is at most $2\e^{M}$, and at real points it is at least $\e^{-M}$ by \eqref{later2}. A finite chain of discs carries this lower bound from the real axis to all points of this region with $|\im u|\le3R$. Hence the function has the size $CM$ at the scale $cR$ near these points. By the remark after Lemma~\ref{exit}, $Z$ follows the drift, which goes to the left, so $\re Z$ cannot exceed $\frac{17}{10}R$. The same argument applies when $\re Z\leq-\frac R2$.
 
 \emph{The imaginary part at small times.} We show that $|\im Z|$ grows by at most a small multiple of $R$ up to a time $c_0R$, with a small constant $c_0$. By symmetry, it is enough to bound upward growth. Up to the time $c_1R/\log R$ this follows from Lemma~\ref{motion}\ref{mo1}. We apply it to $\e^{k^2t/2}(\e^{ku}g_++\e^{-ku}g_-)$, which has the drift zero, with $N=CR$, $b=C$ and $\alpha=c_2/\log R$. The second term of $\mathcal D$ is a small multiple of $R$ if $c_2$ is small, and then the first one is a small multiple of $R$ if $c_1$ is small compared with $c_2$.
+
+After the time $c_1R/\log R$, the time $t$ is large compared with $M$. We estimate the measure of the set of all heights that $Z$ reaches for the first time between $c_1R/\log R$ and $c_0R$. At most heights the local bounds of Section~\ref{sec:motion} limit the speed at which $Z$ climbs, and after a change of the time variable this gives a bound for the measure.
 Let $t\in[c_1R/\log R,c_0R]$ be a time at which $Z$ reaches a height $y=\im Z(t)$ for the first time, and suppose that $y$ is not in the exceptional sets of Lemma~\ref{heights} for the functions $g_+(0,u)$ and $g_-(0,-u)$. We apply this lemma with $2R$ in place of $R$ and with $B_0=2K+3$, $A_1=AR$, $A\ge40B_0$ and $L=C_2M$. Here $C_2$ is a large constant, so that these exceptional sets have measure at most a small multiple of $R$. Let $r=t+|\re Z(t)|$. This is at most $2R$, by the bound for the real part. We claim that near $Z(t)$, at the scale $\epsilon_1r$
-and for the times in $[(1-\epsilon_1)t,t]$, either both factors have the size $CM$, or one of the functions $g_++\e^{-2ku}g_-$ and $\e^{2ku}g_++g_-$ has the size $CM$.
+and for the times in $[(1-\epsilon_1)t,t]$ with a small constant $\epsilon_1\le\frac12$, either both factors have the size $CM$, or one of the functions $g_++\e^{-2ku}g_-$ and $\e^{2ku}g_++g_-$ has the size $CM$.
 
 To prove the claim, take a point near $B_0r+\ii y$ at which $|g_+(0,\cdot)|\ge\e^{-L}$. By \eqref{backward} and \eqref{later1}, for every $s\le t$ there is a point at distance at most a constant multiple of $r$ from $Z(t)$, with real part at least $r$, at which $|g_+(s,\cdot)|\ge\e^{-CM}$. For this we use that the part of the expectation in \eqref{backward} with
 $\sqrt s|\xi|>r$ is at most $2\e^{M-r/2}$, and that $M$ is small compared with $r\ge c_1R/\log R$. For $g_-$ there is such a point on the left side. If $|\re Z(t)|$ is small compared with $t$, then $Z(t)$ lies in the regions of \eqref{later1} for both signs, at distance of order $r$ from the boundary. A finite chain of discs carries the lower bounds to $Z(t)$, and both
@@ -121,7 +123,7 @@ argument for one factor, bounds $l$ from above by a multiple of $t-t'$. In both 
 \begin{equation}\label{hit}
  \im Z(t')\ge y-l,\qquad l\le C\Big(1+\frac{M\log R}t\Big)(t-t').
 \end{equation}
-We change the time variable to $\Omega(t)=t+M\log R\,\log t$ for $t\ge t_*=c_1R/(2\log R)$, and we put $\Omega(t)=\Omega(t_*)$ for $t<t_*$. The derivative is decreasing on $[t_*,\infty)$ and $t'\ge t_*$, so \eqref{hit} gives $l\le C(\Omega(t)-\Omega(t'))$. Let $w(y)$ be the value of $\Omega$ at the first time at which the height $y$ is reached. This is a nondecreasing function of $y$, and $w(y)-w(y-l)\ge l/C$ for all heights $y$ that are reached after the time $c_1R/\log R$ and are not exceptional. By a covering argument the measure of the set
+We change the time variable to $\Omega(t)=t+M\log R\,\log t$ for $t\ge t_*=c_1R/(2\log R)$, and we put $\Omega(t)=\Omega(t_*)$ for $t<t_*$. The derivative is decreasing on $[t_*,\infty)$ and $t'\ge t_*$, so \eqref{hit} gives $l\le C(\Omega(t)-\Omega(t'))$. Let $w(y)$ be the value of $\Omega$ at the first time with $\im Z\ge y$. This is a nondecreasing function of $y$, and $w(y)-w(y-l)\ge l/C$ for all heights $y$ that are reached after the time $c_1R/\log R$ and are not exceptional. By a covering argument the measure of the set
 of these heights is at most a constant times the total growth of $w$, which is at most
 \[
  \Omega(c_0R)-\Omega(t_*)\le c_0R+M\log R\,\big(\log\log R+C\big).

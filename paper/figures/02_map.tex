@@ -1,0 +1,30 @@
+% How the sections depend on one another. Middle row: Theorem 1.1 is reduced to two theorems.
+% Upper and lower row: the proofs of these two theorems.
+\begin{tikzpicture}[x=1cm,y=1cm,
+  box/.style={draw=ink!60,rounded corners=2pt,align=center,figlabel,fill=white,
+   minimum width=2.95cm,minimum height=1.36cm,inner sep=2pt},
+  goal/.style={box,fill=ink!13},
+  head/.style={font=\footnotesize\itshape,rotate=90}]
+ \newcommand{\mapbox}[6]{% style, name, position, section, title, result
+  \node[#1] (#2) at (#3) {Section~\ref{#4}\\[1pt]#5\\[1pt]#6};}
+ % every zero settles
+ \mapbox{box}{a}{0,2.5}{sec:motion}{Forces of zeros}{Lemmas~\ref{localrep}--\ref{global}}
+ \mapbox{box}{b}{3.75,2.5}{sec:box}{Two drifts}{Lemma~\ref{box}}
+ \mapbox{goal}{c}{7.5,2.5}{sec:passages}{No zero escapes}{Theorem~\ref{index}}
+ % reduction
+ \mapbox{box}{d}{0,0}{sec:contour}{Equations of zeros}{Proposition~\ref{trace}}
+ \mapbox{box}{e}{3.75,0}{sec:balance}{Place of a zero}{Proposition~\ref{late}}
+ \mapbox{box}{f}{7.5,0}{sec:matching}{Common indices}{Proposition~\ref{matching}}
+ \node[goal] (g) at (11.25,0) {MMSE conjecture\\[1pt]for bounded inputs\\[1pt]Theorem~\ref{main}};
+ % recovery of the law
+ \mapbox{box}{h}{3.75,-2.5}{sec:common}{Zeros of $G$}{Proposition~\ref{diffzero}}
+ \mapbox{box}{i}{7.5,-2.5}{sec:modes}{One mode wins}{Propositions~\ref{close}, \ref{alone}}
+ \mapbox{goal}{j}{11.25,-2.5}{sec:open}{Expansion in $v$}{Theorem~\ref{coincide}}
+ \foreach \u/\v in {a/b,b/c,d/e,e/f,f/g,h/i,i/j} \draw[to] (\u)--(\v);
+ \draw[to] (e.north east)--(c.south west);
+ \draw[to] (c)--(f); \draw[to] (e)--(h); \draw[to] (j)--(g);
+ \draw[to] (a.south)--++(0,-.57)-|(e.north);
+ \node[head] at (-1.8,2.5) {Every zero settles};
+ \node[head] at (-1.8,0) {Reduction};
+ \node[head] at (1.95,-2.5) {Recovery};
+\end{tikzpicture}

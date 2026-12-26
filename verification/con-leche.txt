@@ -1,9 +1,9 @@
 con-leche: reading proof.ndjson
-con-leche: parse done: 62740 fold records — the file's 62740, 0 built-in prelude records synthesised t=3.4s (parse 3.4s)
-con-leche: checking: 62740 declarations on 2 workers t=3.4s
-con-leche: check 40000 (63%) t=19.3s busy=1/2
-con-leche: check done: 62740 declarations t=49.1s (check 45.6s)
-con-leche: done: parse 3.4s, check 45.6s, 2 workers t=49.1s
-con-leche: stats: phases: parse 3.4s (index 0.0s), check 45.6s
-con-leche: stats: check pool: 45.663s wall, 2 workers, 62740 records, busy 91.188s (99.8%); tail 0.028s after the last start, 2 busy then, 0.020s worker-time in it (35.7%)
-con-leche: accepted 62740 declarations (--verified)
+con-leche: parse done: 62743 fold records — the file's 62743, 0 built-in prelude records synthesised t=3.6s (parse 3.6s)
+con-leche: checking: 62743 declarations on 2 workers t=3.6s
+con-leche: check 40000 (63%) t=18.2s busy=1/2
+con-leche: check done: 62743 declarations t=50.3s (check 46.6s)
+con-leche: done: parse 3.6s, check 46.6s, 2 workers t=50.3s
+con-leche: stats: phases: parse 3.6s (index 0.0s), check 46.6s
+con-leche: stats: check pool: 46.660s wall, 2 workers, 62743 records, busy 93.208s (99.8%); tail 0.022s after the last start, 2 busy then, 0.015s worker-time in it (34.4%)
+con-leche: accepted 62743 declarations (--verified)

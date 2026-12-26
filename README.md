@@ -28,13 +28,16 @@ If the laws do not agree up to a translation and a reflection, then $|M_X(s)-M_Y
 
 The theorem is [`MMSE.bounded_inputs`](lean/Two/Final.lean). Its statement uses only definitions of Mathlib: random variables on two probability spaces that are bounded almost surely, independent noise with the law `gaussianReal 0 1`, and the conditional expectation of Mathlib. The lower bound is [`MMSE.bounded_separate`](lean/Two/Final.lean).
 
-Three further theorems test the statement.
+Four further theorems test the statement.
 
 | Declaration | Meaning |
 |---|---|
 | [`MMSE.exists_input`](lean/Two/Final.lean) | every law with compact support is the law of an input that satisfies the hypotheses |
 | [`MMSE.error_zero`](lean/Two/Final.lean) | at $s=0$ the error is the variance |
-| [`MMSE.Article.least_error`](lean/Two/Sanity.lean) | no estimator that uses only the observation has a smaller error |
+| [`MMSE.Article.least_error`](lean/Two/Sanity.lean) | no square-integrable estimator that uses only the observation has a smaller error |
+| [`MMSE.Article.error_attained`](lean/Two/Sanity.lean) | there is such an estimator with exactly this error |
+
+The assumption that the inputs are bounded cannot be dropped. [`WithoutBound.lean`](verification/WithoutBound.lean) proves that the same formal statement with a finite second moment in place of boundedness is false. It uses the formal [counterexample](https://github.com/JALB-epsilon/mmse-conjecture-counterexample).
 
 Section 11 of the article lists the formal version of every numbered statement. The remarks between the numbered statements are not part of the formal proof.
 

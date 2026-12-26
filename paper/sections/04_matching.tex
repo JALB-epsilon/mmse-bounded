@@ -24,13 +24,15 @@ Two laws with the ends $\pm K$ and with infinitely many common indices are equal
 \end{theorem}
 
 \begin{proof}[Proof of Theorem~\ref{main}]
-Congruent laws have the same MMSE function, so \ref{m1} implies \ref{m2}, and \ref{m2} implies \ref{m3}. If \ref{m3} holds, then $M_X=M_Y$ on $[0,\infty)$ by \cite[Theorem~1.4]{lb}, and \ref{m4} follows. The reason is that the MMSE of a bounded
-random variable is analytic on $(0,\infty)$. So the two functions agree if the set in \ref{m3} has an accumulation point $s_0>0$, and if zero is the only accumulation point, then \ref{m4} is clear. Finally, \ref{m4} is \eqref{agree} for the laws of $X$ and $Y$, and
+Congruent laws have the same MMSE function, so \ref{m1} implies \ref{m2}, and \ref{m2} implies \ref{m3}. Suppose that \ref{m3} holds. The MMSE of a bounded
+random variable is analytic on $(0,\infty)$. So the two functions agree if the set in \ref{m3} has an accumulation point $s_0>0$, and if zero is the only accumulation point, then \ref{m4} is clear. In both cases \ref{m4} follows; see also \cite[Theorem~1.4]{lb}. Finally, \ref{m4} is \eqref{agree} for the laws of $X$ and $Y$, and
 Proposition~\ref{matching} and Theorem~\ref{coincide} give \ref{m1}.
 \end{proof}
 
 \subsection{Zeros at time zero}
-We begin the proof by collecting three facts about the zeros at time zero. Let $\rho$ be a law of compact support. Its moment generating function $F_\rho(0,\cdot)$ is of exponential type and has the value $1$ at zero.
+We now prove Proposition~\ref{matching}. After three facts about the zeros at time zero, we compare the sizes of the two sides of \eqref{pointeq} at large times. This shows that the two laws have the same ends and that, unless they are congruent, the two sides always have the same number of terms. If only finitely many equations have a side with one term, then the equations at small times show that the laws are congruent. If there are infinitely many such equations, they give infinitely many common indices.
+
+ Let $\rho$ be a law of compact support. Its moment generating function $F_\rho(0,\cdot)$ is of exponential type and has the value $1$ at zero.
 
 \emph{If $\rho$ is not a point mass, then $F_\rho(0,\cdot)$ has infinitely many zeros.} Otherwise Hadamard's theorem gives $F_\rho(0,z)=p(z)\e^{\alpha z}$ with a polynomial $p$ and $\alpha\in\R$. This is bounded on the
 imaginary axis, so $p$ is constant.
@@ -46,8 +48,8 @@ the other one. In particular
 and if $m_\rho(w)\ne m_\rho(-w)$, then $N_\rho(w,\lambda)=1$ for some $\lambda$. In this case we call the point $w$ \emph{unbalanced} for $\rho$.
 
 \subsection{Sizes at late times}
-Let $\mu$ and $\nu$ satisfy \eqref{agree}. If both are point masses, they are congruent. Suppose that $\mu$ is not a point mass. We translate it so that it has the ends $\pm K$, and if $\nu$ is not a point mass, we translate it so that it has the
-ends $\pm L$. We now compare the sizes of the two sides of \eqref{pointeq} at large times. Fix $w\ne0$ and $\lambda$. By Proposition~\ref{late} the equation continues to large times, and by Theorem~\ref{index} each zero in it has an index. Two zeros of the same function have different indices, because the zeros in Lemma~\ref{frame} are simple. So
+Let $\mu$ and $\nu$ satisfy \eqref{agree}. If both are point masses, they are congruent. Otherwise we may exchange the laws, and we suppose that $\mu$ is not a point mass. We translate it so that it has the ends $\pm K$, and if $\nu$ is not a point mass, we translate it so that it has the
+ends $\pm L$. We now compare the sizes of the two sides of \eqref{pointeq} at large times. Fix $w\ne0$ and $\lambda$. By Proposition~\ref{late} the equation continues to large times, and by Theorem~\ref{index} each zero in it has an index. For large $T$ the zeros are simple by Lemma~\ref{frame}, so by Proposition~\ref{late} two different zeros of the same function stay different, and they have different indices. So
 for large $T$ the equation becomes
 \begin{equation}\label{lateeq}
  \sum\pm W_\mu(T,z)=\sum\pm W_\nu(T,y).
@@ -94,7 +96,7 @@ Suppose that $\mu$ has only finitely many unbalanced points. We show that $\mu$ 
 \[
  r(z)=\frac{F_\mu(0,z)}{F_\nu(0,z)},\qquad s(z)=\frac{F_\nu(0,-z)}{F_\nu(0,z)} .
 \]
-At every other point $w$, which we call balanced, $F_\mu(0,\cdot)$ and $F_\nu(0,\cdot)$ have zeros of the same order at $w$ and at $-w$. By \eqref{samecount} the functions $F_\mu(0,z)F_\mu(0,-z)$ and $F_\nu(0,z)F_\nu(0,-z)$ have the same zeros, and both are even, so they are equal. This means that
+We will use the equations at small times to show that $r$ is an exponential function, possibly after replacing $\nu$ by $\nu^*$. We call a point \emph{balanced} if it is not unbalanced. At a balanced point $w$ the functions $F_\mu(0,\cdot)$ and $F_\nu(0,\cdot)$ have zeros of the same order at $w$ and at $-w$. By \eqref{samecount} the functions $F_\mu(0,z)F_\mu(0,-z)$ and $F_\nu(0,z)F_\nu(0,-z)$ have the same zeros, and both are even, so they are equal. This means that
 \begin{equation}\label{rr}
  r(z)\,r(-z)=1 .
 \end{equation}
@@ -136,12 +138,12 @@ many points $w$ with an equation
  W_\mu(-\varepsilon^2,\zeta(\varepsilon))=W_\nu(-\varepsilon^2,\xi(\varepsilon)),
 \]
 where both zeros start at $w$. By \eqref{criteq} the critical values agree as well. Take any finite number of these points. By Proposition~\ref{late} all equations continue to large times at once, and by Theorem~\ref{index} the zeros of $\mu$ and $\nu$ that start at $w$ have indices
-$n=n(w)$ and $l=l(w)$. For different $w$ the indices $n(w)$ are different, and so are the $l(w)$.
+$n=n(w)$ and $l=l(w)$. Since we continue all zeros together, they stay different, as above. So for different $w$ the indices $n(w)$ are different, and so are the $l(w)$.
 
 We show that $n(w)=l(w)$. By \eqref{oneterm}
 \[
  \frac{B_\mu}{B_\nu}=1+\frac{q_n^2-q_l^2}{2K^2T}+o\Big(\frac1T\Big)\qquad(T=T_i).
 \]
-Since $B_\mu/B_\nu$ does not depend on $w$, the integer $(2n+1)^2-(2l+1)^2$ is the same for all chosen $w$. A nonzero integer has only finitely many factorizations, so if we choose sufficiently many points $w$, this integer must be zero. The two weights are equal, and by \eqref{weightformeq} their quotient has a positive real limit only if $n$ and $l$ have the same parity. As
+Since $B_\mu/B_\nu$ does not depend on the chosen points, the integer $(2n+1)^2-(2l+1)^2$ is the same for all of them. A nonzero integer has only finitely many factorizations, and the indices $n(w)$ are different. So if we choose sufficiently many points $w$, this integer must be zero, that is, $l=n$ or $l=-n-1$. The two weights are equal, and by \eqref{weightformeq} their quotient has a positive real limit only if $n$ and $l$ have the same parity. As
 $-n-1$ and $n$ have different parity, $l=n$. So $\mu$ and $\nu$ have as many common indices as we like, and hence infinitely many.
 \end{proof}

@@ -1,0 +1,48 @@
+% One mode wins on the segment between z_n and its conjugate, for n=1. First panel: schematic positions, the circles are zeros of G.
+% Second panel: the modes 3 and 1. Third panel: the exponents j^2/9 for j=1,2,3, in units of K^2/2.
+\begin{tikzpicture}[x=1cm,y=1cm]
+ \foreach \c in {0,1,2} \fill[black!5,rounded corners=2pt] (\c*5.2-2.05,-2.87) rectangle (\c*5.2+2.05,2.25);
+ \node[figlabel,minimum height=4mm] (a) at (0,2.55) {a segment};
+ \node[figlabel,minimum height=4mm] (b) at (5.2,2.55) {the winning modes};
+ \node[figlabel,minimum height=4mm] (c) at (10.4,2.55) {their sizes};
+ \draw[-{Stealth[length=4.5pt]},black!65,line width=.5pt] (a.east)--(b.west) node[midway,yshift=7pt,figlabel,black!75]{\strut restrict};
+ \draw[-{Stealth[length=4.5pt]},black!65,line width=.5pt] (b.east)--(c.west) node[midway,yshift=7pt,figlabel,black!75]{\strut $T\to\infty$};
+ % the segment in the z-plane
+ \draw[axis] (-1.7,0)--(1.75,0); \draw[axis] (-1.1,-1.85)--(-1.1,2.05) node[right,figlabel,black,inner sep=2pt,yshift=-3pt]{$z$};
+ \draw[black!45,line width=.5pt,densely dashed] (.1,-1.85)--(.1,1.95);
+ \draw[ink,line width=1.9pt] (.1,-1.35)--(.1,1.35);
+ \foreach \y in {-1.35,-.45,.45,1.35} {\figcross[ink,line width=1.2pt]{.1,\y}}
+ \filldraw[rust,fill=white,line width=1.1pt] (.2,1.45) circle (2.1pt) (.2,-1.45) circle (2.1pt);
+ \node[figlabel,anchor=west,inner sep=6pt] at (.2,1.43) {$z_1$, $z_1+w_1$};
+ \node[figlabel,anchor=west,inner sep=6pt] at (.2,-1.43) {$\overline{z_1}$, $\overline{z_1+w_1}$};
+ \node[figlabel,anchor=west,inner sep=6pt] at (.1,.45) {$z_0$};
+ \node[figlabel,anchor=west,inner sep=6pt] at (.1,-.45) {$\overline{z_0}$};
+ % the modes
+ \begin{scope}[shift={(5.2,0)}]
+  \draw[axis] (-1.75,0)--(1.8,0) node[above,figlabel,black,inner sep=3pt,xshift=-2pt]{$x$};
+  \fill[ink!14] plot[domain=-1:1,samples=90,variable=\x] ({1.45*\x},{1.25*sin(270*(\x+1))})--cycle;
+  \draw[ink,line width=1.4pt] plot[domain=-1:1,samples=90,variable=\x] ({1.45*\x},{1.25*sin(270*(\x+1))});
+  \draw[rust,line width=1.4pt,densely dashed] plot[domain=-1:1,samples=60,variable=\x] ({1.45*\x},{.62*sin(90*(\x+1))});
+  \draw[black!45,line width=.5pt] (-1.45,-.06)--(-1.45,.06) (1.45,-.06)--(1.45,.06);
+  \node[figlabel,anchor=north,inner sep=4pt] at (-1.5,0) {$-1$}; \node[figlabel,anchor=north,inner sep=4pt] at (1.45,0) {$1$};
+  \node[figlabel] at (-.95,1.5) {$F_\mu$}; \node[figlabel] at (.02,.88) {$G$};
+ \end{scope}
+ % the sizes
+ \begin{scope}[shift={(8.75,-1.6)}]
+  \draw[axis] (0,0)--(3.4,0) node[above,figlabel,black,inner sep=3pt,xshift=-3pt]{$T$};
+  \draw[axis] (0,0)--(0,3.6) node[right,figlabel,black,inner sep=3pt,yshift=-3pt]{$\log$ of the size};
+  \fill[ink!14] (0,.25)--(2.75,3.0)--(2.75,1.472)--cycle;
+  \draw[ink,line width=1.4pt] (0,.25)--(2.75,3.0);
+  \draw[rust,line width=1.4pt,densely dashed] (0,.25)--(2.75,1.472);
+  \draw[rust,line width=1.4pt,densely dashed] (0,.25)--(2.75,.556);
+  \node[figlabel,anchor=west,inner sep=3pt] at (2.75,3.0) {$j=3$};
+  \node[figlabel,anchor=west,inner sep=3pt] at (2.75,1.472) {$j=2$};
+  \node[figlabel,anchor=west,inner sep=3pt] at (2.75,.6) {$j=1$};
+ \end{scope}
+ \node[figlabel] at (0,-2.2) {zeros of $F_\mu$ (crosses)};
+ \node[figlabel] at (0,-2.58) {and of $G$ (circles)};
+ \node[figlabel] at (5.2,-2.2) {$F_\mu$ has $2n+1$ half waves,};
+ \node[figlabel] at (5.2,-2.58) {$G$ has fewer};
+ \node[figlabel] at (10.4,-2.2) {fewer half waves};
+ \node[figlabel] at (10.4,-2.58) {mean slower growth};
+\end{tikzpicture}
